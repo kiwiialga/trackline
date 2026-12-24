@@ -363,7 +363,7 @@ footer {
 
 </main>
 
-<footer>kiwii's Journey Planner · Version 0.48</footer>
+<footer>kiwii's Journey Planner · Version 0.49</footer>
 
 <!-- Excel export library -->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -378,8 +378,9 @@ let journey = JSON.parse(
     localStorage.getItem("journey") || "[]"
 );
 
-// Ensure older saved journeys have the new fields.
+// Ensure older saved journeys have the required fields.
 journey.forEach(location => {
+    if (location.time === undefined) location.time = "";
     if (location.delay === undefined) location.delay = "";
     if (location.extraDetails === undefined) location.extraDetails = "";
 });
@@ -533,6 +534,7 @@ function addLocation() {
 
     journey.push({
         name: location.name,
+        time: "",
         delay: "",
         extraDetails: ""
     });
@@ -554,6 +556,7 @@ function addCustomLocation() {
 
     journey.push({
         name: name,
+        time: "",
         delay: "",
         extraDetails: "",
         custom: true
@@ -617,7 +620,7 @@ function getExtraLine(location) {
     return parts.join(", ");
 }
 
-// Update the information line without refreshing the entire table.
+// Update the smaller information line without refreshing the table.
 function updateExtraLine(index) {
     const line = document.getElementById("extraLine-" + index);
 
@@ -627,6 +630,21 @@ function updateExtraLine(index) {
 
     line.textContent = text;
     line.style.display = text ? "block" : "none";
+}
+
+// Update the displayed location name and time.
+function updateTime(index, value) {
+    journey[index].time = value;
+
+    saveJourney();
+
+    const locationName = document.getElementById("locationName-" + index);
+
+    if (locationName) {
+        locationName.textContent =
+            journey[index].name +
+            (value.trim() ? " - " + value.trim() : "");
+    }
 }
 
 // Update a stop's delay.
@@ -667,12 +685,18 @@ function renderJourney() {
         const number = document.createElement("td");
         number.textContent = index + 1;
 
-        // Location name and extra information.
+        // Location name and time.
         const name = document.createElement("td");
 
         const locationName = document.createElement("div");
-        locationName.textContent = location.name;
+        locationName.id = "locationName-" + index;
+        locationName.textContent =
+            location.name +
+            (location.time && location.time.trim()
+                ? " - " + location.time.trim()
+                : "");
 
+        // Existing extra information underneath.
         const extraLine = document.createElement("small");
         extraLine.className = "stop-extra-line";
         extraLine.id = "extraLine-" + index;
@@ -712,6 +736,20 @@ function renderJourney() {
         const panel = document.createElement("div");
         panel.className = "extra-options-panel";
 
+        // Time field.
+        const timeLabel = document.createElement("label");
+        timeLabel.textContent = "Time";
+
+        const timeInput = document.createElement("input");
+        timeInput.type = "text";
+        timeInput.placeholder = "e.g. 16:44";
+        timeInput.value = location.time ?? "";
+
+        timeInput.addEventListener("input", () => {
+            updateTime(index, timeInput.value);
+        });
+
+        // Delay field.
         const delayLabel = document.createElement("label");
         delayLabel.textContent = "Delay at Location (minutes)";
 
@@ -726,6 +764,7 @@ function renderJourney() {
             updateDelay(index, delayInput.value);
         });
 
+        // Extra details field.
         const detailsLabel = document.createElement("label");
         detailsLabel.textContent = "Extra details";
 
@@ -739,6 +778,8 @@ function renderJourney() {
         });
 
         panel.append(
+            timeLabel,
+            timeInput,
             delayLabel,
             delayInput,
             detailsLabel,
@@ -771,10 +812,11 @@ function exportJourney() {
         ["Destination", document.getElementById("destination").value],
         ["Service type", document.getElementById("serviceType").value],
         [],
-        ["Stop", "Location", "Delay (minutes)", "Extra details"],
+        ["Stop", "Location", "Time", "Delay (minutes)", "Extra details"],
         ...journey.map((location, index) => [
             index + 1,
             location.name,
+            location.time || "",
             location.delay === "" ? "" : Number(location.delay),
             location.extraDetails || ""
         ])
@@ -785,6 +827,7 @@ function exportJourney() {
     worksheet["!cols"] = [
         { wch: 12 },
         { wch: 65 },
+        { wch: 14 },
         { wch: 18 },
         { wch: 35 }
     ];
