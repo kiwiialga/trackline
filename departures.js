@@ -74,7 +74,9 @@ async function getTrainRows(code, date, time) {
             const cancelled = dep.isCancelled || s.temporalData.displayAs === "CANCELLED";
             return [
                 clock(dep.scheduleAdvertised),
+                s.scheduleMetadata?.trainReportingIdentity || "-",
                 (s.destination || []).map(d => d.location?.description).join(" & "),
+                s.scheduleMetadata?.operator?.name || "-",
                 platform?.actual || platform?.planned || "-",
                 cancelled ? "Cancelled"
                     : clock(dep.realtimeActual || dep.realtimeForecast || dep.realtimeEstimate) || "-"
@@ -126,4 +128,4 @@ function setUpBoard(id, headings, getRows) {
 }
 
 setUpBoard("bus", ["Route", "To", "Scheduled", "Expected"], getBusRows);
-setUpBoard("train", ["Scheduled", "To", "Platform", "Expected"], getTrainRows);
+setUpBoard("train", ["Scheduled", "Headcode", "To", "Operator", "Platform", "Expected"], getTrainRows);
