@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -158,12 +159,8 @@ footer {
     list-style: none;
 }
 
-.extra-options summary::-webkit-details-marker {
-    display: none;
-}
-
+.extra-options summary::-webkit-details-marker { display: none; }
 .extra-options summary::after { content: " ▾"; }
-
 .extra-options[open] summary { background: #343c45; }
 
 .extra-options-panel {
@@ -194,13 +191,9 @@ footer {
 }
 
 .custom-location-panel { width: 280px; }
+.custom-location-panel .add { width: 100%; margin: 3px 0; }
 
-.custom-location-panel .add {
-    width: 100%;
-    margin: 3px 0;
-}
-
-/* Realtime Trains search */
+/* Realtime Trains */
 
 .rail-search {
     margin-top: 22px;
@@ -208,10 +201,7 @@ footer {
     border-top: 1px solid #e1e5e9;
 }
 
-.rail-search h3 {
-    margin-top: 0;
-    font-size: 17px;
-}
+.rail-search h3 { margin-top: 0; font-size: 17px; }
 
 .rail-search-grid {
     display: grid;
@@ -234,13 +224,13 @@ footer {
 
 .rail-search-button:hover { background: #105da5; }
 
-.rail-attribution {
+.rail-attribution, .vehicle-attribution {
     color: #77818b;
     font-size: 12px;
     margin-top: 12px;
 }
 
-.rail-attribution a { color: #1673c9; }
+.rail-attribution a, .vehicle-attribution a { color: #1673c9; }
 
 .rail-result {
     border: 1px solid #d8dde2;
@@ -249,10 +239,7 @@ footer {
     margin-top: 10px;
 }
 
-.rail-result h4 {
-    margin: 0 0 8px;
-    font-size: 16px;
-}
+.rail-result h4 { margin: 0 0 8px; font-size: 16px; }
 
 .rail-result p {
     margin: 5px 0;
@@ -290,9 +277,7 @@ footer {
     background: #1673c9;
 }
 
-.vehicle-search button:hover {
-    background: #105da5;
-}
+.vehicle-search button:hover { background: #105da5; }
 
 .vehicle-result {
     border: 1px solid #d8dde2;
@@ -319,14 +304,9 @@ footer {
     text-shadow: 1px 1px 2px black;
 }
 
-.vehicle-operator {
-    color: #cbd2d9;
-    font-size: 14px;
-}
+.vehicle-operator { color: #cbd2d9; font-size: 14px; }
 
-.vehicle-result-body {
-    padding: 18px;
-}
+.vehicle-result-body { padding: 18px; }
 
 .vehicle-type {
     font-size: 18px;
@@ -373,14 +353,6 @@ footer {
 
 .vehicle-results:empty { display: none; }
 
-.vehicle-attribution {
-    font-size: 12px;
-    color: #77818b;
-    margin-top: 15px;
-}
-
-.vehicle-attribution a { color: #1673c9; }
-
 .vehicle-not-found {
     padding: 16px;
     background: #f1f3f5;
@@ -397,7 +369,163 @@ footer {
     margin-top: 14px;
 }
 
-/* Full-screen presentation */
+/* Bus Routes */
+
+.bus-search {
+    display: flex;
+    gap: 8px;
+}
+
+.bus-search input {
+    flex: 1;
+    min-width: 0;
+}
+
+.bus-search button {
+    background: #1673c9;
+    margin-top: 5px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.bus-search button:hover { background: #105da5; }
+
+.bus-result, .bus-trip {
+    border: 1px solid #d8dde2;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 10px;
+    background: white;
+}
+
+.bus-result h3 {
+    margin: 0 0 7px;
+    font-size: 20px;
+}
+
+.bus-result p, .bus-trip p {
+    margin: 5px 0;
+    font-size: 13px;
+    color: #596675;
+}
+
+.bus-result button, .bus-trip button {
+    margin: 10px 0 0;
+    background: #34764b;
+}
+
+.bus-result button:hover, .bus-trip button:hover {
+    background: #285d3b;
+}
+
+.bus-route-heading {
+    border-bottom: 1px solid #e1e5e9;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.bus-route-heading h3 {
+    margin: 0 0 7px;
+    font-size: 23px;
+}
+
+.bus-route-description {
+    color: #596675;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.bus-trip-heading {
+    font-weight: bold;
+    font-size: 16px;
+    color: #252a30;
+}
+
+.bus-trip-meta {
+    font-size: 12px;
+    color: #77818b;
+}
+
+.bus-stop {
+    display: flex;
+    gap: 13px;
+    padding: 12px 8px;
+    border-bottom: 1px solid #e1e5e9;
+    align-items: flex-start;
+}
+
+.bus-stop:last-child { border-bottom: 0; }
+
+.bus-stop-number {
+    background: #343c45;
+    color: white;
+    border-radius: 4px;
+    min-width: 30px;
+    text-align: center;
+    padding: 6px 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.bus-stop-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.bus-stop-name {
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.bus-stop-code {
+    color: #77818b;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.bus-stop-time {
+    font-size: 13px;
+    color: #596675;
+    margin-top: 5px;
+}
+
+.bus-stop-coordinate {
+    color: #89939d;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.bus-back-button { background: #596675; }
+.bus-import-button { background: #34764b; }
+
+.bus-results:empty, .bus-trips:empty, .bus-stops:empty {
+    display: none;
+}
+
+.bus-empty {
+    padding: 16px;
+    background: #f1f3f5;
+    color: #596675;
+    border-radius: 5px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.bus-section-title {
+    margin-top: 22px;
+    font-size: 16px;
+}
+
+.bus-attribution {
+    font-size: 12px;
+    color: #77818b;
+    margin-top: 15px;
+}
+
+.bus-attribution a { color: #1673c9; }
+
+/* Presentation */
 
 .presentation-screen {
     display: none;
@@ -511,29 +639,22 @@ footer {
 }
 
 @media (max-width: 650px) {
-    header {
-        padding: 14px 16px;
-        min-height: 76px;
-    }
+    header { padding: 14px 16px; min-height: 76px; }
 
     .header-logo {
         max-height: 54px;
         max-width: 80vw;
     }
 
+    nav { padding: 8px; }
+    nav button { padding: 9px 10px; font-size: 12px; }
+
     .actions { white-space: normal; }
 
-    .extra-options-panel {
-        right: 0;
-        width: 220px;
-    }
-
+    .extra-options-panel { right: 0; width: 220px; }
     .custom-location-panel { width: 240px; }
 
-    th, td {
-        padding: 8px 5px;
-        font-size: 13px;
-    }
+    th, td { padding: 8px 5px; font-size: 13px; }
 
     .presentation-header { padding: 14px; }
     .presentation-headcode { font-size: 20px; }
@@ -568,13 +689,12 @@ footer {
         gap: 0;
     }
 
-    .vehicle-search button {
-        margin-top: 0;
-    }
+    .vehicle-search button { margin-top: 0; }
 
-    .vehicle-grid {
-        grid-template-columns: 1fr 1fr;
-    }
+    .vehicle-grid { grid-template-columns: 1fr 1fr; }
+
+    .bus-search { flex-direction: column; gap: 0; }
+    .bus-search button { margin: 0 0 13px; }
 }
 </style>
 </head>
@@ -582,11 +702,7 @@ footer {
 <body>
 
 <header>
-    <img
-        src="./images/logo.png"
-        alt="Trackline"
-        class="header-logo"
-    >
+    <img src="./images/logo.png" alt="Trackline" class="header-logo">
 </header>
 
 <nav>
@@ -598,6 +714,9 @@ footer {
 
     <button id="vehiclesTab"
         onclick="showPage('vehicles')">Vehicle Finder</button>
+
+    <button id="routesTab"
+        onclick="showPage('routes')">Bus Routes</button>
 </nav>
 
 <main>
@@ -627,22 +746,17 @@ footer {
 
         <div class="rail-search">
             <h3>Search Realtime Trains</h3>
-
             <p>Find a train using its headcode, a station code and a date.</p>
 
             <div class="rail-search-grid">
                 <div>
                     <label for="railHeadcode">Headcode</label>
-                    <input id="railHeadcode" maxlength="4"
-                        placeholder="e.g. 1W23">
+                    <input id="railHeadcode" maxlength="4" placeholder="e.g. 1W23">
                 </div>
-
                 <div>
                     <label for="railStation">Station code</label>
-                    <input id="railStation" maxlength="8"
-                        placeholder="e.g. WAT">
+                    <input id="railStation" maxlength="8" placeholder="e.g. WAT">
                 </div>
-
                 <div>
                     <label for="railDate">Date</label>
                     <input id="railDate" type="date">
@@ -650,9 +764,7 @@ footer {
             </div>
 
             <button class="rail-search-button" id="railSearchButton"
-                onclick="searchRailway()">
-                Search services
-            </button>
+                onclick="searchRailway()">Search services</button>
 
             <p id="railSearchStatus" class="status">
                 Enter the details above to search Realtime Trains.
@@ -663,9 +775,7 @@ footer {
             <p class="rail-attribution">
                 Railway data provided by
                 <a href="https://www.realtimetrains.co.uk/"
-                    target="_blank" rel="noopener noreferrer">
-                    Realtime Trains
-                </a>.
+                    target="_blank" rel="noopener noreferrer">Realtime Trains</a>.
             </p>
         </div>
     </section>
@@ -679,33 +789,25 @@ footer {
         </select>
 
         <button class="add" id="addLocationButton"
-            onclick="addLocation()" disabled>
-            Add to journey
-        </button>
+            onclick="addLocation()" disabled>Add to journey</button>
 
         <details class="extra-options" id="customLocationOptions">
             <summary>Extra options</summary>
-
             <div class="extra-options-panel custom-location-panel">
                 <label for="customLocationName">Custom location name</label>
-
                 <input type="text" id="customLocationName"
                     placeholder="Enter a location name">
-
                 <button class="add" onclick="addCustomLocation()">
                     Add custom location
                 </button>
             </div>
         </details>
 
-        <p id="locationCount">
-            Loading the GitHub location database...
-        </p>
+        <p id="locationCount">Loading the GitHub location database...</p>
     </section>
 
     <section class="panel">
         <h2>Your journey</h2>
-
         <p id="journeyHeading"></p>
 
         <table>
@@ -725,84 +827,51 @@ footer {
             Export to Excel (.xlsx)
         </button>
 
-        <button class="remove" onclick="clearJourney()">
-            Clear journey
-        </button>
-
+        <button class="remove" onclick="clearJourney()">Clear journey</button>
         <br>
-
         <button class="present-button" onclick="openPresentation()">
             Present full-screen
         </button>
     </section>
-
 </div>
 
 <div id="locationsPage" class="hidden">
-
     <section class="panel">
         <h2>Location Library</h2>
-
         <p>
             This list is managed through the
             <strong>locations.json</strong> file in the GitHub repository.
             Changes made here are not saved.
         </p>
-
-        <p id="libraryStatus" class="status">
-            Loading locations...
-        </p>
+        <p id="libraryStatus" class="status">Loading locations...</p>
     </section>
 
     <section class="panel">
         <h2>Saved locations</h2>
-
-        <input id="locationSearch"
-            placeholder="Search locations..."
+        <input id="locationSearch" placeholder="Search locations..."
             oninput="renderLocations()">
-
         <p id="libraryCount"></p>
-
         <table>
-            <thead>
-                <tr>
-                    <th>Location name</th>
-                </tr>
-            </thead>
+            <thead><tr><th>Location name</th></tr></thead>
             <tbody id="libraryList"></tbody>
         </table>
-
-        <p id="libraryEmpty" class="hidden">
-            No locations found.
-        </p>
+        <p id="libraryEmpty" class="hidden">No locations found.</p>
     </section>
-
 </div>
 
-<!-- VEHICLE FINDER PAGE -->
-
 <div id="vehiclesPage" class="hidden">
-
     <section class="panel">
         <h2>Vehicle Finder</h2>
-
         <p>
             Search for a bus or coach by its registration or fleet number.
             Trackline will look up the vehicle using bustimes.org.
         </p>
 
         <label for="vehicleQuery">Registration or fleet number</label>
-
         <div class="vehicle-search">
-            <input
-                id="vehicleQuery"
-                type="text"
-                placeholder="e.g. PO54 ADV"
-                maxlength="50"
-            >
-
-            <button id="vehicleSearchButton"
-                onclick="searchVehicle()">
+            <input id="vehicleQuery" type="text"
+                placeholder="e.g. PO54 ADV" maxlength="50">
+            <button id="vehicleSearchButton" onclick="searchVehicle()">
                 Search vehicles
             </button>
         </div>
@@ -815,48 +884,104 @@ footer {
 
         <p class="vehicle-attribution">
             Vehicle information provided by
-            <a href="https://bustimes.org/"
-                target="_blank" rel="noopener noreferrer">
-                bustimes.org
-            </a>.
+            <a href="https://bustimes.org/" target="_blank"
+                rel="noopener noreferrer">bustimes.org</a>.
         </p>
+    </section>
+</div>
+
+<!-- BUS ROUTES PAGE -->
+
+<div id="routesPage" class="hidden">
+
+    <section class="panel">
+        <h2>Bus Routes</h2>
+        <p>
+            Search for bus routes across the UK using route numbers or names.
+            Select a route to see its available journeys and stops.
+        </p>
+
+        <label for="busRouteQuery">Route number or name</label>
+
+        <div class="bus-search">
+            <input id="busRouteQuery" type="text"
+                placeholder="e.g. 23, 700, Coastliner">
+            <button id="busRouteSearchButton" onclick="searchBusRoutes()">
+                Search routes
+            </button>
+        </div>
+
+        <p id="busRouteSearchStatus" class="status">
+            Enter a route number or name to get started.
+        </p>
+
+        <div id="busRouteResults" class="bus-results"></div>
+
+        <p class="bus-attribution">
+            Bus route and timetable information provided by
+            <a href="https://bustimes.org/" target="_blank"
+                rel="noopener noreferrer">bustimes.org</a>.
+        </p>
+    </section>
+
+    <section class="panel hidden" id="busRouteDetails">
+        <button class="bus-back-button" onclick="backToBusSearch()">
+            ← Back to search
+        </button>
+
+        <div id="busRouteHeading" class="bus-route-heading"></div>
+
+        <h3 class="bus-section-title">Available journeys</h3>
+        <p id="busTripStatus" class="status">Select a journey below.</p>
+
+        <div id="busTrips" class="bus-trips"></div>
+    </section>
+
+    <section class="panel hidden" id="busTripDetails">
+        <button class="bus-back-button" onclick="backToBusRoute()">
+            ← Back to journeys
+        </button>
+
+        <div id="busTripHeading" class="bus-route-heading"></div>
+
+        <button id="busImportButton" class="bus-import-button"
+            onclick="importBusTrip()" disabled>
+            Use this journey in Journey Builder
+        </button>
+
+        <h3 class="bus-section-title">Calling points</h3>
+        <p id="busStopStatus" class="status">Loading stops...</p>
+
+        <div id="busStops" class="bus-stops"></div>
     </section>
 
 </div>
 
 </main>
 
-<footer>Trackline · Version 0.9</footer>
+<footer>Trackline · Version 1.0</footer>
 
 <div id="presentationScreen" class="presentation-screen">
-
     <div class="presentation-header">
-
         <div class="presentation-heading">
             <div id="presentationHeadcode" class="presentation-headcode"></div>
-            <div id="presentationDestination" class="presentation-destination"></div>
+            <div id="presentationDestination"
+                class="presentation-destination"></div>
         </div>
-
         <button class="presentation-back" onclick="closePresentation()">
             ← Back
         </button>
-
     </div>
-
     <div id="presentationList" class="presentation-list"></div>
-
 </div>
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
 <script>
-
 let locations = [];
 let locationsLoaded = false;
 
-let journey = JSON.parse(
-    localStorage.getItem("journey") || "[]"
-);
+let journey = JSON.parse(localStorage.getItem("journey") || "[]");
 
 journey.forEach(location => {
     if (location.time === undefined) location.time = "";
@@ -872,6 +997,24 @@ function saveJourney() {
 
 const RAILWAY_API = "https://journey-builder-api.jstew88888888.workers.dev";
 const VEHICLE_API = "https://journey-builder-api.jstew88888888.workers.dev";
+const BUS_API = "https://journey-builder-api.jstew88888888.workers.dev";
+
+/* PAGE NAVIGATION */
+
+function showPage(page) {
+    const pages = ["journey", "locations", "vehicles", "routes"];
+
+    pages.forEach(name => {
+        document.getElementById(name + "Page")
+            .classList.toggle("hidden", name !== page);
+
+        document.getElementById(name + "Tab")
+            .classList.toggle("active", name === page);
+    });
+
+    if (page === "locations") renderLocations();
+    if (page === "journey") renderJourney();
+}
 
 /* VEHICLE FINDER */
 
@@ -899,35 +1042,28 @@ async function searchVehicle() {
 
     try {
         const params = new URLSearchParams({ query });
-
         const response = await fetch(
             `${VEHICLE_API}/vehicle?${params.toString()}`
         );
-
         const data = await response.json();
 
         if (!response.ok || data.status !== "ok") {
-            throw new Error(
-                data.message || "The vehicle search could not be completed."
-            );
+            throw new Error(data.message || "The vehicle search could not be completed.");
         }
 
-        if (!data.found || !Array.isArray(data.results) || data.results.length === 0) {
+        if (!data.found || !Array.isArray(data.results) || !data.results.length) {
             status.textContent = "No matching vehicles were found.";
-            status.classList.remove("error");
 
             const message = document.createElement("div");
             message.className = "vehicle-not-found";
-            message.textContent =
-                "We couldn't find a vehicle matching '" + query +
-                "'. Check the registration or fleet number and try again.";
+            message.textContent = "We couldn't find a vehicle matching '" +
+                query + "'. Check the registration or fleet number and try again.";
 
             results.appendChild(message);
             return;
         }
 
-        status.textContent =
-            data.count + " matching vehicle" +
+        status.textContent = data.count + " matching vehicle" +
             (data.count === 1 ? "" : "s") + " found.";
 
         data.results.forEach(vehicle => {
@@ -936,19 +1072,13 @@ async function searchVehicle() {
 
     } catch (error) {
         console.error("Vehicle lookup error:", error);
-
-        status.textContent =
-            error.message || "Could not contact bustimes.org.";
-
+        status.textContent = error.message || "Could not contact bustimes.org.";
         status.classList.add("error");
-
     } finally {
         button.disabled = false;
         button.textContent = "Search vehicles";
     }
 }
-
-/* Build a vehicle result card safely using DOM elements. */
 
 function createVehicleCard(vehicle) {
     const card = document.createElement("article");
@@ -957,7 +1087,6 @@ function createVehicleCard(vehicle) {
     const header = document.createElement("div");
     header.className = "vehicle-result-header";
 
-    // Apply the vehicle's bustimes.org livery to the header.
     if (vehicle.livery?.left) {
         header.style.background = vehicle.livery.left;
     }
@@ -968,8 +1097,7 @@ function createVehicleCard(vehicle) {
 
     const operator = document.createElement("div");
     operator.className = "vehicle-operator";
-    operator.textContent =
-        vehicle.operator?.name || "Operator not listed";
+    operator.textContent = vehicle.operator?.name || "Operator not listed";
 
     header.append(registration, operator);
 
@@ -978,36 +1106,17 @@ function createVehicleCard(vehicle) {
 
     const type = document.createElement("div");
     type.className = "vehicle-type";
-    type.textContent =
-        vehicle.vehicle_type?.name || "Vehicle type not supplied";
-
+    type.textContent = vehicle.vehicle_type?.name || "Vehicle type not supplied";
     body.appendChild(type);
 
     const badges = document.createElement("div");
 
-    if (vehicle.vehicle_type?.style) {
-        addVehicleBadge(badges, vehicle.vehicle_type.style);
-    }
-
-    if (vehicle.vehicle_type?.fuel) {
-        addVehicleBadge(badges, vehicle.vehicle_type.fuel);
-    }
-
-    if (vehicle.vehicle_type?.electric) {
-        addVehicleBadge(badges, "Electric");
-    }
-
-    if (vehicle.vehicle_type?.coach) {
-        addVehicleBadge(badges, "Coach");
-    }
-
-    if (vehicle.vehicle_type?.double_decker) {
-        addVehicleBadge(badges, "Double decker");
-    }
-
-    if (vehicle.withdrawn) {
-        addVehicleBadge(badges, "Withdrawn");
-    }
+    if (vehicle.vehicle_type?.style) addVehicleBadge(badges, vehicle.vehicle_type.style);
+    if (vehicle.vehicle_type?.fuel) addVehicleBadge(badges, vehicle.vehicle_type.fuel);
+    if (vehicle.vehicle_type?.electric) addVehicleBadge(badges, "Electric");
+    if (vehicle.vehicle_type?.coach) addVehicleBadge(badges, "Coach");
+    if (vehicle.vehicle_type?.double_decker) addVehicleBadge(badges, "Double decker");
+    if (vehicle.withdrawn) addVehicleBadge(badges, "Withdrawn");
 
     body.appendChild(badges);
 
@@ -1039,10 +1148,7 @@ function createVehicleCard(vehicle) {
 
     if (vehicle.slug) {
         const link = document.createElement("a");
-
-        link.href = "https://bustimes.org/vehicles/" +
-            encodeURIComponent(vehicle.slug);
-
+        link.href = "https://bustimes.org/vehicles/" + encodeURIComponent(vehicle.slug);
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = "View vehicle on bustimes.org";
@@ -1050,12 +1156,10 @@ function createVehicleCard(vehicle) {
         link.style.marginTop = "16px";
         link.style.color = "#1673c9";
         link.style.fontSize = "13px";
-
         body.appendChild(link);
     }
 
     card.append(header, body);
-
     return card;
 }
 
@@ -1064,7 +1168,6 @@ function formatRegistration(registration) {
 
     const value = String(registration).replace(/\s+/g, "").toUpperCase();
 
-    // Display modern UK registrations with a space.
     if (/^[A-Z]{2}[0-9]{2}[A-Z]{3}$/.test(value)) {
         return value.slice(0, 4) + " " + value.slice(4);
     }
@@ -1078,16 +1181,11 @@ function addVehicleBadge(container, value) {
     const badge = document.createElement("span");
     badge.className = "vehicle-badge";
     badge.textContent = value;
-
     container.appendChild(badge);
 }
 
 function addVehicleField(container, label, value) {
-    if (
-        value === null ||
-        value === undefined ||
-        value === ""
-    ) return;
+    if (value === null || value === undefined || value === "") return;
 
     const field = document.createElement("div");
     field.className = "vehicle-field";
@@ -1104,24 +1202,453 @@ function addVehicleField(container, label, value) {
     container.appendChild(field);
 }
 
-// Allow Enter to trigger vehicle search.
-document.getElementById("vehicleQuery")
-    .addEventListener("keydown", event => {
-        if (event.key === "Enter") {
-            searchVehicle();
+document.getElementById("vehicleQuery").addEventListener("keydown", event => {
+    if (event.key === "Enter") searchVehicle();
+});
+
+/* BUS ROUTES */
+
+let selectedBusService = null;
+let selectedBusTrip = null;
+let selectedBusTripData = null;
+
+async function searchBusRoutes() {
+    const input = document.getElementById("busRouteQuery");
+    const button = document.getElementById("busRouteSearchButton");
+    const status = document.getElementById("busRouteSearchStatus");
+    const results = document.getElementById("busRouteResults");
+
+    const query = input.value.trim();
+
+    results.innerHTML = "";
+    document.getElementById("busRouteDetails").classList.add("hidden");
+    document.getElementById("busTripDetails").classList.add("hidden");
+
+    status.classList.remove("error");
+
+    if (!query) {
+        status.textContent = "Please enter a route number or name.";
+        status.classList.add("error");
+        input.focus();
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Searching...";
+    status.textContent = "Searching UK bus routes...";
+
+    try {
+        const params = new URLSearchParams({ query });
+
+        const response = await fetch(
+            `${BUS_API}/routes?${params.toString()}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "ok") {
+            throw new Error(data.message || "The route search failed.");
         }
+
+        if (!Array.isArray(data.results) || data.results.length === 0) {
+            status.textContent = "No matching bus routes were found.";
+            return;
+        }
+
+        status.textContent =
+            data.count + " matching route result" +
+            (data.count === 1 ? "" : "s") + " returned.";
+
+        data.results.forEach(service => {
+            results.appendChild(createBusRouteCard(service));
+        });
+
+        if (data.next) {
+            const note = document.createElement("p");
+            note.className = "bus-empty";
+            note.textContent =
+                "More results are available from Bustimes. Pagination will be added in a future update.";
+            results.appendChild(note);
+        }
+
+    } catch (error) {
+        console.error("Bus route search error:", error);
+        status.textContent = error.message || "Could not contact Bustimes.";
+        status.classList.add("error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Search routes";
+    }
+}
+
+function createBusRouteCard(service) {
+    const card = document.createElement("article");
+    card.className = "bus-result";
+
+    const heading = document.createElement("h3");
+    heading.textContent = service.line_name || "Unnamed route";
+
+    const description = document.createElement("p");
+    description.textContent =
+        service.description || "No route description supplied.";
+
+    const operator = document.createElement("p");
+    operator.textContent = "Operator code: " +
+        (Array.isArray(service.operator) && service.operator.length
+            ? service.operator.join(", ")
+            : "Not supplied");
+
+    const region = document.createElement("p");
+    region.textContent = "Region: " + (service.region_id || "Not specified");
+
+    const button = document.createElement("button");
+    button.textContent = "View route and journeys";
+    button.addEventListener("click", () => loadBusRoute(service, button));
+
+    card.append(heading, description, operator, region, button);
+    return card;
+}
+
+async function loadBusRoute(service, button) {
+    selectedBusService = service;
+    selectedBusTrip = null;
+    selectedBusTripData = null;
+
+    button.disabled = true;
+    button.textContent = "Loading...";
+
+    const details = document.getElementById("busRouteDetails");
+    const tripDetails = document.getElementById("busTripDetails");
+    const heading = document.getElementById("busRouteHeading");
+    const tripsContainer = document.getElementById("busTrips");
+    const status = document.getElementById("busTripStatus");
+
+    tripDetails.classList.add("hidden");
+    details.classList.remove("hidden");
+
+    heading.innerHTML = "";
+    tripsContainer.innerHTML = "";
+    status.classList.remove("error");
+    status.textContent = "Loading route and available journeys...";
+
+    try {
+        const params = new URLSearchParams({ id: String(service.id) });
+
+        const response = await fetch(
+            `${BUS_API}/route?${params.toString()}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "ok") {
+            throw new Error(data.message || "Could not load this route.");
+        }
+
+        selectedBusService = data.service;
+
+        const title = document.createElement("h3");
+        title.textContent = data.service.line_name || "Unnamed route";
+
+        const description = document.createElement("div");
+        description.className = "bus-route-description";
+        description.textContent =
+            data.service.description || "No route description supplied.";
+
+        const operator = document.createElement("p");
+        operator.textContent = "Operator code: " +
+            (Array.isArray(data.service.operator)
+                ? data.service.operator.join(", ")
+                : "Not supplied");
+
+        heading.append(title, description, operator);
+
+        const trips = Array.isArray(data.trips) ? data.trips : [];
+
+        if (!trips.length) {
+            status.textContent = "No journeys were returned for this route.";
+            return;
+        }
+
+        status.textContent = trips.length + " journey(s) available.";
+
+        trips.forEach(trip => {
+            tripsContainer.appendChild(createBusTripCard(trip));
+        });
+
+        if (data.next) {
+            const note = document.createElement("p");
+            note.className = "bus-empty";
+            note.textContent =
+                "This route has more journeys than are currently displayed. More pages can be added later.";
+            tripsContainer.appendChild(note);
+        }
+
+        details.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    } catch (error) {
+        console.error("Bus route details error:", error);
+        status.textContent = error.message || "Could not load this route.";
+        status.classList.add("error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "View route and journeys";
+    }
+}
+
+function createBusTripCard(trip) {
+    const card = document.createElement("article");
+    card.className = "bus-trip";
+
+    const heading = document.createElement("div");
+    heading.className = "bus-trip-heading";
+    heading.textContent = trip.headsign || "Destination not supplied";
+
+    const times = document.createElement("p");
+    times.textContent =
+        "Departure: " + (trip.start || "Unknown") +
+        " · Arrival: " + (trip.end || "Unknown");
+
+    const operator = document.createElement("p");
+    operator.textContent =
+        "Operator: " + (trip.operator?.name || "Not supplied");
+
+    const code = document.createElement("p");
+    code.className = "bus-trip-meta";
+    code.textContent =
+        "Journey ID: " + trip.id +
+        (trip.vehicle_journey_code
+            ? " · Vehicle journey: " + trip.vehicle_journey_code
+            : "");
+
+    const button = document.createElement("button");
+    button.textContent = "View stops";
+    button.addEventListener("click", () => loadBusTrip(trip, button));
+
+    card.append(heading, times, operator, code, button);
+    return card;
+}
+
+async function loadBusTrip(trip, button) {
+    selectedBusTrip = trip;
+    selectedBusTripData = null;
+
+    button.disabled = true;
+    button.textContent = "Loading stops...";
+
+    const panel = document.getElementById("busTripDetails");
+    const heading = document.getElementById("busTripHeading");
+    const status = document.getElementById("busStopStatus");
+    const stops = document.getElementById("busStops");
+    const importButton = document.getElementById("busImportButton");
+
+    stops.innerHTML = "";
+    heading.innerHTML = "";
+    importButton.disabled = true;
+
+    status.classList.remove("error");
+    status.textContent = "Retrieving the full journey and its stops...";
+
+    try {
+        const params = new URLSearchParams({ id: String(trip.id) });
+
+        const response = await fetch(
+            `${BUS_API}/trip?${params.toString()}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "ok" || !data.trip) {
+            throw new Error(data.message || "Could not load this journey.");
+        }
+
+        selectedBusTripData = data.trip;
+
+        const title = document.createElement("h3");
+        title.textContent =
+            data.trip.service?.line_name || selectedBusService?.line_name || "Bus journey";
+
+        const destination = document.createElement("div");
+        destination.className = "bus-route-description";
+        destination.textContent =
+            "Destination: " + (data.trip.headsign || "Unknown");
+
+        const times = document.createElement("p");
+        times.textContent =
+            "Journey time: " + (data.trip.start || "Unknown") +
+            " – " + (data.trip.end || "Unknown");
+
+        heading.append(title, destination, times);
+
+        const callingPoints = Array.isArray(data.trip.times)
+            ? data.trip.times
+            : [];
+
+        if (!callingPoints.length) {
+            status.textContent = "No stop information was supplied for this journey.";
+            return;
+        }
+
+        status.textContent =
+            callingPoints.length + " stops found.";
+
+        callingPoints.forEach((point, index) => {
+            stops.appendChild(createBusStop(point, index));
+        });
+
+        importButton.disabled = false;
+
+        panel.classList.remove("hidden");
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    } catch (error) {
+        console.error("Bus trip details error:", error);
+        status.textContent = error.message || "Could not load the stops.";
+        status.classList.add("error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "View stops";
+    }
+}
+
+function createBusStop(point, index) {
+    const row = document.createElement("div");
+    row.className = "bus-stop";
+
+    const number = document.createElement("div");
+    number.className = "bus-stop-number";
+    number.textContent = index + 1;
+
+    const content = document.createElement("div");
+    content.className = "bus-stop-content";
+
+    const name = document.createElement("div");
+    name.className = "bus-stop-name";
+    name.textContent = point.stop?.name || "Unknown stop";
+
+    const code = document.createElement("div");
+    code.className = "bus-stop-code";
+    code.textContent = "ATCO code: " +
+        (point.stop?.atco_code || "Not supplied");
+
+    const time = document.createElement("div");
+    time.className = "bus-stop-time";
+
+    const arrival = point.aimed_arrival_time;
+    const departure = point.aimed_departure_time;
+
+    if (arrival && departure && arrival !== departure) {
+        time.textContent = "Arr " + arrival + " · Dep " + departure;
+    } else if (arrival || departure) {
+        time.textContent = arrival || departure;
+    } else {
+        time.textContent = "No scheduled time supplied";
+    }
+
+    const coordinate = document.createElement("div");
+    coordinate.className = "bus-stop-coordinate";
+
+    const location = point.stop?.location;
+
+    if (Array.isArray(location) && location.length >= 2) {
+        coordinate.textContent =
+            "Coordinates: " + location[1] + ", " + location[0];
+    } else {
+        coordinate.textContent = "Coordinates unavailable";
+    }
+
+    content.append(name, code, time, coordinate);
+    row.append(number, content);
+
+    return row;
+}
+
+function importBusTrip() {
+    if (!selectedBusTripData) return;
+
+    const trip = selectedBusTripData;
+
+    const callingPoints = Array.isArray(trip.times)
+        ? trip.times
+        : [];
+
+    if (!callingPoints.length) {
+        alert("There are no stops to import.");
+        return;
+    }
+
+    const importedJourney = callingPoints.map(point => {
+        const arrival = point.aimed_arrival_time || "";
+        const departure = point.aimed_departure_time || "";
+
+        let time = departure || arrival;
+
+        if (arrival && departure && arrival !== departure) {
+            time = "Arr " + arrival + " / Dep " + departure;
+        }
+
+        return {
+            name: point.stop?.name || "Unknown stop",
+            time,
+            delay: "",
+            extraDetails: "",
+            busImported: true
+        };
     });
 
-/* REALTIME TRAINS */
+    journey = importedJourney;
 
-/* Safely extract a readable station name from RTT data. */
+    const lineName =
+        trip.service?.line_name ||
+        selectedBusService?.line_name ||
+        "Bus journey";
+
+    const headsign = trip.headsign || "Unknown destination";
+
+    document.getElementById("headcode").value = lineName;
+    document.getElementById("destination").value = headsign;
+
+    if (trip.operator?.name) {
+        document.getElementById("operator").value = trip.operator.name;
+    }
+
+    document.getElementById("serviceType").value = "Stopping passenger";
+
+    saveJourney();
+    renderJourney();
+
+    showPage("journey");
+
+    document.getElementById("journeyHeading").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+function backToBusSearch() {
+    document.getElementById("busTripDetails").classList.add("hidden");
+    document.getElementById("busRouteDetails").classList.add("hidden");
+    document.getElementById("busRouteQuery").focus();
+}
+
+function backToBusRoute() {
+    document.getElementById("busTripDetails").classList.add("hidden");
+    document.getElementById("busRouteDetails").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+document.getElementById("busRouteQuery").addEventListener("keydown", event => {
+    if (event.key === "Enter") searchBusRoutes();
+});
+
+/* REALTIME TRAINS */
 
 function getLocationDescription(items) {
     if (!Array.isArray(items) || !items.length) return "Unknown";
 
     return items.map(item => {
         if (typeof item === "string") return item;
-
         if (!item || typeof item !== "object") return "Unknown";
 
         return item.description ||
@@ -1134,18 +1661,13 @@ function getLocationDescription(items) {
     }).join(", ");
 }
 
-/* Convert RTT times into HH:MM. */
-
 function formatRailTime(value) {
     if (value === null || value === undefined || value === "") return "";
 
     const text = String(value).trim();
-
     const isoMatch = text.match(/T(\d{2}):(\d{2})(?::\d{2})?/);
 
-    if (isoMatch) {
-        return isoMatch[1] + ":" + isoMatch[2];
-    }
+    if (isoMatch) return isoMatch[1] + ":" + isoMatch[2];
 
     if (/^\d{4}$/.test(text)) {
         return text.slice(0, 2) + ":" + text.slice(2);
@@ -1153,27 +1675,18 @@ function formatRailTime(value) {
 
     const timeMatch = text.match(/^(\d{2}):(\d{2})/);
 
-    if (timeMatch) {
-        return timeMatch[1] + ":" + timeMatch[2];
-    }
+    if (timeMatch) return timeMatch[1] + ":" + timeMatch[2];
 
     return text;
 }
-
-/* Get the best available time for a calling point. */
 
 function getCallingPointTime(point, index, total) {
     const arrival = formatRailTime(point.arrival);
     const departure = formatRailTime(point.departure);
     const pass = formatRailTime(point.pass);
 
-    if (index === 0) {
-        return departure || arrival || pass;
-    }
-
-    if (index === total - 1) {
-        return arrival || departure || pass;
-    }
+    if (index === 0) return departure || arrival || pass;
+    if (index === total - 1) return arrival || departure || pass;
 
     if (arrival && departure && arrival !== departure) {
         return "Arr " + arrival + " / Dep " + departure;
@@ -1181,8 +1694,6 @@ function getCallingPointTime(point, index, total) {
 
     return arrival || departure || pass;
 }
-
-/* Find the full UID returned by the search result. */
 
 function getUniqueIdentity(service) {
     const metadata = service.scheduleMetadata || {};
@@ -1199,8 +1710,6 @@ function getUniqueIdentity(service) {
     ) || "";
 }
 
-/* Get the operator name from the full service response. */
-
 function getOperatorName(data) {
     const metadata = data.scheduleMetadata || {};
     const operator = metadata.operator || {};
@@ -1215,15 +1724,9 @@ function getOperatorName(data) {
         "";
 }
 
-/* Search for services. */
-
 async function searchRailway() {
-    const headcode = document.getElementById("railHeadcode")
-        .value.trim().toUpperCase();
-
-    const station = document.getElementById("railStation")
-        .value.trim().toUpperCase();
-
+    const headcode = document.getElementById("railHeadcode").value.trim().toUpperCase();
+    const station = document.getElementById("railStation").value.trim().toUpperCase();
     const date = document.getElementById("railDate").value;
 
     const status = document.getElementById("railSearchStatus");
@@ -1252,16 +1755,11 @@ async function searchRailway() {
 
     button.disabled = true;
     button.textContent = "Searching...";
-
     status.classList.remove("error");
     status.textContent = "Contacting Realtime Trains...";
 
     try {
-        const query = new URLSearchParams({
-            headcode,
-            station,
-            date
-        });
+        const query = new URLSearchParams({ headcode, station, date });
 
         const response = await fetch(
             `${RAILWAY_API}/search?${query.toString()}`
@@ -1275,23 +1773,18 @@ async function searchRailway() {
 
         if (!Array.isArray(data.results) || data.results.length === 0) {
             status.textContent =
-                data.message ||
-                "No matching services were found for that headcode.";
+                data.message || "No matching services were found for that headcode.";
             return;
         }
 
-        status.textContent =
-            data.resultCount + " matching service(s) found.";
+        status.textContent = data.resultCount + " matching service(s) found.";
 
         data.results.forEach((service, index) => {
             const metadata = service.scheduleMetadata || {};
 
             const origin = getLocationDescription(service.origin);
             const destination = getLocationDescription(service.destination);
-
-            const trainHeadcode =
-                metadata.trainReportingIdentity || headcode;
-
+            const trainHeadcode = metadata.trainReportingIdentity || headcode;
             const uniqueIdentity = getUniqueIdentity(service);
 
             const result = document.createElement("div");
@@ -1302,8 +1795,7 @@ async function searchRailway() {
                 trainHeadcode + " — " + origin + " to " + destination;
 
             const details = document.createElement("p");
-            details.textContent =
-                "Service " + (index + 1) +
+            details.textContent = "Service " + (index + 1) +
                 (uniqueIdentity ? " · UID: " + uniqueIdentity : " · UID unavailable");
 
             const dateLine = document.createElement("p");
@@ -1328,29 +1820,17 @@ async function searchRailway() {
 
     } catch (error) {
         console.error("Realtime Trains search error:", error);
-
-        status.textContent =
-            error.message ||
+        status.textContent = error.message ||
             "Could not contact the railway service. Please try again.";
-
         status.classList.add("error");
-
     } finally {
         button.disabled = false;
         button.textContent = "Search services";
     }
 }
 
-/* Fetch and import a full train service. */
-
 async function importRailwayService(options) {
-    const {
-        headcode,
-        uniqueIdentity,
-        date,
-        button,
-        status
-    } = options;
+    const { headcode, uniqueIdentity, button, status } = options;
 
     if (!uniqueIdentity) {
         status.textContent =
@@ -1361,14 +1841,11 @@ async function importRailwayService(options) {
 
     button.disabled = true;
     button.textContent = "Loading timetable...";
-
     status.classList.remove("error");
     status.textContent = "Fetching the full train timetable...";
 
     try {
-        const query = new URLSearchParams({
-            uniqueIdentity
-        });
+        const query = new URLSearchParams({ uniqueIdentity });
 
         const response = await fetch(
             `${RAILWAY_API}/service?${query.toString()}`
@@ -1377,54 +1854,35 @@ async function importRailwayService(options) {
         const data = await response.json();
 
         if (!response.ok || data.status !== "ok") {
-            throw new Error(
-                data.message || "Could not retrieve the full train timetable."
-            );
+            throw new Error(data.message || "Could not retrieve the full train timetable.");
         }
 
         if (!Array.isArray(data.locations) || data.locations.length === 0) {
             throw new Error("The timetable did not contain any locations.");
         }
 
-        let callingPoints = data.locations.filter(point =>
-            point.isStop === true
-        );
+        let callingPoints = data.locations.filter(point => point.isStop === true);
 
         if (callingPoints.length === 0) {
             callingPoints = data.locations.filter(point => {
                 const displayAs = String(point.displayAs || "").toUpperCase();
                 const callType = String(point.scheduledCallType || "").toUpperCase();
 
-                return displayAs !== "PASS" &&
-                    !callType.includes("PASS");
+                return displayAs !== "PASS" && !callType.includes("PASS");
             });
         }
 
         if (callingPoints.length === 0) {
-            throw new Error(
-                "The timetable was found, but no stopping locations could be identified."
-            );
+            throw new Error("No stopping locations could be identified.");
         }
 
-        const importedJourney = callingPoints.map((point, index) => {
-            const name =
-                point.name ||
-                point.location?.description ||
-                point.location?.name ||
-                "Unknown location";
-
-            return {
-                name,
-                time: getCallingPointTime(
-                    point,
-                    index,
-                    callingPoints.length
-                ),
-                delay: "",
-                extraDetails: "",
-                railwayImported: true
-            };
-        });
+        const importedJourney = callingPoints.map((point, index) => ({
+            name: point.name || point.location?.description || "Unknown location",
+            time: getCallingPointTime(point, index, callingPoints.length),
+            delay: "",
+            extraDetails: "",
+            railwayImported: true
+        }));
 
         const lastStop = importedJourney[importedJourney.length - 1];
 
@@ -1435,9 +1893,7 @@ async function importRailwayService(options) {
 
         const operatorName = getOperatorName(data);
 
-        if (operatorName) {
-            document.getElementById("operator").value = operatorName;
-        }
+        if (operatorName) document.getElementById("operator").value = operatorName;
 
         saveJourney();
         renderJourney();
@@ -1458,18 +1914,13 @@ async function importRailwayService(options) {
 
     } catch (error) {
         console.error("Full timetable import error:", error);
-
-        status.textContent =
-            "Could not import this service: " + error.message;
-
+        status.textContent = "Could not import this service: " + error.message;
         status.classList.add("error");
-
         button.disabled = false;
         button.textContent = "Try again";
     }
 }
 
-// Set today's date as the initial search date.
 document.getElementById("railDate").value =
     new Date().toLocaleDateString("en-CA");
 
@@ -1505,60 +1956,29 @@ async function loadLocations() {
         renderSelect();
         renderLocations();
 
-        status.textContent =
-            "Connected. " + locations.length +
+        status.textContent = "Connected. " + locations.length +
             " locations loaded from GitHub.";
-
         status.classList.remove("error");
 
     } catch (error) {
         console.error("Could not load locations:", error);
 
-        select.innerHTML =
-            '<option value="">Locations could not be loaded</option>';
-
+        select.innerHTML = '<option value="">Locations could not be loaded</option>';
         select.disabled = true;
         document.getElementById("addLocationButton").disabled = true;
 
         count.textContent =
-            "Could not load the GitHub location database. " +
-            "Check that data/locations.json exists and contains valid JSON.";
+            "Could not load the GitHub location database. Check that data/locations.json exists and contains valid JSON.";
 
         status.textContent =
             "Could not connect to the location database. " + error.message;
-
         status.classList.add("error");
     }
 }
 
-function showPage(page) {
-    document.getElementById("journeyPage")
-        .classList.toggle("hidden", page !== "journey");
-
-    document.getElementById("locationsPage")
-        .classList.toggle("hidden", page !== "locations");
-
-    document.getElementById("vehiclesPage")
-        .classList.toggle("hidden", page !== "vehicles");
-
-    document.getElementById("journeyTab")
-        .classList.toggle("active", page === "journey");
-
-    document.getElementById("locationsTab")
-        .classList.toggle("active", page === "locations");
-
-    document.getElementById("vehiclesTab")
-        .classList.toggle("active", page === "vehicles");
-
-    if (page === "locations") renderLocations();
-    if (page === "journey") renderJourney();
-}
-
 function renderLocations() {
     const list = document.getElementById("libraryList");
-
-    const search = document.getElementById("locationSearch")
-        .value.toLowerCase();
+    const search = document.getElementById("locationSearch").value.toLowerCase();
 
     list.innerHTML = "";
 
@@ -1575,7 +1995,6 @@ function renderLocations() {
     filtered.forEach(location => {
         const row = document.createElement("tr");
         const name = document.createElement("td");
-
         name.textContent = location.name;
         row.appendChild(name);
         list.appendChild(row);
@@ -1584,28 +2003,22 @@ function renderLocations() {
 
 function renderSelect() {
     const select = document.getElementById("locationSelect");
-
     select.innerHTML = "";
 
     const placeholder = document.createElement("option");
     placeholder.value = "";
     placeholder.textContent = "-- Select a location --";
-
     select.appendChild(placeholder);
 
     locations.forEach(location => {
         const option = document.createElement("option");
-
         option.value = location.id;
         option.textContent = location.name;
-
         select.appendChild(option);
     });
 
     select.disabled = locations.length === 0;
-
-    document.getElementById("addLocationButton").disabled =
-        locations.length === 0;
+    document.getElementById("addLocationButton").disabled = locations.length === 0;
 
     document.getElementById("locationCount").textContent =
         locations.length + " available locations, loaded from GitHub.";
@@ -1614,13 +2027,8 @@ function renderSelect() {
 function addLocation() {
     if (!locationsLoaded) return;
 
-    const id = Number(
-        document.getElementById("locationSelect").value
-    );
-
-    const location = locations.find(item =>
-        Number(item.id) === id
-    );
+    const id = Number(document.getElementById("locationSelect").value);
+    const location = locations.find(item => Number(item.id) === id);
 
     if (!location) return;
 
@@ -1646,7 +2054,7 @@ function addCustomLocation() {
     }
 
     journey.push({
-        name: name,
+        name,
         time: "",
         delay: "",
         extraDetails: "",
@@ -1657,17 +2065,14 @@ function addCustomLocation() {
     renderJourney();
 
     input.value = "";
-
     document.getElementById("customLocationOptions").open = false;
 }
 
 function moveLocation(index, direction) {
     const newIndex = index + direction;
-
     if (newIndex < 0 || newIndex >= journey.length) return;
 
-    [journey[index], journey[newIndex]] =
-        [journey[newIndex], journey[index]];
+    [journey[index], journey[newIndex]] = [journey[newIndex], journey[index]];
 
     saveJourney();
     renderJourney();
@@ -1675,7 +2080,6 @@ function moveLocation(index, direction) {
 
 function removeLocation(index) {
     journey.splice(index, 1);
-
     saveJourney();
     renderJourney();
 }
@@ -1684,7 +2088,6 @@ function clearJourney() {
     if (!confirm("Clear the entire journey?")) return;
 
     journey = [];
-
     saveJourney();
     renderJourney();
 }
@@ -1692,18 +2095,13 @@ function clearJourney() {
 function getExtraLine(location) {
     const parts = [];
 
-    if (
-        location.delay !== "" &&
+    if (location.delay !== "" &&
         location.delay !== null &&
-        location.delay !== undefined
-    ) {
+        location.delay !== undefined) {
         parts.push("+" + location.delay + " delay");
     }
 
-    if (
-        location.extraDetails &&
-        location.extraDetails.trim() !== ""
-    ) {
+    if (location.extraDetails && location.extraDetails.trim() !== "") {
         parts.push(location.extraDetails.trim());
     }
 
@@ -1712,25 +2110,21 @@ function getExtraLine(location) {
 
 function updateExtraLine(index) {
     const line = document.getElementById("extraLine-" + index);
-
     if (!line) return;
 
     const text = getExtraLine(journey[index]);
-
     line.textContent = text;
     line.style.display = text ? "block" : "none";
 }
 
 function updateTime(index, value) {
     journey[index].time = value;
-
     saveJourney();
 
     const locationName = document.getElementById("locationName-" + index);
 
     if (locationName) {
-        locationName.textContent =
-            journey[index].name +
+        locationName.textContent = journey[index].name +
             (value.trim() ? " - " + value.trim() : "");
     }
 
@@ -1739,7 +2133,6 @@ function updateTime(index, value) {
 
 function updateDelay(index, value) {
     journey[index].delay = value;
-
     saveJourney();
     updateExtraLine(index);
     renderPresentation();
@@ -1747,7 +2140,6 @@ function updateDelay(index, value) {
 
 function updateExtraDetails(index, value) {
     journey[index].extraDetails = value;
-
     saveJourney();
     updateExtraLine(index);
     renderPresentation();
@@ -1755,19 +2147,16 @@ function updateExtraDetails(index, value) {
 
 function renderJourney() {
     const list = document.getElementById("journeyList");
-
     list.innerHTML = "";
 
     document.getElementById("journeyHeading").textContent =
-        document.getElementById("headcode").value +
-        " to " +
+        document.getElementById("headcode").value + " to " +
         document.getElementById("destination").value;
 
     document.getElementById("emptyMessage").style.display =
         journey.length ? "none" : "block";
 
-    document.getElementById("exportButton").disabled =
-        journey.length === 0;
+    document.getElementById("exportButton").disabled = journey.length === 0;
 
     journey.forEach((location, index) => {
         const row = document.createElement("tr");
@@ -1779,8 +2168,7 @@ function renderJourney() {
 
         const locationName = document.createElement("div");
         locationName.id = "locationName-" + index;
-        locationName.textContent =
-            location.name +
+        locationName.textContent = location.name +
             (location.time && location.time.trim()
                 ? " - " + location.time.trim()
                 : "");
@@ -1829,10 +2217,7 @@ function renderJourney() {
         timeInput.type = "text";
         timeInput.placeholder = "e.g. 16:44";
         timeInput.value = location.time ?? "";
-
-        timeInput.addEventListener("input", () => {
-            updateTime(index, timeInput.value);
-        });
+        timeInput.addEventListener("input", () => updateTime(index, timeInput.value));
 
         const delayLabel = document.createElement("label");
         delayLabel.textContent = "Delay at Location (minutes)";
@@ -1843,10 +2228,7 @@ function renderJourney() {
         delayInput.step = "1";
         delayInput.placeholder = "e.g. 5";
         delayInput.value = location.delay ?? "";
-
-        delayInput.addEventListener("input", () => {
-            updateDelay(index, delayInput.value);
-        });
+        delayInput.addEventListener("input", () => updateDelay(index, delayInput.value));
 
         const detailsLabel = document.createElement("label");
         detailsLabel.textContent = "Extra details";
@@ -1855,22 +2237,17 @@ function renderJourney() {
         detailsInput.type = "text";
         detailsInput.placeholder = "e.g. Driver change";
         detailsInput.value = location.extraDetails ?? "";
-
-        detailsInput.addEventListener("input", () => {
-            updateExtraDetails(index, detailsInput.value);
-        });
+        detailsInput.addEventListener("input", () =>
+            updateExtraDetails(index, detailsInput.value)
+        );
 
         panel.append(
-            timeLabel,
-            timeInput,
-            delayLabel,
-            delayInput,
-            detailsLabel,
-            detailsInput
+            timeLabel, timeInput,
+            delayLabel, delayInput,
+            detailsLabel, detailsInput
         );
 
         extraOptions.append(summary, panel);
-
         actions.append(up, down, remove, extraOptions);
         row.append(number, name, actions);
         list.appendChild(row);
@@ -1879,21 +2256,17 @@ function renderJourney() {
     renderPresentation();
 }
 
-/* Full-screen presentation functions */
+/* FULL-SCREEN PRESENTATION */
 
 function openPresentation() {
     renderPresentation();
-
     document.getElementById("presentationScreen").style.display = "flex";
-
     document.body.style.overflow = "hidden";
-
     document.getElementById("presentationList").scrollTop = 0;
 }
 
 function closePresentation() {
     document.getElementById("presentationScreen").style.display = "none";
-
     document.body.style.overflow = "";
 }
 
@@ -1901,26 +2274,22 @@ function renderPresentation() {
     const headcode = document.getElementById("headcode").value;
     const destination = document.getElementById("destination").value;
 
-    document.getElementById("presentationHeadcode").textContent =
-        headcode;
-
+    document.getElementById("presentationHeadcode").textContent = headcode;
     document.getElementById("presentationDestination").textContent =
         "Destination: " + destination;
 
     const list = document.getElementById("presentationList");
-
     list.innerHTML = "";
 
     if (journey.length === 0) {
         const empty = document.createElement("div");
         empty.className = "presentation-empty";
         empty.textContent = "No stops have been added to this journey.";
-
         list.appendChild(empty);
         return;
     }
 
-    journey.forEach((location, index) => {
+    journey.forEach(location => {
         const stop = document.createElement("div");
         stop.className = "presentation-stop";
 
@@ -1930,39 +2299,30 @@ function renderPresentation() {
         const name = document.createElement("span");
         name.className = "presentation-stop-name";
         name.textContent = location.name;
-
         mainLine.appendChild(name);
 
         if (location.time && location.time.trim()) {
             const time = document.createElement("span");
             time.className = "presentation-time";
             time.textContent = "- " + location.time.trim();
-
             mainLine.appendChild(time);
         }
 
-        if (
-            location.delay !== "" &&
+        if (location.delay !== "" &&
             location.delay !== null &&
-            location.delay !== undefined
-        ) {
+            location.delay !== undefined) {
             const delay = document.createElement("span");
             delay.className = "presentation-delay";
             delay.textContent = "+" + location.delay;
-
             mainLine.appendChild(delay);
         }
 
         stop.appendChild(mainLine);
 
-        if (
-            location.extraDetails &&
-            location.extraDetails.trim() !== ""
-        ) {
+        if (location.extraDetails && location.extraDetails.trim() !== "") {
             const details = document.createElement("div");
             details.className = "presentation-details";
             details.textContent = location.extraDetails.trim();
-
             stop.appendChild(details);
         }
 
@@ -1971,10 +2331,10 @@ function renderPresentation() {
 }
 
 document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        closePresentation();
-    }
+    if (event.key === "Escape") closePresentation();
 });
+
+/* EXCEL EXPORT */
 
 function exportJourney() {
     if (journey.length === 0) {
@@ -2016,12 +2376,7 @@ function exportJourney() {
     ];
 
     const workbook = XLSX.utils.book_new();
-
-    XLSX.utils.book_append_sheet(
-        workbook,
-        worksheet,
-        "Journey"
-    );
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Journey");
 
     const headcode = document.getElementById("headcode").value
         .trim()
@@ -2034,11 +2389,10 @@ function exportJourney() {
     );
 }
 
-document.getElementById("headcode")
-    .addEventListener("input", renderJourney);
+/* UPDATE JOURNEY HEADING */
 
-document.getElementById("destination")
-    .addEventListener("input", renderJourney);
+document.getElementById("headcode").addEventListener("input", renderJourney);
+document.getElementById("destination").addEventListener("input", renderJourney);
 
 renderJourney();
 loadLocations();
