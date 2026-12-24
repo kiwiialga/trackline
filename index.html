@@ -575,6 +575,28 @@ footer {
     font-size: 12px;
 }
 
+/* Load more journeys */
+
+.bus-load-more-wrap {
+    text-align: center;
+    padding: 15px 0 5px;
+}
+
+.bus-load-more-button {
+    background: #1673c9;
+    min-width: 190px;
+}
+
+.bus-load-more-button:hover {
+    background: #105da5;
+}
+
+.bus-load-more-status {
+    color: #77818b;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
 /* Presentation */
 
 .presentation-screen {
@@ -1271,6 +1293,23 @@ let selectedBusService = null;
 let selectedBusTrip = null;
 let selectedBusTripData = null;
 
+/* Pagination state */
+
+let nextBusTripsUrl = null;
+let loadingMoreBusTrips = false;
+let busRouteRequestNumber = 0;
+let loadedBusTripKeys = new Set();
+
+function getBusTripKey(trip) {
+    return [
+        trip.service?.id || selectedBusService?.id || "",
+        trip.vehicle_journey_code || "",
+        trip.start || "",
+        trip.end || "",
+        trip.headsign || ""
+    ].join("|");
+}
+
 async function searchBusRoutes() {
     const input = document.getElementById("busRouteQuery");
     const button = document.getElementById("busRouteSearchButton");
@@ -1326,7 +1365,7 @@ async function searchBusRoutes() {
             const note = document.createElement("p");
             note.className = "bus-empty";
             note.textContent =
-                "More results are available from Bustimes. Pagination will be added in a future update.";
+                "More route search results are available from Bustimes.";
             results.appendChild(note);
         }
 
@@ -1368,12 +1407,18 @@ function createBusRouteCard(service) {
     return card;
 }
 
-/* LOAD ROUTE AS A COMPACT JOURNEYS TABLE */
+/* LOAD ROUTE AND ITS FIRST PAGE OF JOURNEYS */
 
 async function loadBusRoute(service, button) {
+    const thisRequest = ++busRouteRequestNumber;
+
     selectedBusService = service;
     selectedBusTrip = null;
     selectedBusTripData = null;
+
+    nextBusTripsUrl = null;
+    loadingMoreBusTrips = false;
+    loadedBusTripKeys = new Set();
 
     button.disabled = true;
     button.textContent = "Loading...";
@@ -1401,11 +1446,14 @@ async function loadBusRoute(service, button) {
 
         const data = await response.json();
 
+        if (thisRequest !== busRouteRequestNumber) return;
+
         if (!response.ok || data.status !== "ok") {
             throw new Error(data.message || "Could not load this route.");
         }
 
         selectedBusService = data.service;
+        nextBusTripsUrl = data.next || null;
 
         const title = document.createElement("h3");
         title.textContent = data.service.line_name || "Unnamed route";
@@ -1424,13 +1472,6 @@ async function loadBusRoute(service, button) {
         heading.append(title, description, operator);
 
         const trips = Array.isArray(data.trips) ? data.trips : [];
-
-        if (!trips.length) {
-            status.textContent = "No journeys were returned for this route.";
-            return;
-        }
-
-        status.textContent = trips.length + " journey(s) available.";
 
         const wrapper = document.createElement("div");
         wrapper.className = "bus-trip-table-wrap";
@@ -1451,68 +1492,235 @@ async function loadBusRoute(service, button) {
         thead.appendChild(headerRow);
 
         const tbody = document.createElement("tbody");
-
-        trips.forEach(trip => {
-            const row = document.createElement("tr");
-
-            const departure = document.createElement("td");
-            departure.className = "bus-time-cell";
-            departure.textContent = trip.start || "Unknown";
-
-            const arrival = document.createElement("td");
-            arrival.className = "bus-time-cell";
-            arrival.textContent = trip.end || "Unknown";
-
-            const destination = document.createElement("td");
-            destination.textContent = trip.headsign || "Unknown";
-
-            const vehicleJourney = document.createElement("td");
-            vehicleJourney.className = "bus-code-cell";
-            vehicleJourney.textContent =
-                trip.vehicle_journey_code || "Not supplied";
-
-            const action = document.createElement("td");
-
-            const viewButton = document.createElement("button");
-            viewButton.textContent = "View stops";
-            viewButton.addEventListener("click", () => {
-                loadBusTrip(trip, viewButton);
-            });
-
-            action.appendChild(viewButton);
-
-            row.append(
-                departure,
-                arrival,
-                destination,
-                vehicleJourney,
-                action
-            );
-
-            tbody.appendChild(row);
-        });
-
         table.append(thead, tbody);
         wrapper.appendChild(table);
         tripsContainer.appendChild(wrapper);
 
-        if (data.next) {
-            const note = document.createElement("p");
-            note.className = "bus-empty";
-            note.textContent =
-                "This route has more journeys than are currently displayed. More pages can be added later.";
-            tripsContainer.appendChild(note);
+        appendBusTripRows(trips, tbody);
+
+        if (!trips.length) {
+            status.textContent = "No journeys were returned for this route.";
+        } else {
+            status.textContent = loadedBusTripKeys.size +
+                " journey(s) available.";
         }
+
+        updateLoadMoreButton();
 
         details.scrollIntoView({ behavior: "smooth", block: "start" });
 
     } catch (error) {
+        if (thisRequest !== busRouteRequestNumber) return;
+
         console.error("Bus route details error:", error);
         status.textContent = error.message || "Could not load this route.";
         status.classList.add("error");
     } finally {
         button.disabled = false;
         button.textContent = "View route and journeys";
+    }
+}
+
+/* ADD JOURNEY ROWS WITHOUT REPLACING THE EXISTING TABLE */
+
+function appendBusTripRows(trips, tbody) {
+    let added = 0;
+
+    trips.forEach(trip => {
+        const key = getBusTripKey(trip);
+
+        if (loadedBusTripKeys.has(key)) return;
+
+        loadedBusTripKeys.add(key);
+        added++;
+
+        const row = document.createElement("tr");
+
+        const departure = document.createElement("td");
+        departure.className = "bus-time-cell";
+        departure.textContent = trip.start || "Unknown";
+
+        const arrival = document.createElement("td");
+        arrival.className = "bus-time-cell";
+        arrival.textContent = trip.end || "Unknown";
+
+        const destination = document.createElement("td");
+        destination.textContent = trip.headsign || "Unknown";
+
+        const vehicleJourney = document.createElement("td");
+        vehicleJourney.className = "bus-code-cell";
+        vehicleJourney.textContent =
+            trip.vehicle_journey_code || "Not supplied";
+
+        const action = document.createElement("td");
+
+        const viewButton = document.createElement("button");
+        viewButton.textContent = "View stops";
+        viewButton.addEventListener("click", () => {
+            loadBusTrip(trip, viewButton);
+        });
+
+        action.appendChild(viewButton);
+
+        row.append(
+            departure,
+            arrival,
+            destination,
+            vehicleJourney,
+            action
+        );
+
+        tbody.appendChild(row);
+    });
+
+    return added;
+}
+
+/* CREATE OR UPDATE THE LOAD MORE BUTTON */
+
+function updateLoadMoreButton() {
+    const container = document.getElementById("busTrips");
+
+    let loadMoreWrap = document.getElementById("busLoadMoreWrap");
+
+    if (!nextBusTripsUrl) {
+        if (loadMoreWrap) loadMoreWrap.remove();
+        return;
+    }
+
+    if (!loadMoreWrap) {
+        loadMoreWrap = document.createElement("div");
+        loadMoreWrap.id = "busLoadMoreWrap";
+        loadMoreWrap.className = "bus-load-more-wrap";
+
+        const button = document.createElement("button");
+        button.id = "busLoadMoreButton";
+        button.className = "bus-load-more-button";
+        button.textContent = "Load more journeys";
+        button.addEventListener("click", loadMoreBusTrips);
+
+        const status = document.createElement("p");
+        status.id = "busLoadMoreStatus";
+        status.className = "bus-load-more-status";
+
+        loadMoreWrap.append(button, status);
+        container.appendChild(loadMoreWrap);
+    }
+
+    const button = document.getElementById("busLoadMoreButton");
+
+    if (button) {
+        button.disabled = loadingMoreBusTrips;
+        button.textContent = loadingMoreBusTrips
+            ? "Loading more journeys..."
+            : "Load more journeys";
+    }
+}
+
+/* FETCH THE NEXT PAGE OF JOURNEYS */
+
+async function loadMoreBusTrips() {
+    if (!nextBusTripsUrl || loadingMoreBusTrips || !selectedBusService) {
+        return;
+    }
+
+    const thisRequest = busRouteRequestNumber;
+    const requestedServiceId = selectedBusService.id;
+    const requestedUrl = nextBusTripsUrl;
+
+    const button = document.getElementById("busLoadMoreButton");
+    const loadStatus = document.getElementById("busLoadMoreStatus");
+    const tripStatus = document.getElementById("busTripStatus");
+
+    loadingMoreBusTrips = true;
+
+    if (button) {
+        button.disabled = true;
+        button.textContent = "Loading more journeys...";
+    }
+
+    if (loadStatus) {
+        loadStatus.textContent = "Fetching the next page from Bustimes...";
+    }
+
+    try {
+        const params = new URLSearchParams({ next: requestedUrl });
+
+        const response = await fetch(
+            `${BUS_API}/route-next?${params.toString()}`
+        );
+
+        const data = await response.json();
+
+        if (
+            thisRequest !== busRouteRequestNumber ||
+            String(selectedBusService?.id) !== String(requestedServiceId)
+        ) {
+            return;
+        }
+
+        if (!response.ok || data.status !== "ok") {
+            throw new Error(data.message || "Could not load more journeys.");
+        }
+
+        const trips = Array.isArray(data.trips) ? data.trips : [];
+
+        const tbody = document.querySelector(
+            "#busTrips .bus-trip-table tbody"
+        );
+
+        if (!tbody) {
+            throw new Error("The journey table could not be found.");
+        }
+
+        const added = appendBusTripRows(trips, tbody);
+
+        nextBusTripsUrl = data.next || null;
+
+        if (tripStatus) {
+            tripStatus.textContent =
+                loadedBusTripKeys.size + " journey(s) available.";
+        }
+
+        if (loadStatus) {
+            loadStatus.textContent = added
+                ? added + " additional journey(s) loaded."
+                : "No new journeys were found on this page.";
+        }
+
+        updateLoadMoreButton();
+
+    } catch (error) {
+        if (thisRequest !== busRouteRequestNumber) return;
+
+        console.error("Load more bus journeys error:", error);
+
+        if (loadStatus) {
+            loadStatus.textContent =
+                "Could not load more journeys: " + error.message +
+                " You can try again.";
+        }
+
+        if (button) {
+            button.disabled = false;
+            button.textContent = "Try again";
+        }
+
+    } finally {
+        if (thisRequest === busRouteRequestNumber) {
+            loadingMoreBusTrips = false;
+
+            const currentButton =
+                document.getElementById("busLoadMoreButton");
+
+            if (currentButton && nextBusTripsUrl) {
+                currentButton.disabled = false;
+
+                if (currentButton.textContent !== "Try again") {
+                    currentButton.textContent = "Load more journeys";
+                }
+            }
+        }
     }
 }
 
@@ -1713,6 +1921,10 @@ function importBusTrip() {
 }
 
 function backToBusSearch() {
+    busRouteRequestNumber++;
+    nextBusTripsUrl = null;
+    loadingMoreBusTrips = false;
+
     document.getElementById("busTripDetails").classList.add("hidden");
     document.getElementById("busRouteDetails").classList.add("hidden");
     document.getElementById("busRouteQuery").focus();
