@@ -188,9 +188,13 @@ footer {
 
         <p id="emptyMessage">No locations added yet.</p>
 
-        <button class="remove" onclick="clearJourney()">
-            Clear journey
-        </button>
+<button onclick="exportJourney()" id="exportButton" disabled>
+    Export to Excel (.xlsx)
+</button>
+
+<button class="remove" onclick="clearJourney()">
+    Clear journey
+</button>
     </section>
 
 </div>
@@ -238,7 +242,7 @@ footer {
 
 </main>
 
-<footer>kiwii's Journey Planner · Version 0.4</footer>
+<footer>kiwii's Journey Planner · Version 0.45</footer>
 
 <script>
 
@@ -474,6 +478,8 @@ function renderJourney() {
 
     document.getElementById("emptyMessage").style.display =
         journey.length ? "none" : "block";
+    document.getElementById("exportButton").disabled =
+    journey.length === 0;
 
     journey.forEach((location, index) => {
 
@@ -513,6 +519,57 @@ function renderJourney() {
         list.appendChild(row);
     });
 }
+function exportJourney() {
+
+    if (journey.length === 0) {
+        alert("There are no locations to export.");
+        return;
+    }
+
+    if (typeof XLSX === "undefined") {
+        alert("The Excel library could not load. Please check your internet connection.");
+        return;
+    }
+
+    const rows = [
+        ["Journey Builder & Planner"],
+        [],
+        ["Service number / Headcode", document.getElementById("headcode").value],
+        ["Destination", document.getElementById("destination").value],
+        ["Service type", document.getElementById("serviceType").value],
+        [],
+        ["Stop", "Location"],
+        ...journey.map((location, index) => [
+            index + 1,
+            location.name
+        ])
+    ];
+
+    const worksheet = XLSX.utils.aoa_to_sheet(rows);
+
+    worksheet["!cols"] = [
+        { wch: 12 },
+        { wch: 65 }
+    ];
+
+    const workbook = XLSX.utils.book_new();
+
+    XLSX.utils.book_append_sheet(
+        workbook,
+        worksheet,
+        "Journey"
+    );
+
+    const headcode = document.getElementById("headcode").value
+        .trim()
+        .replace(/[\\/:*?"<>|]/g, "-")
+        .replace(/\s+/g, "_");
+
+    XLSX.writeFile(
+        workbook,
+        (headcode || "Journey") + "_Journey.xlsx"
+    );
+}
 
 document.getElementById("headcode")
     .addEventListener("input", renderJourney);
@@ -523,7 +580,8 @@ document.getElementById("destination")
 renderJourney();
 loadLocations();
 
-</script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>
 
 </body>
 </html>
