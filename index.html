@@ -565,16 +565,6 @@ footer {
     background: #285d3b;
 }
 
-.bus-trip-table .bus-time-cell {
-    white-space: nowrap;
-    font-weight: bold;
-}
-
-.bus-trip-table .bus-code-cell {
-    color: #596675;
-    font-size: 12px;
-}
-
 /* Load more journeys */
 
 .bus-load-more-wrap {
@@ -794,10 +784,7 @@ footer {
         onclick="showPage('locations')">Location Library</button>
 
     <button id="vehiclesTab"
-        onclick="showPage('vehicles')">Vehicle Finder</button>
-
-    <button id="routesTab"
-        onclick="showPage('routes')">Bus Routes</button>
+        onclick="showPage('vehicles')">Bus Finder</button>
 </nav>
 
 <main>
@@ -940,7 +927,10 @@ footer {
     </section>
 </div>
 
+<!-- BUS FINDER PAGE: VEHICLES AND ROUTES -->
+
 <div id="vehiclesPage" class="hidden">
+
     <section class="panel">
         <h2>Vehicle Finder</h2>
         <p>
@@ -969,11 +959,8 @@ footer {
                 rel="noopener noreferrer">bustimes.org</a>.
         </p>
     </section>
-</div>
 
-<!-- BUS ROUTES PAGE -->
-
-<div id="routesPage" class="hidden">
+    <!-- BUS ROUTES: NOW INSIDE BUS FINDER -->
 
     <section class="panel">
         <h2>Bus Routes</h2>
@@ -1040,7 +1027,7 @@ footer {
 
 </main>
 
-<footer>Trackline · Version 1.0</footer>
+<footer>Trackline · Version 1.1</footer>
 
 <div id="presentationScreen" class="presentation-screen">
     <div class="presentation-header">
@@ -1083,7 +1070,7 @@ const BUS_API = "https://journey-builder-api.jstew88888888.workers.dev";
 /* PAGE NAVIGATION */
 
 function showPage(page) {
-    const pages = ["journey", "locations", "vehicles", "routes"];
+    const pages = ["journey", "locations", "vehicles"];
 
     pages.forEach(name => {
         document.getElementById(name + "Page")
