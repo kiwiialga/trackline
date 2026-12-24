@@ -9,12 +9,13 @@ document.querySelector("main").insertAdjacentHTML("beforeend", `
   <section class="panel">
     <h2>Live Departures</h2>
     <form class="rail-search-grid" id="depForm">
-      <label>Bus stop (ATCO code or link)<input id="depStop" required></label>
+      <label>Bus stop code<input id="depStop" placeholder="e.g. 1800SG40541" required></label>
       <label>Date<input id="depDate" type="date"></label>
       <label>Time<input id="depTime" type="time"></label>
       <button class="rail-search-button">Show departures</button>
     </form>
-    <p id="depStatus" class="status">Leave date and time empty for departures from now.</p>
+    <p id="depStatus" class="status">Leave date and time empty to see the next buses.</p>
+    <p>Don’t know the code? Find your stop on <a href="https://bustimes.org/" target="_blank" rel="noopener noreferrer">bustimes.org</a>. The code is the last part of the web address, after “stops/”.</p>
     <div id="depResults" class="bus-trip-table-wrap"></div>
     <p class="bus-attribution">Departure information from
       <a href="https://bustimes.org/" target="_blank" rel="noopener noreferrer">bustimes.org</a>.</p>
