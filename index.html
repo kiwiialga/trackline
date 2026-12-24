@@ -7,9 +7,7 @@
 <title>Journey Builder</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -24,17 +22,23 @@ header {
     padding: 22px;
 }
 
-header h1 {
-    margin: 0;
+header h1 { margin: 0; }
+header p { color: #c5cbd1; margin-bottom: 0; }
+
+nav {
+    background: #343c45;
+    padding: 10px 20px;
 }
 
-header p {
-    color: #c5cbd1;
-    margin-bottom: 0;
+nav button {
+    background: transparent;
+    color: white;
 }
+
+nav button.active { background: #596675; }
 
 main {
-    max-width: 1000px;
+    max-width: 1050px;
     margin: 25px auto;
     padding: 0 16px;
 }
@@ -47,10 +51,7 @@ main {
     border-radius: 7px;
 }
 
-h2 {
-    margin-top: 0;
-    font-size: 19px;
-}
+h2 { margin-top: 0; font-size: 19px; }
 
 input, select {
     padding: 11px;
@@ -71,18 +72,12 @@ button {
     margin: 3px;
 }
 
-button:hover {
-    background: #536170;
-}
+button:hover { background: #536170; }
+button:disabled { opacity: .35; cursor: not-allowed; }
 
-button.remove {
-    background: #a83232;
-}
-
-button:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-}
+.remove { background: #a83232; }
+.edit { background: #386c9c; }
+.add { background: #34764b; }
 
 table {
     width: 100%;
@@ -90,23 +85,15 @@ table {
 }
 
 th, td {
-    padding: 12px 8px;
+    padding: 11px 8px;
     border-bottom: 1px solid #e1e5e9;
     text-align: left;
 }
 
-th {
-    background: #f1f3f5;
-}
+th { background: #f1f3f5; }
 
-.actions {
-    white-space: nowrap;
-}
-
-.number {
-    font-weight: bold;
-    color: #68737e;
-}
+.actions { white-space: nowrap; }
+.hidden { display: none; }
 
 footer {
     text-align: center;
@@ -120,20 +107,30 @@ footer {
 <body>
 
 <header>
-    <h1>Journey Builder/Planner</h1>
-    <p>Create and organise your own journeys!.</p>
+    <h1>Journey Builder</h1>
+    <p>Create and organise your own transport journeys.</p>
 </header>
 
+<nav>
+    <button class="active" id="journeyTab"
+        onclick="showPage('journey')">Journey Builder</button>
+
+    <button id="locationsTab"
+        onclick="showPage('locations')">Location Manager</button>
+</nav>
+
 <main>
+
+<div id="journeyPage">
 
 <section class="panel">
     <h2>Service details</h2>
 
     <label>Service number / Headcode</label>
-    <input id="headcode" value="Headcode goes here">
+    <input id="headcode" value="1S01">
 
     <label>Destination</label>
-    <input id="destination" value="Destination goes here">
+    <input id="destination" value="DAWLISH, Marine Parade">
 
     <label>Service type</label>
     <select id="serviceType">
@@ -146,25 +143,14 @@ footer {
 </section>
 
 <section class="panel">
-    <h2>Location library</h2>
+    <h2>Add a location</h2>
 
-    <label>Select a location</label>
-    <select id="locationSelect">
-        <option value="">-- Select a location --</option>
-    </select>
+    <label>Select a saved location</label>
+    <select id="locationSelect"></select>
 
-    <button onclick="addLocation()">Add location</button>
+    <button class="add" onclick="addLocation()">Add to journey</button>
 
-    <hr style="border:0;border-top:1px solid #ddd;margin:20px 0">
-
-    <h3>Add your own location</h3>
-
-    <input id="customLocation"
-           placeholder="Enter a location name">
-
-    <button onclick="addCustomLocation()">
-        Add custom location
-    </button>
+    <p id="locationCount"></p>
 </section>
 
 <section class="panel">
@@ -185,127 +171,291 @@ footer {
 
     <p id="emptyMessage">No locations added yet.</p>
 
-    <button onclick="clearJourney()" class="remove">
-        Clear journey
-    </button>
+    <button class="remove" onclick="clearJourney()">Clear journey</button>
 </section>
+
+</div>
+
+<div id="locationsPage" class="hidden">
+
+<section class="panel">
+    <h2>Location Manager</h2>
+
+    <p>Add locations using their full names, including their town or area.</p>
+
+    <label>Full location name</label>
+    <input id="newName"
+        placeholder="e.g. London Road/Maurepas Way (Waterlooville, Hants)">
+
+    <button class="add" id="saveButton" onclick="saveLocation()">
+        Add location to library
+    </button>
+
+    <button class="remove hidden" id="cancelButton"
+        onclick="cancelEdit()">Cancel editing</button>
+</section>
+
+<section class="panel">
+    <h2>Saved locations</h2>
+
+    <input id="locationSearch"
+        placeholder="Search locations..."
+        oninput="renderLocations()">
+
+    <p id="libraryCount"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Location name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="libraryList"></tbody>
+    </table>
+
+    <p id="libraryEmpty" class="hidden">No locations found.</p>
+</section>
+
+</div>
 
 </main>
 
-<footer>
-    Journey Builder · Version 0.1
-</footer>
+<footer>Journey Builder · Version 0.3</footer>
 
 <script>
-const locations = [
-    "Waterlooville Precinct",
-    "London Road / Maurepas Way",
-    "The George Inn / Portsdown Hill",
-    "Delme Roundabout",
-    "Junction 10 Overpass",
-    "Hedge End Junction 7",
-    "Ower Interchange",
-    "Cadnam Interchange",
-    "Ringwood Roundabout",
-    "Merley Roundabout",
-    "Bere Regis Roundabout",
-    "Dorchester A35",
-    "Bridport Eype Services",
-    "Charmouth Roundabout",
-    "Seaton Jurassic Car Park",
-    "Sidford High Street",
-    "Newton Poppleford",
-    "Exeter IKEA",
-    "Starcross Railway Station",
-    "Dawlish Marine Parade"
+
+const defaultLocations = [
+    "Waterlooville Precinct (Waterlooville, Hants)",
+    "London Road/Maurepas Way (Waterlooville, Hants)",
+    "The George Inn/Portsdown Hill (Widley, Hants)",
+    "Downend Road/Cams Hill (Fareham, Hants)",
+    "Delme Roundabout (Fareham, Hants)",
+    "Junction 10 Overpass (Portsmouth, Hants)",
+    "Hedge End Junction 7 (Hedge End, Hants)",
+    "Ower Interchange Jct2 Wb (Hampshire)",
+    "Cadnam Interchange Jct1 Sb (Hampshire)",
+    "Picket Post Forest Services Sb (Hampshire)",
+    "Ringwood Roundabout A31 (Ringwood, Dorset)",
+    "Merley Roundabout A31 (Merley, Dorset)",
+    "Dorchester A35 near Tesco (Dorchester, Dorset)",
+    "Bridport Eype Services (Bridport, Dorset)",
+    "Centre of Chideock/SPAR (Chideock, Dorset)",
+    "Charmouth Roundabout (Charmouth, Dorset)",
+    "Seaton Jurassic Car Park (Seaton, Devon)",
+    "Sidford High Street (Sidford, Devon)",
+    "Newton Poppleford Mini-Rbt (Devon)",
+    "A379 near IKEA Exeter (Exeter, Devon)",
+    "Countess Wear Roundabout (Exeter, Devon)",
+    "Starcross Railway Station (Starcross, Devon)",
+    "Dawlish Marine Parade (Dawlish, Devon)"
 ];
 
-let journey = JSON.parse(
-    localStorage.getItem("journey") || "[]"
-);
+let locations = JSON.parse(localStorage.getItem("locations"));
 
-function populateLocations() {
-    const select = document.getElementById("locationSelect");
+if (!Array.isArray(locations) || locations.length === 0) {
+    locations = defaultLocations.map((name, index) => ({
+        id: index + 1,
+        name: name
+    }));
+}
 
-    locations.forEach(location => {
-        const option = document.createElement("option");
-        option.value = location;
-        option.textContent = location;
-        select.appendChild(option);
+let nextId = Math.max(0, ...locations.map(l => l.id)) + 1;
+
+let journey = JSON.parse(localStorage.getItem("journey") || "[]");
+let editingId = null;
+
+function saveData() {
+    localStorage.setItem("locations", JSON.stringify(locations));
+    localStorage.setItem("journey", JSON.stringify(journey));
+}
+
+function showPage(page) {
+    document.getElementById("journeyPage").classList.toggle("hidden", page !== "journey");
+    document.getElementById("locationsPage").classList.toggle("hidden", page !== "locations");
+
+    document.getElementById("journeyTab").classList.toggle("active", page === "journey");
+    document.getElementById("locationsTab").classList.toggle("active", page === "locations");
+
+    if (page === "locations") renderLocations();
+    if (page === "journey") renderJourney();
+}
+
+function saveLocation() {
+    const name = document.getElementById("newName").value.trim();
+
+    if (!name) {
+        alert("Please enter a location name.");
+        return;
+    }
+
+    const duplicate = locations.some(l =>
+        l.name.toLowerCase() === name.toLowerCase() &&
+        l.id !== editingId
+    );
+
+    if (duplicate) {
+        alert("This location already exists.");
+        return;
+    }
+
+    if (editingId !== null) {
+        locations.find(l => l.id === editingId).name = name;
+    } else {
+        locations.push({ id: nextId++, name: name });
+    }
+
+    saveData();
+    cancelEdit();
+    renderLocations();
+    renderSelect();
+    renderJourney();
+}
+
+function editLocation(id) {
+    const location = locations.find(l => l.id === id);
+    if (!location) return;
+
+    editingId = id;
+    document.getElementById("newName").value = location.name;
+    document.getElementById("saveButton").textContent = "Save changes";
+    document.getElementById("cancelButton").classList.remove("hidden");
+
+    showPage("locations");
+    document.getElementById("newName").focus();
+}
+
+function cancelEdit() {
+    editingId = null;
+    document.getElementById("newName").value = "";
+    document.getElementById("saveButton").textContent = "Add location to library";
+    document.getElementById("cancelButton").classList.add("hidden");
+}
+
+function deleteLocation(id) {
+    const location = locations.find(l => l.id === id);
+    if (!location) return;
+
+    if (!confirm("Delete " + location.name + " from your library?")) return;
+
+    locations = locations.filter(l => l.id !== id);
+    saveData();
+    renderLocations();
+    renderSelect();
+}
+
+function renderLocations() {
+    const list = document.getElementById("libraryList");
+    const search = document.getElementById("locationSearch").value.toLowerCase();
+
+    list.innerHTML = "";
+
+    const filtered = locations.filter(l => l.name.toLowerCase().includes(search));
+
+    document.getElementById("libraryCount").textContent =
+        locations.length + " locations in your library.";
+
+    document.getElementById("libraryEmpty").classList.toggle("hidden", filtered.length > 0);
+
+    filtered.forEach(location => {
+        const row = document.createElement("tr");
+
+        const name = document.createElement("td");
+        name.textContent = location.name;
+
+        const actions = document.createElement("td");
+        actions.className = "actions";
+
+        const edit = document.createElement("button");
+        edit.className = "edit";
+        edit.textContent = "Edit";
+        edit.onclick = () => editLocation(location.id);
+
+        const remove = document.createElement("button");
+        remove.className = "remove";
+        remove.textContent = "Delete";
+        remove.onclick = () => deleteLocation(location.id);
+
+        actions.append(edit, remove);
+        row.append(name, actions);
+        list.appendChild(row);
     });
 }
 
-function addLocation() {
+function renderSelect() {
     const select = document.getElementById("locationSelect");
-    const location = select.value;
+    select.innerHTML = "";
 
-    if (!location) return;
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "-- Select a location --";
+    select.appendChild(placeholder);
 
-    journey.push(location);
-    saveJourney();
+    locations.forEach(location => {
+        const option = document.createElement("option");
+        option.value = location.id;
+        option.textContent = location.name;
+        select.appendChild(option);
+    });
+
+    document.getElementById("locationCount").textContent =
+        locations.length + " available locations.";
 }
 
-function addCustomLocation() {
-    const input = document.getElementById("customLocation");
-    const location = input.value.trim();
+function addLocation() {
+    const id = Number(document.getElementById("locationSelect").value);
+    const location = locations.find(l => l.id === id);
 
     if (!location) return;
 
-    journey.push(location);
-    input.value = "";
-    saveJourney();
+    journey.push({ name: location.name });
+    saveData();
+    renderJourney();
 }
 
 function moveLocation(index, direction) {
     const newIndex = index + direction;
-
     if (newIndex < 0 || newIndex >= journey.length) return;
 
     [journey[index], journey[newIndex]] =
-    [journey[newIndex], journey[index]];
+        [journey[newIndex], journey[index]];
 
-    saveJourney();
+    saveData();
+    renderJourney();
 }
 
 function removeLocation(index) {
     journey.splice(index, 1);
-    saveJourney();
+    saveData();
+    renderJourney();
 }
 
 function clearJourney() {
     if (!confirm("Clear the entire journey?")) return;
-
     journey = [];
-    saveJourney();
-}
-
-function saveJourney() {
-    localStorage.setItem("journey", JSON.stringify(journey));
+    saveData();
     renderJourney();
 }
 
 function renderJourney() {
     const list = document.getElementById("journeyList");
-    const empty = document.getElementById("emptyMessage");
-
     list.innerHTML = "";
 
     document.getElementById("journeyHeading").textContent =
         document.getElementById("headcode").value +
-        " to " +
-        document.getElementById("destination").value;
+        " to " + document.getElementById("destination").value;
 
-    empty.style.display = journey.length ? "none" : "block";
+    document.getElementById("emptyMessage").style.display =
+        journey.length ? "none" : "block";
 
     journey.forEach((location, index) => {
         const row = document.createElement("tr");
 
         const number = document.createElement("td");
-        number.className = "number";
         number.textContent = index + 1;
 
         const name = document.createElement("td");
-        name.textContent = location;
+        name.textContent = location.name;
 
         const actions = document.createElement("td");
         actions.className = "actions";
@@ -313,13 +463,11 @@ function renderJourney() {
         const up = document.createElement("button");
         up.textContent = "↑";
         up.disabled = index === 0;
-        up.title = "Move up";
         up.onclick = () => moveLocation(index, -1);
 
         const down = document.createElement("button");
         down.textContent = "↓";
         down.disabled = index === journey.length - 1;
-        down.title = "Move down";
         down.onclick = () => moveLocation(index, 1);
 
         const remove = document.createElement("button");
@@ -333,17 +481,14 @@ function renderJourney() {
     });
 }
 
-document.getElementById("headcode").addEventListener(
-    "input", renderJourney
-);
+document.getElementById("headcode").addEventListener("input", renderJourney);
+document.getElementById("destination").addEventListener("input", renderJourney);
 
-document.getElementById("destination").addEventListener(
-    "input", renderJourney
-);
-
-populateLocations();
+saveData();
+renderSelect();
+renderLocations();
 renderJourney();
-</script>
 
+</script>
 </body>
 </html>
