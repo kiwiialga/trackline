@@ -126,6 +126,6 @@ function setUpBoard(id, headings, getRows) {
         }
     });
 }
-
+ 
 setUpBoard("bus", ["Route", "To", "Scheduled", "Expected"], getBusRows);
 setUpBoard("train", ["Scheduled", "Headcode", "To", "Operator", "Platform", "Expected"], getTrainRows);
