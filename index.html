@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journey Builder</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #eef1f4;
+    color: #252a30;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #252a30;
+    color: white;
+    padding: 22px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    color: #c5cbd1;
+    margin-bottom: 0;
+}
+
+main {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 0 16px;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border: 1px solid #d8dde2;
+    border-radius: 7px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 19px;
+}
+
+input, select {
+    padding: 11px;
+    border: 1px solid #bfc6cd;
+    border-radius: 4px;
+    width: 100%;
+    margin: 5px 0 13px;
+    font-size: 14px;
+}
+
+button {
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 4px;
+    background: #343c45;
+    color: white;
+    cursor: pointer;
+    margin: 3px;
+}
+
+button:hover {
+    background: #536170;
+}
+
+button.remove {
+    background: #a83232;
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #e1e5e9;
+    text-align: left;
+}
+
+th {
+    background: #f1f3f5;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.number {
+    font-weight: bold;
+    color: #68737e;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #77818b;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Journey Builder</h1>
+    <p>Create and organise your own transport journeys.</p>
+</header>
+
+<main>
+
+<section class="panel">
+    <h2>Service details</h2>
+
+    <label>Service number / Headcode</label>
+    <input id="headcode" value="1S01">
+
+    <label>Destination</label>
+    <input id="destination" value="DAWLISH, Marine Parade">
+
+    <label>Service type</label>
+    <select id="serviceType">
+        <option>Express passenger</option>
+        <option>Stopping passenger</option>
+        <option>Special service</option>
+        <option>Private journey</option>
+        <option>Runs as required</option>
+    </select>
+</section>
+
+<section class="panel">
+    <h2>Location library</h2>
+
+    <label>Select a location</label>
+    <select id="locationSelect">
+        <option value="">-- Select a location --</option>
+    </select>
+
+    <button onclick="addLocation()">Add location</button>
+
+    <hr style="border:0;border-top:1px solid #ddd;margin:20px 0">
+
+    <h3>Add your own location</h3>
+
+    <input id="customLocation"
+           placeholder="Enter a location name">
+
+    <button onclick="addCustomLocation()">
+        Add custom location
+    </button>
+</section>
+
+<section class="panel">
+    <h2>Your journey</h2>
+
+    <p id="journeyHeading"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Location</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="journeyList"></tbody>
+    </table>
+
+    <p id="emptyMessage">No locations added yet.</p>
+
+    <button onclick="clearJourney()" class="remove">
+        Clear journey
+    </button>
+</section>
+
+</main>
+
+<footer>
+    Journey Builder · Version 0.1
+</footer>
+
+<script>
+const locations = [
+    "Waterlooville Precinct",
+    "London Road / Maurepas Way",
+    "The George Inn / Portsdown Hill",
+    "Delme Roundabout",
+    "Junction 10 Overpass",
+    "Hedge End Junction 7",
+    "Ower Interchange",
+    "Cadnam Interchange",
+    "Ringwood Roundabout",
+    "Merley Roundabout",
+    "Bere Regis Roundabout",
+    "Dorchester A35",
+    "Bridport Eype Services",
+    "Charmouth Roundabout",
+    "Seaton Jurassic Car Park",
+    "Sidford High Street",
+    "Newton Poppleford",
+    "Exeter IKEA",
+    "Starcross Railway Station",
+    "Dawlish Marine Parade"
+];
+
+let journey = JSON.parse(
+    localStorage.getItem("journey") || "[]"
+);
+
+function populateLocations() {
+    const select = document.getElementById("locationSelect");
+
+    locations.forEach(location => {
+        const option = document.createElement("option");
+        option.value = location;
+        option.textContent = location;
+        select.appendChild(option);
+    });
+}
+
+function addLocation() {
+    const select = document.getElementById("locationSelect");
+    const location = select.value;
+
+    if (!location) return;
+
+    journey.push(location);
+    saveJourney();
+}
+
+function addCustomLocation() {
+    const input = document.getElementById("customLocation");
+    const location = input.value.trim();
+
+    if (!location) return;
+
+    journey.push(location);
+    input.value = "";
+    saveJourney();
+}
+
+function moveLocation(index, direction) {
+    const newIndex = index + direction;
+
+    if (newIndex < 0 || newIndex >= journey.length) return;
+
+    [journey[index], journey[newIndex]] =
+    [journey[newIndex], journey[index]];
+
+    saveJourney();
+}
+
+function removeLocation(index) {
+    journey.splice(index, 1);
+    saveJourney();
+}
+
+function clearJourney() {
+    if (!confirm("Clear the entire journey?")) return;
+
+    journey = [];
+    saveJourney();
+}
+
+function saveJourney() {
+    localStorage.setItem("journey", JSON.stringify(journey));
+    renderJourney();
+}
+
+function renderJourney() {
+    const list = document.getElementById("journeyList");
+    const empty = document.getElementById("emptyMessage");
+
+    list.innerHTML = "";
+
+    document.getElementById("journeyHeading").textContent =
+        document.getElementById("headcode").value +
+        " to " +
+        document.getElementById("destination").value;
+
+    empty.style.display = journey.length ? "none" : "block";
+
+    journey.forEach((location, index) => {
+        const row = document.createElement("tr");
+
+        const number = document.createElement("td");
+        number.className = "number";
+        number.textContent = index + 1;
+
+        const name = document.createElement("td");
+        name.textContent = location;
+
+        const actions = document.createElement("td");
+        actions.className = "actions";
+
+        const up = document.createElement("button");
+        up.textContent = "↑";
+        up.disabled = index === 0;
+        up.title = "Move up";
+        up.onclick = () => moveLocation(index, -1);
+
+        const down = document.createElement("button");
+        down.textContent = "↓";
+        down.disabled = index === journey.length - 1;
+        down.title = "Move down";
+        down.onclick = () => moveLocation(index, 1);
+
+        const remove = document.createElement("button");
+        remove.textContent = "Remove";
+        remove.className = "remove";
+        remove.onclick = () => removeLocation(index);
+
+        actions.append(up, down, remove);
+        row.append(number, name, actions);
+        list.appendChild(row);
+    });
+}
+
+document.getElementById("headcode").addEventListener(
+    "input", renderJourney
+);
+
+document.getElementById("destination").addEventListener(
+    "input", renderJourney
+);
+
+populateLocations();
+renderJourney();
+</script>
+
+</body>
+</html>
