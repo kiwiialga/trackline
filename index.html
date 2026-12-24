@@ -448,6 +448,9 @@ footer {
         <label>Destination</label>
         <input id="destination" value="Destination goes here">
 
+        <label>Operator</label>
+        <input id="operator" placeholder="e.g. South Western Railway">
+
         <label>Service type</label>
         <select id="serviceType">
             <option>Express passenger</option>
@@ -613,7 +616,7 @@ footer {
 
 </main>
 
-<footer>kiwii's Journey Planner · Version 0.7</footer>
+<footer>kiwii's Journey Planner · Version 0.8</footer>
 
 <div id="presentationScreen" class="presentation-screen">
 
@@ -679,16 +682,31 @@ function getLocationDescription(items) {
     }).join(", ");
 }
 
-/* Format a timetable time for the journey time field. */
+/* Convert RTT times into HH:MM. */
 
 function formatRailTime(value) {
-    if (!value) return "";
+    if (value === null || value === undefined || value === "") return "";
 
     const text = String(value).trim();
 
-    // RTT advertised times are commonly HHMM.
+    // Full ISO date-time, e.g. 2026-12-24T18:28:00
+    // Also supports timezone suffixes.
+    const isoMatch = text.match(/T(\d{2}):(\d{2})(?::\d{2})?/);
+
+    if (isoMatch) {
+        return isoMatch[1] + ":" + isoMatch[2];
+    }
+
+    // RTT advertised times can also be HHMM.
     if (/^\d{4}$/.test(text)) {
         return text.slice(0, 2) + ":" + text.slice(2);
+    }
+
+    // Already formatted as HH:MM.
+    const timeMatch = text.match(/^(\d{2}):(\d{2})/);
+
+    if (timeMatch) {
+        return timeMatch[1] + ":" + timeMatch[2];
     }
 
     return text;
@@ -731,6 +749,22 @@ function getUniqueIdentity(service) {
         typeof value === "string" &&
         value.trim().startsWith("gb-nr:")
     ) || "";
+}
+
+/* Get the operator name from the full service response. */
+
+function getOperatorName(data) {
+    const metadata = data.scheduleMetadata || {};
+    const operator = metadata.operator || {};
+
+    if (typeof operator === "string") return operator;
+
+    return operator.name ||
+        operator.publicName ||
+        metadata.operatorName ||
+        data.operator?.name ||
+        data.operatorName ||
+        "";
 }
 
 /* Search for services. */
@@ -950,7 +984,6 @@ async function importRailwayService(options) {
             };
         });
 
-        const firstStop = importedJourney[0];
         const lastStop = importedJourney[importedJourney.length - 1];
 
         /*
@@ -963,6 +996,13 @@ async function importRailwayService(options) {
         document.getElementById("headcode").value = headcode;
         document.getElementById("destination").value = lastStop.name;
 
+        // Fill the operator field when the API provides an operator name.
+        const operatorName = getOperatorName(data);
+
+        if (operatorName) {
+            document.getElementById("operator").value = operatorName;
+        }
+
         saveJourney();
         renderJourney();
 
@@ -970,6 +1010,7 @@ async function importRailwayService(options) {
         status.textContent =
             "Imported " + importedJourney.length +
             " calling points for " + headcode +
+            (operatorName ? " · Operator: " + operatorName : "") +
             ". Your journey has been updated.";
 
         button.textContent = "Service imported";
@@ -1509,6 +1550,7 @@ function exportJourney() {
         [],
         ["Service number / Headcode", document.getElementById("headcode").value],
         ["Destination", document.getElementById("destination").value],
+        ["Operator", document.getElementById("operator").value],
         ["Service type", document.getElementById("serviceType").value],
         [],
         ["Stop", "Location", "Time", "Delay (minutes)", "Extra details"],
