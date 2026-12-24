@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -271,6 +271,129 @@ footer {
 .rail-results { margin-top: 12px; }
 .rail-results:empty { display: none; }
 
+/* Vehicle Finder */
+
+.vehicle-search {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.vehicle-search input {
+    flex: 1;
+    min-width: 0;
+    margin: 5px 0 13px;
+}
+
+.vehicle-search button {
+    flex-shrink: 0;
+    margin: 5px 0 13px;
+    background: #1673c9;
+}
+
+.vehicle-search button:hover {
+    background: #105da5;
+}
+
+.vehicle-result {
+    border: 1px solid #d8dde2;
+    border-radius: 7px;
+    margin-top: 16px;
+    overflow: hidden;
+    background: white;
+}
+
+.vehicle-result-header {
+    background: #252a30;
+    color: white;
+    padding: 18px;
+}
+
+.vehicle-registration {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.vehicle-operator {
+    color: #cbd2d9;
+    font-size: 14px;
+}
+
+.vehicle-result-body {
+    padding: 18px;
+}
+
+.vehicle-type {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 15px;
+}
+
+.vehicle-field {
+    padding: 12px 8px;
+    border-top: 1px solid #e1e5e9;
+    min-width: 0;
+}
+
+.vehicle-field-label {
+    display: block;
+    font-size: 12px;
+    color: #77818b;
+    margin-bottom: 5px;
+}
+
+.vehicle-field-value {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.vehicle-badge {
+    display: inline-block;
+    background: #e9edf1;
+    color: #343c45;
+    border-radius: 4px;
+    padding: 5px 8px;
+    font-size: 12px;
+    margin: 4px 4px 0 0;
+}
+
+.vehicle-results:empty { display: none; }
+
+.vehicle-attribution {
+    font-size: 12px;
+    color: #77818b;
+    margin-top: 15px;
+}
+
+.vehicle-attribution a { color: #1673c9; }
+
+.vehicle-not-found {
+    padding: 16px;
+    background: #f1f3f5;
+    border-radius: 5px;
+    margin-top: 14px;
+    color: #596675;
+}
+
+.vehicle-error {
+    padding: 12px;
+    border-radius: 5px;
+    background: #fff0f0;
+    color: #9b2424;
+    margin-top: 14px;
+}
+
 /* Full-screen presentation */
 
 .presentation-screen {
@@ -436,6 +559,19 @@ footer {
         grid-template-columns: 1fr;
         gap: 0;
     }
+
+    .vehicle-search {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .vehicle-search button {
+        margin-top: 0;
+    }
+
+    .vehicle-grid {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 </style>
 </head>
@@ -456,6 +592,9 @@ footer {
 
     <button id="locationsTab"
         onclick="showPage('locations')">Location Library</button>
+
+    <button id="vehiclesTab"
+        onclick="showPage('vehicles')">Vehicle Finder</button>
 </nav>
 
 <main>
@@ -637,9 +776,54 @@ footer {
 
 </div>
 
+<!-- VEHICLE FINDER PAGE -->
+
+<div id="vehiclesPage" class="hidden">
+
+    <section class="panel">
+        <h2>Vehicle Finder</h2>
+
+        <p>
+            Search for a bus or coach by its registration or fleet number.
+            Trackline will look up the vehicle using bustimes.org.
+        </p>
+
+        <label for="vehicleQuery">Registration or fleet number</label>
+
+        <div class="vehicle-search">
+            <input
+                id="vehicleQuery"
+                type="text"
+                placeholder="e.g. PO54 ADV"
+                maxlength="50"
+            >
+
+            <button id="vehicleSearchButton"
+                onclick="searchVehicle()">
+                Search vehicles
+            </button>
+        </div>
+
+        <p id="vehicleSearchStatus" class="status">
+            Enter a registration or fleet number to get started.
+        </p>
+
+        <div id="vehicleResults" class="vehicle-results"></div>
+
+        <p class="vehicle-attribution">
+            Vehicle information provided by
+            <a href="https://bustimes.org/"
+                target="_blank" rel="noopener noreferrer">
+                bustimes.org
+            </a>.
+        </p>
+    </section>
+
+</div>
+
 </main>
 
-<footer>Trackline · Version 0.8</footer>
+<footer>Trackline · Version 0.9</footer>
 
 <div id="presentationScreen" class="presentation-screen">
 
@@ -681,9 +865,246 @@ function saveJourney() {
     localStorage.setItem("journey", JSON.stringify(journey));
 }
 
-/* REALTIME TRAINS */
+/* API CONNECTIONS */
 
 const RAILWAY_API = "https://journey-builder-api.jstew88888888.workers.dev";
+const VEHICLE_API = "https://journey-builder-api.jstew88888888.workers.dev";
+
+/* VEHICLE FINDER */
+
+async function searchVehicle() {
+    const input = document.getElementById("vehicleQuery");
+    const button = document.getElementById("vehicleSearchButton");
+    const status = document.getElementById("vehicleSearchStatus");
+    const results = document.getElementById("vehicleResults");
+
+    const query = input.value.trim();
+
+    results.innerHTML = "";
+    status.classList.remove("error");
+
+    if (!query) {
+        status.textContent = "Please enter a registration or fleet number.";
+        status.classList.add("error");
+        input.focus();
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Searching...";
+    status.textContent = "Searching bustimes.org for " + query + "...";
+
+    try {
+        const params = new URLSearchParams({ query });
+
+        const response = await fetch(
+            `${VEHICLE_API}/vehicle?${params.toString()}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "ok") {
+            throw new Error(
+                data.message || "The vehicle search could not be completed."
+            );
+        }
+
+        if (!data.found || !Array.isArray(data.results) || data.results.length === 0) {
+            status.textContent = "No matching vehicles were found.";
+            status.classList.remove("error");
+
+            const message = document.createElement("div");
+            message.className = "vehicle-not-found";
+            message.textContent =
+                "We couldn't find a vehicle matching '" + query +
+                "'. Check the registration or fleet number and try again.";
+
+            results.appendChild(message);
+            return;
+        }
+
+        status.textContent =
+            data.count + " matching vehicle" +
+            (data.count === 1 ? "" : "s") + " found.";
+
+        data.results.forEach(vehicle => {
+            results.appendChild(createVehicleCard(vehicle));
+        });
+
+    } catch (error) {
+        console.error("Vehicle lookup error:", error);
+
+        status.textContent =
+            error.message || "Could not contact bustimes.org.";
+
+        status.classList.add("error");
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Search vehicles";
+    }
+}
+
+/* Build a vehicle result card safely using DOM elements. */
+
+function createVehicleCard(vehicle) {
+    const card = document.createElement("article");
+    card.className = "vehicle-result";
+
+    const header = document.createElement("div");
+    header.className = "vehicle-result-header";
+
+    const registration = document.createElement("div");
+    registration.className = "vehicle-registration";
+    registration.textContent = formatRegistration(vehicle.reg);
+
+    const operator = document.createElement("div");
+    operator.className = "vehicle-operator";
+    operator.textContent =
+        vehicle.operator?.name || "Operator not listed";
+
+    header.append(registration, operator);
+
+    const body = document.createElement("div");
+    body.className = "vehicle-result-body";
+
+    const type = document.createElement("div");
+    type.className = "vehicle-type";
+    type.textContent =
+        vehicle.vehicle_type?.name || "Vehicle type not supplied";
+
+    body.appendChild(type);
+
+    const badges = document.createElement("div");
+
+    if (vehicle.vehicle_type?.style) {
+        addVehicleBadge(badges, vehicle.vehicle_type.style);
+    }
+
+    if (vehicle.vehicle_type?.fuel) {
+        addVehicleBadge(badges, vehicle.vehicle_type.fuel);
+    }
+
+    if (vehicle.vehicle_type?.electric) {
+        addVehicleBadge(badges, "Electric");
+    }
+
+    if (vehicle.vehicle_type?.coach) {
+        addVehicleBadge(badges, "Coach");
+    }
+
+    if (vehicle.vehicle_type?.double_decker) {
+        addVehicleBadge(badges, "Double decker");
+    }
+
+    if (vehicle.withdrawn) {
+        addVehicleBadge(badges, "Withdrawn");
+    }
+
+    body.appendChild(badges);
+
+    const grid = document.createElement("div");
+    grid.className = "vehicle-grid";
+
+    addVehicleField(grid, "Registration", vehicle.reg);
+    addVehicleField(grid, "Fleet number", vehicle.fleet_number);
+    addVehicleField(grid, "Fleet code", vehicle.fleet_code);
+    addVehicleField(grid, "Operator", vehicle.operator?.name);
+    addVehicleField(grid, "Operator code", vehicle.operator?.id);
+    addVehicleField(grid, "Vehicle type", vehicle.vehicle_type?.name);
+    addVehicleField(grid, "Fuel", vehicle.vehicle_type?.fuel);
+    addVehicleField(grid, "Livery", vehicle.livery?.name);
+    addVehicleField(grid, "Garage", vehicle.garage?.name || vehicle.garage);
+    addVehicleField(grid, "Branding", vehicle.branding);
+    addVehicleField(grid, "Vehicle name", vehicle.name);
+    addVehicleField(grid, "Special features", vehicle.special_features);
+
+    body.appendChild(grid);
+
+    if (vehicle.notes) {
+        const notes = document.createElement("p");
+        notes.style.marginTop = "14px";
+        notes.style.fontSize = "13px";
+        notes.textContent = "Notes: " + vehicle.notes;
+        body.appendChild(notes);
+    }
+
+    if (vehicle.slug) {
+        const link = document.createElement("a");
+
+        link.href = "https://bustimes.org/vehicles/" +
+            encodeURIComponent(vehicle.slug);
+
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View vehicle on bustimes.org";
+        link.style.display = "inline-block";
+        link.style.marginTop = "16px";
+        link.style.color = "#1673c9";
+        link.style.fontSize = "13px";
+
+        body.appendChild(link);
+    }
+
+    card.append(header, body);
+
+    return card;
+}
+
+function formatRegistration(registration) {
+    if (!registration) return "Unknown registration";
+
+    const value = String(registration).replace(/\s+/g, "").toUpperCase();
+
+    // Display modern UK registrations with a space.
+    if (/^[A-Z]{2}[0-9]{2}[A-Z]{3}$/.test(value)) {
+        return value.slice(0, 4) + " " + value.slice(4);
+    }
+
+    return value;
+}
+
+function addVehicleBadge(container, value) {
+    if (!value) return;
+
+    const badge = document.createElement("span");
+    badge.className = "vehicle-badge";
+    badge.textContent = value;
+
+    container.appendChild(badge);
+}
+
+function addVehicleField(container, label, value) {
+    if (
+        value === null ||
+        value === undefined ||
+        value === ""
+    ) return;
+
+    const field = document.createElement("div");
+    field.className = "vehicle-field";
+
+    const fieldLabel = document.createElement("span");
+    fieldLabel.className = "vehicle-field-label";
+    fieldLabel.textContent = label;
+
+    const fieldValue = document.createElement("span");
+    fieldValue.className = "vehicle-field-value";
+    fieldValue.textContent = value;
+
+    field.append(fieldLabel, fieldValue);
+    container.appendChild(field);
+}
+
+// Allow Enter to trigger vehicle search.
+document.getElementById("vehicleQuery")
+    .addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            searchVehicle();
+        }
+    });
+
+/* REALTIME TRAINS */
 
 /* Safely extract a readable station name from RTT data. */
 
@@ -1109,11 +1530,17 @@ function showPage(page) {
     document.getElementById("locationsPage")
         .classList.toggle("hidden", page !== "locations");
 
+    document.getElementById("vehiclesPage")
+        .classList.toggle("hidden", page !== "vehicles");
+
     document.getElementById("journeyTab")
         .classList.toggle("active", page === "journey");
 
     document.getElementById("locationsTab")
         .classList.toggle("active", page === "locations");
+
+    document.getElementById("vehiclesTab")
+        .classList.toggle("active", page === "vehicles");
 
     if (page === "locations") renderLocations();
     if (page === "journey") renderJourney();
