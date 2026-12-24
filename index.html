@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -124,8 +123,6 @@ footer {
     background: #fff0f0;
 }
 
-/* Extra stop information */
-
 .stop-extra-line {
     display: block;
     margin-top: 5px;
@@ -133,8 +130,6 @@ footer {
     font-size: 12px;
     line-height: 1.4;
 }
-
-/* Dropdown options */
 
 .extra-options {
     display: inline-block;
@@ -221,9 +216,7 @@ footer {
     font-weight: bold;
 }
 
-.rail-search-grid input {
-    margin-top: 6px;
-}
+.rail-search-grid input { margin-top: 6px; }
 
 .rail-search-button {
     background: #1673c9;
@@ -238,9 +231,7 @@ footer {
     margin-top: 12px;
 }
 
-.rail-attribution a {
-    color: #1673c9;
-}
+.rail-attribution a { color: #1673c9; }
 
 .rail-result {
     border: 1px solid #d8dde2;
@@ -267,16 +258,8 @@ footer {
 
 .rail-result button:hover { background: #285d3b; }
 
-.rail-results {
-    margin-top: 12px;
-}
-
+.rail-results { margin-top: 12px; }
 .rail-results:empty { display: none; }
-
-.rail-result-meta {
-    font-size: 12px;
-    color: #77818b;
-}
 
 /* Full-screen presentation */
 
@@ -407,9 +390,7 @@ footer {
     }
 
     .presentation-header { padding: 14px; }
-
     .presentation-headcode { font-size: 20px; }
-
     .presentation-destination { font-size: 14px; }
 
     .presentation-back {
@@ -632,9 +613,7 @@ footer {
 
 </main>
 
-<footer>kiwii's Journey Planner · Version 0.6</footer>
-
-<!-- Full-screen presentation view -->
+<footer>kiwii's Journey Planner · Version 0.7</footer>
 
 <div id="presentationScreen" class="presentation-screen">
 
@@ -676,28 +655,11 @@ function saveJourney() {
     localStorage.setItem("journey", JSON.stringify(journey));
 }
 
-/* REALTIME TRAINS SEARCH */
+/* REALTIME TRAINS */
 
 const RAILWAY_API = "https://journey-builder-api.jstew88888888.workers.dev";
 
-function getServiceTime(service, type) {
-    const data = service.temporalData || {};
-    const keys = type === "origin"
-        ? ["originDeparture", "originDepartureActual", "originDepartureScheduled"]
-        : ["destinationArrival", "destinationArrivalActual", "destinationArrivalScheduled"];
-
-    for (const key of keys) {
-        const value = data[key];
-
-        if (value && typeof value === "object") {
-            return value.publicTime || value.scheduled || value.actual || "";
-        }
-
-        if (typeof value === "string") return value;
-    }
-
-    return "";
-}
+/* Safely extract a readable station name from RTT data. */
 
 function getLocationDescription(items) {
     if (!Array.isArray(items) || !items.length) return "Unknown";
@@ -705,13 +667,73 @@ function getLocationDescription(items) {
     return items.map(item => {
         if (typeof item === "string") return item;
 
+        if (!item || typeof item !== "object") return "Unknown";
+
         return item.description ||
             item.name ||
             item.publicName ||
+            item.tiploc ||
             item.crs ||
+            item.location?.description ||
             "Unknown";
     }).join(", ");
 }
+
+/* Format a timetable time for the journey time field. */
+
+function formatRailTime(value) {
+    if (!value) return "";
+
+    const text = String(value).trim();
+
+    // RTT advertised times are commonly HHMM.
+    if (/^\d{4}$/.test(text)) {
+        return text.slice(0, 2) + ":" + text.slice(2);
+    }
+
+    return text;
+}
+
+/* Get the best available time for a calling point. */
+
+function getCallingPointTime(point, index, total) {
+    const arrival = formatRailTime(point.arrival);
+    const departure = formatRailTime(point.departure);
+    const pass = formatRailTime(point.pass);
+
+    if (index === 0) {
+        return departure || arrival || pass;
+    }
+
+    if (index === total - 1) {
+        return arrival || departure || pass;
+    }
+
+    if (arrival && departure && arrival !== departure) {
+        return "Arr " + arrival + " / Dep " + departure;
+    }
+
+    return arrival || departure || pass;
+}
+
+/* Find the full UID returned by the search result. */
+
+function getUniqueIdentity(service) {
+    const metadata = service.scheduleMetadata || {};
+
+    const candidates = [
+        metadata.uniqueIdentity,
+        metadata.trainUid,
+        service.uniqueIdentity
+    ];
+
+    return candidates.find(value =>
+        typeof value === "string" &&
+        value.trim().startsWith("gb-nr:")
+    ) || "";
+}
+
+/* Search for services. */
 
 async function searchRailway() {
     const headcode = document.getElementById("railHeadcode")
@@ -788,10 +810,7 @@ async function searchRailway() {
             const trainHeadcode =
                 metadata.trainReportingIdentity || headcode;
 
-            const uniqueIdentity =
-                metadata.trainUid ||
-                metadata.uniqueIdentity ||
-                "";
+            const uniqueIdentity = getUniqueIdentity(service);
 
             const result = document.createElement("div");
             result.className = "rail-result";
@@ -803,7 +822,7 @@ async function searchRailway() {
             const details = document.createElement("p");
             details.textContent =
                 "Service " + (index + 1) +
-                (uniqueIdentity ? " · UID: " + uniqueIdentity : "");
+                (uniqueIdentity ? " · UID: " + uniqueIdentity : " · UID unavailable");
 
             const dateLine = document.createElement("p");
             dateLine.textContent = "Date: " + date;
@@ -812,19 +831,12 @@ async function searchRailway() {
             selectButton.textContent = "Use this service";
 
             selectButton.addEventListener("click", () => {
-                document.getElementById("headcode").value = trainHeadcode;
-
-                document.getElementById("destination").value =
-                    destination !== "Unknown" ? destination : "";
-
-                renderJourney();
-
-                status.textContent =
-                    "Service selected. Your service details have been updated.";
-
-                document.getElementById("headcode").scrollIntoView({
-                    behavior: "smooth",
-                    block: "center"
+                importRailwayService({
+                    headcode: trainHeadcode,
+                    uniqueIdentity,
+                    date,
+                    button: selectButton,
+                    status
                 });
             });
 
@@ -844,6 +856,139 @@ async function searchRailway() {
     } finally {
         button.disabled = false;
         button.textContent = "Search services";
+    }
+}
+
+/* Fetch and import a full train service. */
+
+async function importRailwayService(options) {
+    const {
+        headcode,
+        uniqueIdentity,
+        date,
+        button,
+        status
+    } = options;
+
+    if (!uniqueIdentity) {
+        status.textContent =
+            "This search result did not include a full service UID, so its timetable cannot be loaded.";
+        status.classList.add("error");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Loading timetable...";
+
+    status.classList.remove("error");
+    status.textContent = "Fetching the full train timetable...";
+
+    try {
+        const query = new URLSearchParams({
+            uniqueIdentity
+        });
+
+        const response = await fetch(
+            `${RAILWAY_API}/service?${query.toString()}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "ok") {
+            throw new Error(
+                data.message || "Could not retrieve the full train timetable."
+            );
+        }
+
+        if (!Array.isArray(data.locations) || data.locations.length === 0) {
+            throw new Error("The timetable did not contain any locations.");
+        }
+
+        /*
+         * Use the stops identified by the Worker.
+         * If the Worker does not identify any stops, fall back to
+         * all returned locations except those explicitly marked as passes.
+         */
+
+        let callingPoints = data.locations.filter(point =>
+            point.isStop === true
+        );
+
+        if (callingPoints.length === 0) {
+            callingPoints = data.locations.filter(point => {
+                const displayAs = String(point.displayAs || "").toUpperCase();
+                const callType = String(point.scheduledCallType || "").toUpperCase();
+
+                return displayAs !== "PASS" &&
+                    !callType.includes("PASS");
+            });
+        }
+
+        if (callingPoints.length === 0) {
+            throw new Error(
+                "The timetable was found, but no stopping locations could be identified."
+            );
+        }
+
+        const importedJourney = callingPoints.map((point, index) => {
+            const name =
+                point.name ||
+                point.location?.description ||
+                point.location?.name ||
+                "Unknown location";
+
+            return {
+                name,
+                time: getCallingPointTime(
+                    point,
+                    index,
+                    callingPoints.length
+                ),
+                delay: "",
+                extraDetails: "",
+                railwayImported: true
+            };
+        });
+
+        const firstStop = importedJourney[0];
+        const lastStop = importedJourney[importedJourney.length - 1];
+
+        /*
+         * Only replace the existing journey once the timetable
+         * has been successfully retrieved and processed.
+         */
+
+        journey = importedJourney;
+
+        document.getElementById("headcode").value = headcode;
+        document.getElementById("destination").value = lastStop.name;
+
+        saveJourney();
+        renderJourney();
+
+        status.classList.remove("error");
+        status.textContent =
+            "Imported " + importedJourney.length +
+            " calling points for " + headcode +
+            ". Your journey has been updated.";
+
+        button.textContent = "Service imported";
+
+        document.getElementById("journeyHeading").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    } catch (error) {
+        console.error("Full timetable import error:", error);
+
+        status.textContent =
+            "Could not import this service: " + error.message;
+
+        status.classList.add("error");
+
+        button.disabled = false;
+        button.textContent = "Try again";
     }
 }
 
