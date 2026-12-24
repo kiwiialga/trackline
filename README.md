@@ -1,2 +1,2 @@
 # journey-builder
-website maybe? i don't know if it will get past testing or whatever it is
+my new project, a browser based site which allows you to create and organise trips etc etc
