@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -87,6 +88,7 @@ th, td {
     padding: 11px 8px;
     border-bottom: 1px solid #e1e5e9;
     text-align: left;
+    vertical-align: top;
 }
 
 th { background: #f1f3f5; }
@@ -110,6 +112,89 @@ footer {
 .error {
     color: #9b2424;
     background: #fff0f0;
+}
+
+/* Extra stop information */
+
+.stop-extra-line {
+    display: block;
+    margin-top: 5px;
+    color: #77818b;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.extra-options {
+    display: inline-block;
+    position: relative;
+    margin: 3px;
+    white-space: normal;
+    vertical-align: top;
+}
+
+.extra-options summary {
+    background: #596675;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    list-style: none;
+}
+
+.extra-options summary::-webkit-details-marker {
+    display: none;
+}
+
+.extra-options summary::after {
+    content: " ▾";
+}
+
+.extra-options[open] summary {
+    background: #343c45;
+}
+
+.extra-options-panel {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 10;
+    width: 245px;
+    padding: 14px;
+    background: white;
+    border: 1px solid #cbd1d7;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    white-space: normal;
+}
+
+.extra-options-panel label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.extra-options-panel input {
+    width: 100%;
+    margin: 5px 0 12px;
+    padding: 9px;
+}
+
+@media (max-width: 650px) {
+    .actions {
+        white-space: normal;
+    }
+
+    .extra-options-panel {
+        right: 0;
+        width: 220px;
+    }
+
+    th, td {
+        padding: 8px 5px;
+        font-size: 13px;
+    }
 }
 </style>
 </head>
@@ -242,7 +327,7 @@ footer {
 
 </main>
 
-<footer>kiwii's Journey Planner · Version 0.46</footer>
+<footer>kiwii's Journey Planner · Version 0.47</footer>
 
 <!-- Excel export library -->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -256,6 +341,12 @@ let locationsLoaded = false;
 let journey = JSON.parse(
     localStorage.getItem("journey") || "[]"
 );
+
+// Ensure older saved journeys have the new fields.
+journey.forEach(location => {
+    if (location.delay === undefined) location.delay = "";
+    if (location.extraDetails === undefined) location.extraDetails = "";
+});
 
 function saveJourney() {
     localStorage.setItem("journey", JSON.stringify(journey));
@@ -404,7 +495,11 @@ function addLocation() {
 
     if (!location) return;
 
-    journey.push({ name: location.name });
+    journey.push({
+        name: location.name,
+        delay: "",
+        extraDetails: ""
+    });
 
     saveJourney();
     renderJourney();
@@ -438,6 +533,56 @@ function clearJourney() {
     renderJourney();
 }
 
+// Build the smaller information line under each location.
+function getExtraLine(location) {
+    const parts = [];
+
+    if (
+        location.delay !== "" &&
+        location.delay !== null &&
+        location.delay !== undefined
+    ) {
+        parts.push("+" + location.delay + " delay");
+    }
+
+    if (
+        location.extraDetails &&
+        location.extraDetails.trim() !== ""
+    ) {
+        parts.push(location.extraDetails.trim());
+    }
+
+    return parts.join(", ");
+}
+
+// Update the information line without refreshing the entire table.
+function updateExtraLine(index) {
+    const line = document.getElementById("extraLine-" + index);
+
+    if (!line) return;
+
+    const text = getExtraLine(journey[index]);
+
+    line.textContent = text;
+    line.style.display = text ? "block" : "none";
+}
+
+// Update a stop's delay.
+function updateDelay(index, value) {
+    journey[index].delay = value;
+
+    saveJourney();
+    updateExtraLine(index);
+}
+
+// Update a stop's extra details.
+function updateExtraDetails(index, value) {
+    journey[index].extraDetails = value;
+
+    saveJourney();
+    updateExtraLine(index);
+}
+
 function renderJourney() {
     const list = document.getElementById("journeyList");
 
@@ -460,9 +605,23 @@ function renderJourney() {
         const number = document.createElement("td");
         number.textContent = index + 1;
 
+        // Location name and extra information.
         const name = document.createElement("td");
-        name.textContent = location.name;
 
+        const locationName = document.createElement("div");
+        locationName.textContent = location.name;
+
+        const extraLine = document.createElement("small");
+        extraLine.className = "stop-extra-line";
+        extraLine.id = "extraLine-" + index;
+
+        const extraText = getExtraLine(location);
+        extraLine.textContent = extraText;
+        extraLine.style.display = extraText ? "block" : "none";
+
+        name.append(locationName, extraLine);
+
+        // Action buttons.
         const actions = document.createElement("td");
         actions.className = "actions";
 
@@ -481,7 +640,52 @@ function renderJourney() {
         remove.className = "remove";
         remove.onclick = () => removeLocation(index);
 
-        actions.append(up, down, remove);
+        // Extra options dropdown.
+        const extraOptions = document.createElement("details");
+        extraOptions.className = "extra-options";
+
+        const summary = document.createElement("summary");
+        summary.textContent = "Extra options";
+
+        const panel = document.createElement("div");
+        panel.className = "extra-options-panel";
+
+        const delayLabel = document.createElement("label");
+        delayLabel.textContent = "Delay at Location (minutes)";
+
+        const delayInput = document.createElement("input");
+        delayInput.type = "number";
+        delayInput.min = "0";
+        delayInput.step = "1";
+        delayInput.placeholder = "e.g. 5";
+        delayInput.value = location.delay ?? "";
+
+        delayInput.addEventListener("input", () => {
+            updateDelay(index, delayInput.value);
+        });
+
+        const detailsLabel = document.createElement("label");
+        detailsLabel.textContent = "Extra details";
+
+        const detailsInput = document.createElement("input");
+        detailsInput.type = "text";
+        detailsInput.placeholder = "e.g. Driver change";
+        detailsInput.value = location.extraDetails ?? "";
+
+        detailsInput.addEventListener("input", () => {
+            updateExtraDetails(index, detailsInput.value);
+        });
+
+        panel.append(
+            delayLabel,
+            delayInput,
+            detailsLabel,
+            detailsInput
+        );
+
+        extraOptions.append(summary, panel);
+
+        actions.append(up, down, remove, extraOptions);
         row.append(number, name, actions);
         list.appendChild(row);
     });
@@ -505,10 +709,12 @@ function exportJourney() {
         ["Destination", document.getElementById("destination").value],
         ["Service type", document.getElementById("serviceType").value],
         [],
-        ["Stop", "Location"],
+        ["Stop", "Location", "Delay (minutes)", "Extra details"],
         ...journey.map((location, index) => [
             index + 1,
-            location.name
+            location.name,
+            location.delay === "" ? "" : Number(location.delay),
+            location.extraDetails || ""
         ])
     ];
 
@@ -516,7 +722,9 @@ function exportJourney() {
 
     worksheet["!cols"] = [
         { wch: 12 },
-        { wch: 65 }
+        { wch: 65 },
+        { wch: 18 },
+        { wch: 35 }
     ];
 
     const workbook = XLSX.utils.book_new();
