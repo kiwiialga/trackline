@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -390,7 +389,7 @@ footer {
 
 .bus-search button:hover { background: #105da5; }
 
-.bus-result, .bus-trip {
+.bus-result {
     border: 1px solid #d8dde2;
     border-radius: 6px;
     padding: 15px;
@@ -403,20 +402,18 @@ footer {
     font-size: 20px;
 }
 
-.bus-result p, .bus-trip p {
+.bus-result p {
     margin: 5px 0;
     font-size: 13px;
     color: #596675;
 }
 
-.bus-result button, .bus-trip button {
+.bus-result button {
     margin: 10px 0 0;
     background: #34764b;
 }
 
-.bus-result button:hover, .bus-trip button:hover {
-    background: #285d3b;
-}
+.bus-result button:hover { background: #285d3b; }
 
 .bus-route-heading {
     border-bottom: 1px solid #e1e5e9;
@@ -439,11 +436,6 @@ footer {
     font-weight: bold;
     font-size: 16px;
     color: #252a30;
-}
-
-.bus-trip-meta {
-    font-size: 12px;
-    color: #77818b;
 }
 
 .bus-stop {
@@ -524,6 +516,64 @@ footer {
 }
 
 .bus-attribution a { color: #1673c9; }
+
+/* Compact Bus Journeys Table */
+
+.bus-trip-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+}
+
+.bus-trip-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.bus-trip-table th {
+    background: #343c45;
+    color: white;
+    padding: 10px 8px;
+    white-space: nowrap;
+}
+
+.bus-trip-table td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #e1e5e9;
+    vertical-align: middle;
+}
+
+.bus-trip-table tbody tr:nth-child(even) {
+    background: #f5f7f9;
+}
+
+.bus-trip-table tbody tr:hover {
+    background: #e9edf1;
+}
+
+.bus-trip-table button {
+    margin: 0;
+    padding: 7px 11px;
+    font-size: 12px;
+    background: #34764b;
+    white-space: nowrap;
+}
+
+.bus-trip-table button:hover {
+    background: #285d3b;
+}
+
+.bus-trip-table .bus-time-cell {
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.bus-trip-table .bus-code-cell {
+    color: #596675;
+    font-size: 12px;
+}
 
 /* Presentation */
 
@@ -695,6 +745,15 @@ footer {
 
     .bus-search { flex-direction: column; gap: 0; }
     .bus-search button { margin: 0 0 13px; }
+
+    .bus-trip-table {
+        font-size: 12px;
+    }
+
+    .bus-trip-table th,
+    .bus-trip-table td {
+        padding: 7px 5px;
+    }
 }
 </style>
 </head>
@@ -1309,6 +1368,8 @@ function createBusRouteCard(service) {
     return card;
 }
 
+/* LOAD ROUTE AS A COMPACT JOURNEYS TABLE */
+
 async function loadBusRoute(service, button) {
     selectedBusService = service;
     selectedBusTrip = null;
@@ -1371,9 +1432,69 @@ async function loadBusRoute(service, button) {
 
         status.textContent = trips.length + " journey(s) available.";
 
+        const wrapper = document.createElement("div");
+        wrapper.className = "bus-trip-table-wrap";
+
+        const table = document.createElement("table");
+        table.className = "bus-trip-table";
+
+        const thead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+
+        ["Departure", "Arrival", "Destination", "Vehicle journey", "Action"]
+            .forEach(label => {
+                const th = document.createElement("th");
+                th.textContent = label;
+                headerRow.appendChild(th);
+            });
+
+        thead.appendChild(headerRow);
+
+        const tbody = document.createElement("tbody");
+
         trips.forEach(trip => {
-            tripsContainer.appendChild(createBusTripCard(trip));
+            const row = document.createElement("tr");
+
+            const departure = document.createElement("td");
+            departure.className = "bus-time-cell";
+            departure.textContent = trip.start || "Unknown";
+
+            const arrival = document.createElement("td");
+            arrival.className = "bus-time-cell";
+            arrival.textContent = trip.end || "Unknown";
+
+            const destination = document.createElement("td");
+            destination.textContent = trip.headsign || "Unknown";
+
+            const vehicleJourney = document.createElement("td");
+            vehicleJourney.className = "bus-code-cell";
+            vehicleJourney.textContent =
+                trip.vehicle_journey_code || "Not supplied";
+
+            const action = document.createElement("td");
+
+            const viewButton = document.createElement("button");
+            viewButton.textContent = "View stops";
+            viewButton.addEventListener("click", () => {
+                loadBusTrip(trip, viewButton);
+            });
+
+            action.appendChild(viewButton);
+
+            row.append(
+                departure,
+                arrival,
+                destination,
+                vehicleJourney,
+                action
+            );
+
+            tbody.appendChild(row);
         });
+
+        table.append(thead, tbody);
+        wrapper.appendChild(table);
+        tripsContainer.appendChild(wrapper);
 
         if (data.next) {
             const note = document.createElement("p");
@@ -1393,39 +1514,6 @@ async function loadBusRoute(service, button) {
         button.disabled = false;
         button.textContent = "View route and journeys";
     }
-}
-
-function createBusTripCard(trip) {
-    const card = document.createElement("article");
-    card.className = "bus-trip";
-
-    const heading = document.createElement("div");
-    heading.className = "bus-trip-heading";
-    heading.textContent = trip.headsign || "Destination not supplied";
-
-    const times = document.createElement("p");
-    times.textContent =
-        "Departure: " + (trip.start || "Unknown") +
-        " · Arrival: " + (trip.end || "Unknown");
-
-    const operator = document.createElement("p");
-    operator.textContent =
-        "Operator: " + (trip.operator?.name || "Not supplied");
-
-    const code = document.createElement("p");
-    code.className = "bus-trip-meta";
-    code.textContent =
-        "Journey ID: " + trip.id +
-        (trip.vehicle_journey_code
-            ? " · Vehicle journey: " + trip.vehicle_journey_code
-            : "");
-
-    const button = document.createElement("button");
-    button.textContent = "View stops";
-    button.addEventListener("click", () => loadBusTrip(trip, button));
-
-    card.append(heading, times, operator, code, button);
-    return card;
 }
 
 async function loadBusTrip(trip, button) {
