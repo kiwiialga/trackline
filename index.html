@@ -188,259 +188,13 @@ footer {
 
         <p id="emptyMessage">No locations added yet.</p>
 
-<button onclick="exportJourney()" id="exportButton" disabled>
-    Export to Excel (.xlsx)
-</button>
-
-<button class="remove" onclick="clearJourney()">
-    Clear journey
-</button>
-    </section>
-
-</div>
-
-<div id="locationsPage" class="hidden">
-
-    <section class="panel">
-        <h2>Location Library</h2>
-
-        <p>
-            This list is managed through the
-            <strong>locations.json</strong> file in the GitHub repository.
-            Changes made here are not saved.
-        </p>
-
-        <p id="libraryStatus" class="status">
-            Loading locations...
-        </p>
-    </section>
-
-    <section class="panel">
-        <h2>Saved locations</h2>
-
-        <input id="locationSearch"
-            placeholder="Search locations..."
-            oninput="renderLocations()">
-
-        <p id="libraryCount"></p>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Location name</th>
-                </tr>
-            </thead>
-            <tbody id="libraryList"></tbody>
-        </table>
-
-        <p id="libraryEmpty" class="hidden">
-            No locations found.
-        </p>
-    </section>
-
-</div>
-
-</main>
-
-<footer>kiwii's Journey Planner · Version 0.45</footer>
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Journey Builder</title>
-
-<style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    background: #eef1f4;
-    color: #252a30;
-    font-family: Arial, sans-serif;
-}
-
-header {
-    background: #252a30;
-    color: white;
-    padding: 22px;
-}
-
-header h1 { margin: 0; }
-header p { color: #c5cbd1; margin-bottom: 0; }
-
-nav {
-    background: #343c45;
-    padding: 10px 20px;
-}
-
-nav button {
-    background: transparent;
-    color: white;
-}
-
-nav button.active { background: #596675; }
-
-main {
-    max-width: 1050px;
-    margin: 25px auto;
-    padding: 0 16px;
-}
-
-.panel {
-    background: white;
-    padding: 22px;
-    margin-bottom: 18px;
-    border: 1px solid #d8dde2;
-    border-radius: 7px;
-}
-
-h2 { margin-top: 0; font-size: 19px; }
-
-input, select {
-    padding: 11px;
-    border: 1px solid #bfc6cd;
-    border-radius: 4px;
-    width: 100%;
-    margin: 5px 0 13px;
-    font-size: 14px;
-}
-
-button {
-    padding: 10px 15px;
-    border: 0;
-    border-radius: 4px;
-    background: #343c45;
-    color: white;
-    cursor: pointer;
-    margin: 3px;
-}
-
-button:hover { background: #536170; }
-button:disabled { opacity: .35; cursor: not-allowed; }
-
-.remove { background: #a83232; }
-.add { background: #34764b; }
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th, td {
-    padding: 11px 8px;
-    border-bottom: 1px solid #e1e5e9;
-    text-align: left;
-}
-
-th { background: #f1f3f5; }
-
-.actions { white-space: nowrap; }
-.hidden { display: none; }
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #77818b;
-    font-size: 12px;
-}
-
-.status {
-    padding: 10px;
-    border-radius: 4px;
-    background: #f1f3f5;
-}
-
-.error {
-    color: #9b2424;
-    background: #fff0f0;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <h1>Journey Builder &amp; Planner</h1>
-    <p>Create and organise your own journeys.</p>
-</header>
-
-<nav>
-    <button class="active" id="journeyTab"
-        onclick="showPage('journey')">Journey Builder</button>
-
-    <button id="locationsTab"
-        onclick="showPage('locations')">Location Library</button>
-</nav>
-
-<main>
-
-<div id="journeyPage">
-
-    <section class="panel">
-        <h2>Service details</h2>
-
-        <label>Service number / Headcode</label>
-        <input id="headcode" value="Headcode goes here">
-
-        <label>Destination</label>
-        <input id="destination" value="Destination goes here">
-
-        <label>Service type</label>
-        <select id="serviceType">
-            <option>Express passenger</option>
-            <option>Stopping passenger</option>
-            <option>Special service</option>
-            <option>Private journey</option>
-            <option>Runs as required</option>
-        </select>
-    </section>
-
-    <section class="panel">
-        <h2>Add a location</h2>
-
-        <label>Select a saved location</label>
-        <select id="locationSelect" disabled>
-            <option>Loading locations...</option>
-        </select>
-
-        <button class="add" id="addLocationButton"
-            onclick="addLocation()" disabled>
-            Add to journey
+        <button onclick="exportJourney()" id="exportButton" disabled>
+            Export to Excel (.xlsx)
         </button>
 
-        <p id="locationCount">
-            Loading the GitHub location database...
-        </p>
-    </section>
-
-    <section class="panel">
-        <h2>Your journey</h2>
-
-        <p id="journeyHeading"></p>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>No.</th>
-                    <th>Location</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody id="journeyList"></tbody>
-        </table>
-
-        <p id="emptyMessage">No locations added yet.</p>
-
-<button onclick="exportJourney()" id="exportButton" disabled>
-    Export to Excel (.xlsx)
-</button>
-
-<button class="remove" onclick="clearJourney()">
-    Clear journey
-</button>
+        <button class="remove" onclick="clearJourney()">
+            Clear journey
+        </button>
     </section>
 
 </div>
@@ -488,349 +242,13 @@ footer {
 
 </main>
 
-<footer>kiwii's Journey Planner · Version 0.45</footer>
+<footer>kiwii's Journey Planner · Version 0.46</footer>
 
-<script>
-
-let locations = [];
-let locationsLoaded = false;
-
-let journey = JSON.parse(
-    localStorage.getItem("journey") || "[]"
-);
-
-function saveJourney() {
-    localStorage.setItem(
-        "journey",
-        JSON.stringify(journey)
-    );
-}
-
-async function loadLocations() {
-
-    const select = document.getElementById("locationSelect");
-    const count = document.getElementById("locationCount");
-    const status = document.getElementById("libraryStatus");
-
-    try {
-
-        const response = await fetch("./data/locations.json");
-
-        if (!response.ok) {
-            throw new Error(
-                "GitHub returned HTTP " + response.status
-            );
-        }
-
-        const loadedLocations = await response.json();
-
-        if (
-            !Array.isArray(loadedLocations) ||
-            !loadedLocations.every(location =>
-                Number.isFinite(Number(location.id)) &&
-                typeof location.name === "string"
-            )
-        ) {
-            throw new Error(
-                "The locations.json file has an invalid format."
-            );
-        }
-
-        locations = loadedLocations;
-        locationsLoaded = true;
-
-        renderSelect();
-        renderLocations();
-
-        status.textContent =
-            "Connected. " + locations.length +
-            " locations loaded from GitHub.";
-
-        status.classList.remove("error");
-
-    } catch (error) {
-
-        console.error("Could not load locations:", error);
-
-        select.innerHTML =
-            '<option value="">Locations could not be loaded</option>';
-
-        select.disabled = true;
-
-        document.getElementById("addLocationButton").disabled = true;
-
-        count.textContent =
-            "Could not load the GitHub location database. " +
-            "Check that data/locations.json exists and contains valid JSON.";
-
-        status.textContent =
-            "Could not connect to the location database. " +
-            error.message;
-
-        status.classList.add("error");
-    }
-}
-
-function showPage(page) {
-
-    document.getElementById("journeyPage")
-        .classList.toggle("hidden", page !== "journey");
-
-    document.getElementById("locationsPage")
-        .classList.toggle("hidden", page !== "locations");
-
-    document.getElementById("journeyTab")
-        .classList.toggle("active", page === "journey");
-
-    document.getElementById("locationsTab")
-        .classList.toggle("active", page === "locations");
-
-    if (page === "locations") renderLocations();
-    if (page === "journey") renderJourney();
-}
-
-function renderLocations() {
-
-    const list = document.getElementById("libraryList");
-
-    const search = document.getElementById("locationSearch")
-        .value.toLowerCase();
-
-    list.innerHTML = "";
-
-    const filtered = locations.filter(location =>
-        location.name.toLowerCase().includes(search)
-    );
-
-    document.getElementById("libraryCount").textContent =
-        locations.length + " locations in the GitHub library.";
-
-    document.getElementById("libraryEmpty")
-        .classList.toggle("hidden", filtered.length > 0);
-
-    filtered.forEach(location => {
-
-        const row = document.createElement("tr");
-
-        const name = document.createElement("td");
-        name.textContent = location.name;
-
-        row.appendChild(name);
-        list.appendChild(row);
-    });
-}
-
-function renderSelect() {
-
-    const select = document.getElementById("locationSelect");
-
-    select.innerHTML = "";
-
-    const placeholder = document.createElement("option");
-
-    placeholder.value = "";
-    placeholder.textContent = "-- Select a location --";
-
-    select.appendChild(placeholder);
-
-    locations.forEach(location => {
-
-        const option = document.createElement("option");
-
-        option.value = location.id;
-        option.textContent = location.name;
-
-        select.appendChild(option);
-    });
-
-    select.disabled = locations.length === 0;
-
-    document.getElementById("addLocationButton").disabled =
-        locations.length === 0;
-
-    document.getElementById("locationCount").textContent =
-        locations.length +
-        " available locations, loaded from GitHub.";
-}
-
-function addLocation() {
-
-    if (!locationsLoaded) return;
-
-    const id = Number(
-        document.getElementById("locationSelect").value
-    );
-
-    const location = locations.find(item =>
-        Number(item.id) === id
-    );
-
-    if (!location) return;
-
-    journey.push({
-        name: location.name
-    });
-
-    saveJourney();
-    renderJourney();
-}
-
-function moveLocation(index, direction) {
-
-    const newIndex = index + direction;
-
-    if (newIndex < 0 || newIndex >= journey.length) return;
-
-    [
-        journey[index],
-        journey[newIndex]
-    ] = [
-        journey[newIndex],
-        journey[index]
-    ];
-
-    saveJourney();
-    renderJourney();
-}
-
-function removeLocation(index) {
-
-    journey.splice(index, 1);
-
-    saveJourney();
-    renderJourney();
-}
-
-function clearJourney() {
-
-    if (!confirm("Clear the entire journey?")) return;
-
-    journey = [];
-
-    saveJourney();
-    renderJourney();
-}
-
-function renderJourney() {
-
-    const list = document.getElementById("journeyList");
-
-    list.innerHTML = "";
-
-    document.getElementById("journeyHeading").textContent =
-        document.getElementById("headcode").value +
-        " to " +
-        document.getElementById("destination").value;
-
-    document.getElementById("emptyMessage").style.display =
-        journey.length ? "none" : "block";
-    document.getElementById("exportButton").disabled =
-    journey.length === 0;
-
-    journey.forEach((location, index) => {
-
-        const row = document.createElement("tr");
-
-        const number = document.createElement("td");
-        number.textContent = index + 1;
-
-        const name = document.createElement("td");
-        name.textContent = location.name;
-
-        const actions = document.createElement("td");
-        actions.className = "actions";
-
-        const up = document.createElement("button");
-
-        up.textContent = "↑";
-        up.disabled = index === 0;
-        up.onclick = () => moveLocation(index, -1);
-
-        const down = document.createElement("button");
-
-        down.textContent = "↓";
-        down.disabled = index === journey.length - 1;
-        down.onclick = () => moveLocation(index, 1);
-
-        const remove = document.createElement("button");
-
-        remove.textContent = "Remove";
-        remove.className = "remove";
-        remove.onclick = () => removeLocation(index);
-
-        actions.append(up, down, remove);
-
-        row.append(number, name, actions);
-
-        list.appendChild(row);
-    });
-}
-function exportJourney() {
-
-    if (journey.length === 0) {
-        alert("There are no locations to export.");
-        return;
-    }
-
-    if (typeof XLSX === "undefined") {
-        alert("The Excel library could not load. Please check your internet connection.");
-        return;
-    }
-
-    const rows = [
-        ["Journey Builder & Planner"],
-        [],
-        ["Service number / Headcode", document.getElementById("headcode").value],
-        ["Destination", document.getElementById("destination").value],
-        ["Service type", document.getElementById("serviceType").value],
-        [],
-        ["Stop", "Location"],
-        ...journey.map((location, index) => [
-            index + 1,
-            location.name
-        ])
-    ];
-
-    const worksheet = XLSX.utils.aoa_to_sheet(rows);
-
-    worksheet["!cols"] = [
-        { wch: 12 },
-        { wch: 65 }
-    ];
-
-    const workbook = XLSX.utils.book_new();
-
-    XLSX.utils.book_append_sheet(
-        workbook,
-        worksheet,
-        "Journey"
-    );
-
-    const headcode = document.getElementById("headcode").value
-        .trim()
-        .replace(/[\\/:*?"<>|]/g, "-")
-        .replace(/\s+/g, "_");
-
-    XLSX.writeFile(
-        workbook,
-        (headcode || "Journey") + "_Journey.xlsx"
-    );
-}
-
-document.getElementById("headcode")
-    .addEventListener("input", renderJourney);
-
-document.getElementById("destination")
-    .addEventListener("input", renderJourney);
-
-renderJourney();
-loadLocations();
-
+<!-- Excel export library -->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-<script>
 
-</body>
-</html>
+<!-- Main website JavaScript -->
+<script>
 
 let locations = [];
 let locationsLoaded = false;
@@ -840,26 +258,19 @@ let journey = JSON.parse(
 );
 
 function saveJourney() {
-    localStorage.setItem(
-        "journey",
-        JSON.stringify(journey)
-    );
+    localStorage.setItem("journey", JSON.stringify(journey));
 }
 
 async function loadLocations() {
-
     const select = document.getElementById("locationSelect");
     const count = document.getElementById("locationCount");
     const status = document.getElementById("libraryStatus");
 
     try {
-
         const response = await fetch("./data/locations.json");
 
         if (!response.ok) {
-            throw new Error(
-                "GitHub returned HTTP " + response.status
-            );
+            throw new Error("GitHub returned HTTP " + response.status);
         }
 
         const loadedLocations = await response.json();
@@ -871,9 +282,7 @@ async function loadLocations() {
                 typeof location.name === "string"
             )
         ) {
-            throw new Error(
-                "The locations.json file has an invalid format."
-            );
+            throw new Error("The locations.json file has an invalid format.");
         }
 
         locations = loadedLocations;
@@ -889,14 +298,12 @@ async function loadLocations() {
         status.classList.remove("error");
 
     } catch (error) {
-
         console.error("Could not load locations:", error);
 
         select.innerHTML =
             '<option value="">Locations could not be loaded</option>';
 
         select.disabled = true;
-
         document.getElementById("addLocationButton").disabled = true;
 
         count.textContent =
@@ -904,15 +311,13 @@ async function loadLocations() {
             "Check that data/locations.json exists and contains valid JSON.";
 
         status.textContent =
-            "Could not connect to the location database. " +
-            error.message;
+            "Could not connect to the location database. " + error.message;
 
         status.classList.add("error");
     }
 }
 
 function showPage(page) {
-
     document.getElementById("journeyPage")
         .classList.toggle("hidden", page !== "journey");
 
@@ -930,7 +335,6 @@ function showPage(page) {
 }
 
 function renderLocations() {
-
     const list = document.getElementById("libraryList");
 
     const search = document.getElementById("locationSearch")
@@ -949,32 +353,27 @@ function renderLocations() {
         .classList.toggle("hidden", filtered.length > 0);
 
     filtered.forEach(location => {
-
         const row = document.createElement("tr");
-
         const name = document.createElement("td");
-        name.textContent = location.name;
 
+        name.textContent = location.name;
         row.appendChild(name);
         list.appendChild(row);
     });
 }
 
 function renderSelect() {
-
     const select = document.getElementById("locationSelect");
 
     select.innerHTML = "";
 
     const placeholder = document.createElement("option");
-
     placeholder.value = "";
     placeholder.textContent = "-- Select a location --";
 
     select.appendChild(placeholder);
 
     locations.forEach(location => {
-
         const option = document.createElement("option");
 
         option.value = location.id;
@@ -989,12 +388,10 @@ function renderSelect() {
         locations.length === 0;
 
     document.getElementById("locationCount").textContent =
-        locations.length +
-        " available locations, loaded from GitHub.";
+        locations.length + " available locations, loaded from GitHub.";
 }
 
 function addLocation() {
-
     if (!locationsLoaded) return;
 
     const id = Number(
@@ -1007,34 +404,25 @@ function addLocation() {
 
     if (!location) return;
 
-    journey.push({
-        name: location.name
-    });
+    journey.push({ name: location.name });
 
     saveJourney();
     renderJourney();
 }
 
 function moveLocation(index, direction) {
-
     const newIndex = index + direction;
 
     if (newIndex < 0 || newIndex >= journey.length) return;
 
-    [
-        journey[index],
-        journey[newIndex]
-    ] = [
-        journey[newIndex],
-        journey[index]
-    ];
+    [journey[index], journey[newIndex]] =
+        [journey[newIndex], journey[index]];
 
     saveJourney();
     renderJourney();
 }
 
 function removeLocation(index) {
-
     journey.splice(index, 1);
 
     saveJourney();
@@ -1042,7 +430,6 @@ function removeLocation(index) {
 }
 
 function clearJourney() {
-
     if (!confirm("Clear the entire journey?")) return;
 
     journey = [];
@@ -1052,7 +439,6 @@ function clearJourney() {
 }
 
 function renderJourney() {
-
     const list = document.getElementById("journeyList");
 
     list.innerHTML = "";
@@ -1064,11 +450,11 @@ function renderJourney() {
 
     document.getElementById("emptyMessage").style.display =
         journey.length ? "none" : "block";
+
     document.getElementById("exportButton").disabled =
-    journey.length === 0;
+        journey.length === 0;
 
     journey.forEach((location, index) => {
-
         const row = document.createElement("tr");
 
         const number = document.createElement("td");
@@ -1081,32 +467,27 @@ function renderJourney() {
         actions.className = "actions";
 
         const up = document.createElement("button");
-
         up.textContent = "↑";
         up.disabled = index === 0;
         up.onclick = () => moveLocation(index, -1);
 
         const down = document.createElement("button");
-
         down.textContent = "↓";
         down.disabled = index === journey.length - 1;
         down.onclick = () => moveLocation(index, 1);
 
         const remove = document.createElement("button");
-
         remove.textContent = "Remove";
         remove.className = "remove";
         remove.onclick = () => removeLocation(index);
 
         actions.append(up, down, remove);
-
         row.append(number, name, actions);
-
         list.appendChild(row);
     });
 }
-function exportJourney() {
 
+function exportJourney() {
     if (journey.length === 0) {
         alert("There are no locations to export.");
         return;
