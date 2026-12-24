@@ -78,6 +78,7 @@ button:disabled { opacity: .35; cursor: not-allowed; }
 
 .remove { background: #a83232; }
 .add { background: #34764b; }
+.add:hover { background: #285d3b; }
 
 table {
     width: 100%;
@@ -123,6 +124,8 @@ footer {
     font-size: 12px;
     line-height: 1.4;
 }
+
+/* Dropdown options */
 
 .extra-options {
     display: inline-block;
@@ -181,6 +184,15 @@ footer {
     padding: 9px;
 }
 
+.custom-location-panel {
+    width: 280px;
+}
+
+.custom-location-panel .add {
+    width: 100%;
+    margin: 3px 0;
+}
+
 @media (max-width: 650px) {
     .actions {
         white-space: normal;
@@ -189,6 +201,10 @@ footer {
     .extra-options-panel {
         right: 0;
         width: 220px;
+    }
+
+    .custom-location-panel {
+        width: 240px;
     }
 
     th, td {
@@ -249,6 +265,26 @@ footer {
             onclick="addLocation()" disabled>
             Add to journey
         </button>
+
+        <details class="extra-options" id="customLocationOptions">
+            <summary>Extra options</summary>
+
+            <div class="extra-options-panel custom-location-panel">
+                <label for="customLocationName">
+                    Custom location name
+                </label>
+
+                <input
+                    type="text"
+                    id="customLocationName"
+                    placeholder="Enter a location name"
+                >
+
+                <button class="add" onclick="addCustomLocation()">
+                    Add custom location
+                </button>
+            </div>
+        </details>
 
         <p id="locationCount">
             Loading the GitHub location database...
@@ -327,7 +363,7 @@ footer {
 
 </main>
 
-<footer>kiwii's Journey Planner · Version 0.47</footer>
+<footer>kiwii's Journey Planner · Version 0.48</footer>
 
 <!-- Excel export library -->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -503,6 +539,32 @@ function addLocation() {
 
     saveJourney();
     renderJourney();
+}
+
+// Add a manually entered custom location.
+function addCustomLocation() {
+    const input = document.getElementById("customLocationName");
+    const name = input.value.trim();
+
+    if (!name) {
+        alert("Please enter a custom location name.");
+        input.focus();
+        return;
+    }
+
+    journey.push({
+        name: name,
+        delay: "",
+        extraDetails: "",
+        custom: true
+    });
+
+    saveJourney();
+    renderJourney();
+
+    input.value = "";
+
+    document.getElementById("customLocationOptions").open = false;
 }
 
 function moveLocation(index, direction) {
