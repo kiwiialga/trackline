@@ -1,26 +1,31 @@
-// Uses your existing Trackline Worker
-const DEPARTURES_API = "https://journey-builder-api.jstew88888888.workers.dev/departures";
+const LIVE_API = "https://journey-builder-api.jstew88888888.workers.dev";
+
+function liveSection(id, title, label, example, help) {
+    return `
+  <section class="panel">
+    <h2>${title}</h2>
+    <form class="rail-search-grid" id="${id}Form">
+      <label>${label}<input id="${id}Code" placeholder="${example}" required></label>
+      <label>Date<input id="${id}Date" type="date"></label>
+      <label>Time<input id="${id}Time" type="time"></label>
+      <button class="rail-search-button">Show departures</button>
+    </form>
+    <p id="${id}Status" class="status">Leave date and time empty to see what’s next.</p>
+    <p>${help}</p>
+    <div id="${id}Results" class="bus-trip-table-wrap"></div>
+  </section>`;
+}
 
 document.querySelector("nav").insertAdjacentHTML("beforeend",
     `<button id="departuresTab" onclick="showPage('departures')">Live Departures</button>`);
 
-document.querySelector("main").insertAdjacentHTML("beforeend", `
-<div id="departuresPage" class="hidden">
-  <section class="panel">
-    <h2>Live Departures</h2>
-    <form class="rail-search-grid" id="depForm">
-      <label>Bus stop code<input id="depStop" placeholder="e.g. 1800SG40541" required></label>
-      <label>Date<input id="depDate" type="date"></label>
-      <label>Time<input id="depTime" type="time"></label>
-      <button class="rail-search-button">Show departures</button>
-    </form>
-    <p id="depStatus" class="status">Leave date and time empty to see the next buses.</p>
-    <p>Don’t know the code? Find your stop on <a href="https://bustimes.org/" target="_blank" rel="noopener noreferrer">bustimes.org</a>. The code is the last part of the web address, after “stops/”.</p>
-    <div id="depResults" class="bus-trip-table-wrap"></div>
-    <p class="bus-attribution">Departure information from
-      <a href="https://bustimes.org/" target="_blank" rel="noopener noreferrer">bustimes.org</a>.</p>
-  </section>
-</div>`);
+document.querySelector("main").insertAdjacentHTML("beforeend",
+    `<div id="departuresPage" class="hidden">` +
+    liveSection("bus", "Live Buses", "Bus stop code", "e.g. 1800SG40541",
+        `Find your stop on <a href="https://bustimes.org/" target="_blank" rel="noopener noreferrer">bustimes.org</a>. The code is the last part of the web address. Data from bustimes.org.`) +
+    liveSection("train", "Live Trains", "Station code", "e.g. WAT",
+        `Use the three-letter station code. Data from <a href="https://www.realtimetrains.co.uk/" target="_blank" rel="noopener noreferrer">Realtime Trains</a>.`) +
+    `</div>`);
 
 const originalShowPage = showPage;
 showPage = function (page) {
@@ -29,65 +34,96 @@ showPage = function (page) {
     document.getElementById("departuresTab").classList.toggle("active", page === "departures");
 };
 
-document.getElementById("depForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    const status = document.getElementById("depStatus");
-    const results = document.getElementById("depResults");
-    const raw = document.getElementById("depStop").value.trim();
-    const atco = (raw.match(/stops\/([A-Za-z0-9]+)/)?.[1] || raw).toUpperCase();
-    const time = document.getElementById("depTime").value;
-    let date = document.getElementById("depDate").value;
+async function getBusRows(code, date, time) {
+    const atco = (code.match(/stops\/([A-Za-z0-9]+)/)?.[1] || code).toUpperCase();
     if (time && !date) date = new Date().toLocaleDateString("en-CA");
+    const data = await getJson("/departures/", { atco, date, time });
+    const page = new DOMParser().parseFromString(data.html, "text/html");
+    const rows = [];
+    let day = "", headings = [];
 
-    results.innerHTML = "";
-    status.classList.remove("error");
-    status.textContent = "Loading departures...";
-
-    try {
-        const params = new URLSearchParams({ atco, date, time });
-        const response = await fetch(`${DEPARTURES_API}/?${params}`);
-        const data = await response.json();
-        if (data.status !== "ok") throw new Error(data.message);
-
-        const page = new DOMParser().parseFromString(data.html, "text/html");
-        const rows = [];
-        let day = "", headings = [];
-
-        page.querySelectorAll("#departures h3, #departures tr").forEach(el => {
-            if (el.tagName === "H3") { day = el.textContent.trim(); return; }
-            if (el.querySelector("th")) {
-                headings = [...el.cells].map(c => c.textContent.replace(/\u00ad/g, "").trim());
-                return;
-            }
-            el.querySelector(".vehicle")?.remove();
-            const cell = name => el.cells[headings.indexOf(name)]?.textContent.trim() || "";
-            rows.push([
-                el.cells[0]?.textContent.trim(),
-                el.cells[1]?.textContent.trim(),
-                (day ? day + " " : "") + cell("Scheduled"),
-                el.querySelector("s") ? "Cancelled" : cell("Expected") || "-"
-            ]);
-        });
-
-        if (!rows.length) {
-            status.textContent = "No departures found for this stop and time.";
+    page.querySelectorAll("#departures h3, #departures tr").forEach(el => {
+        if (el.tagName === "H3") { day = el.textContent.trim(); return; }
+        if (el.querySelector("th")) {
+            headings = [...el.cells].map(c => c.textContent.replace(/\u00ad/g, "").trim());
             return;
         }
+        el.querySelector(".vehicle")?.remove();
+        const cell = name => el.cells[headings.indexOf(name)]?.textContent.trim() || "";
+        rows.push([
+            el.cells[0]?.textContent.trim(),
+            el.cells[1]?.textContent.trim(),
+            (day ? day + " " : "") + cell("Scheduled"),
+            el.querySelector("s") ? "Cancelled" : cell("Expected") || "-"
+        ]);
+    });
+    return rows;
+}
 
-        const table = document.createElement("table");
-        table.className = "bus-trip-table";
-        [["Route", "To", "Scheduled", "Expected"], ...rows.slice(0, 10)].forEach((row, i) => {
-            const tr = table.insertRow();
-            row.forEach(value => {
-                const td = document.createElement(i ? "td" : "th");
-                td.textContent = value;
-                tr.appendChild(td);
-            });
+async function getTrainRows(code, date, time) {
+    if (time && !date) date = new Date().toLocaleDateString("en-CA");
+    const data = await getJson("/trains", { station: code, date, time });
+    const clock = value => String(value || "").match(/T(\d{2}:\d{2})/)?.[1] || "";
+
+    return data.services
+        .filter(s => s.temporalData?.departure?.scheduleAdvertised &&
+            s.scheduleMetadata?.inPassengerService !== false)
+        .map(s => {
+            const dep = s.temporalData.departure;
+            const platform = s.locationMetadata?.platform;
+            const cancelled = dep.isCancelled || s.temporalData.displayAs === "CANCELLED";
+            return [
+                clock(dep.scheduleAdvertised),
+                (s.destination || []).map(d => d.location?.description).join(" & "),
+                platform?.actual || platform?.planned || "-",
+                cancelled ? "Cancelled"
+                    : clock(dep.realtimeActual || dep.realtimeForecast || dep.realtimeEstimate) || "-"
+            ];
         });
-        results.appendChild(table);
-        status.textContent = "Showing " + Math.min(rows.length, 10) + " departures.";
-    } catch (error) {
-        status.textContent = error.message || "Could not load departures.";
-        status.classList.add("error");
-    }
-});
+}
+
+async function getJson(path, values) {
+    const response = await fetch(`${LIVE_API}${path}?${new URLSearchParams(values)}`);
+    const data = await response.json();
+    if (data.status !== "ok") throw new Error(data.message);
+    return data;
+}
+
+function setUpBoard(id, headings, getRows) {
+    const value = part => document.getElementById(id + part).value.trim();
+
+    document.getElementById(id + "Form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const status = document.getElementById(id + "Status");
+        const results = document.getElementById(id + "Results");
+        results.innerHTML = "";
+        status.classList.remove("error");
+        status.textContent = "Loading departures...";
+
+        try {
+            const rows = (await getRows(value("Code"), value("Date"), value("Time"))).slice(0, 10);
+            status.textContent = rows.length
+                ? "Showing " + rows.length + " departures."
+                : "No departures found for this time.";
+            if (!rows.length) return;
+
+            const table = document.createElement("table");
+            table.className = "bus-trip-table";
+            [headings, ...rows].forEach((row, i) => {
+                const tr = table.insertRow();
+                row.forEach(text => {
+                    const td = document.createElement(i ? "td" : "th");
+                    td.textContent = text;
+                    tr.appendChild(td);
+                });
+            });
+            results.appendChild(table);
+        } catch (error) {
+            status.textContent = error.message || "Could not load departures.";
+            status.classList.add("error");
+        }
+    });
+}
+
+setUpBoard("bus", ["Route", "To", "Scheduled", "Expected"], getBusRows);
+setUpBoard("train", ["Scheduled", "To", "Platform", "Expected"], getTrainRows);
