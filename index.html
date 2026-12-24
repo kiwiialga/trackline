@@ -2237,7 +2237,8 @@ async function loadLocations() {
             throw new Error("The locations.json file has an invalid format.");
         }
 
-        locations = loadedLocations;
+                locations = loadedLocations.sort((a, b) =>
+            a.name.localeCompare(b.name, "en-GB", { numeric: true }));
         locationsLoaded = true;
 
         renderSelect();
