@@ -89,34 +89,67 @@
         return Math.hypot(x, y) * 6371000;
     }
 
+    let timer = null;
+
+    function queue(text) {
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = "en-GB";
+        const hazel = speechSynthesis.getVoices().find(v => v.name.includes("Microsoft Hazel"));
+        if (navigator.userAgent.includes("Edg/") && hazel) speech.voice = hazel;
+        speechSynthesis.speak(speech);
+    }
+
     function announceNext() {
+        clearTimeout(timer);
         atStop = false;
         draw();
         say((mode === "train" ? "The next station is " : "Next stop: ") + stops[next].name + ".");
     }
 
     function arrive() {
+        clearTimeout(timer);
         atStop = true;
         draw();
-        const last = next === stops.length - 1;
-        let ending;
-        if (mode === "train") {
-            ending = last ? ", where this train terminates. All change, please."
-                : ". This is " + (operator ? "the " + operator : "a") + " service to " + destination + ".";
+        const here = next;
+        const name = stops[here].name;
+        const last = here === stops.length - 1;
+        const service = (operator ? operator + " " : "") + "service to " + destination;
+
+        if (mode === "bus") {
+            say("This is " + name + (last ? ", where this bus terminates."
+                : ". Service " + el("annRoute").textContent + "."));
+        } else if (last) {
+            say("This is " + name + ", where this train terminates. All change, please.");
         } else {
-            ending = last ? ", where this bus terminates."
-                : ". Service " + el("annRoute").textContent + ".";
+            say("This is: " + name + ". This is a " + service + ".");
+            queue("The next station will be " + stops[here + 1].name + ".");
+            const thisRun = run;
+            timer = setTimeout(() => {
+                if (thisRun !== run) return;
+                const calls = stops.slice(here + 1).map(s => s.name);
+                say("Welcome aboard this " + service + ".");
+                queue("We will be calling at:");
+                for (let i = 0; i < calls.length; i += 4) {
+                    queue(calls.slice(i, i + 4).join(", ") + (i + 4 < calls.length ? "," : "."));
+                }
+                queue("The next station is " + calls[0] + ".");
+            }, 20000);
         }
-        say("This is " + stops[next].name + ending);
         if (last) endTracking();
     }
 
     function moveOn() {
         if (next >= stops.length - 1) return;
+        const wasAtStation = atStop;
         next++;
-        announceNext();
+        if (mode === "train" && wasAtStation) {
+            // the welcome message already names the next station
+            atStop = false;
+            draw();
+        } else {
+            announceNext();
+        }
     }
-
     function closer(here) {
         const after = stops[next + 1];
         return after && metres(here, after.location) < metres(stops[next].location, after.location);
