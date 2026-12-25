@@ -211,3 +211,10 @@ setUpBoard(
     ["Scheduled", "Headcode", "To", "Operator", "Platform", "Expected"],
     getTrainRows
 );
+
+
+document.querySelector("nav").append(
+    ...["departuresTab", "vehiclesTab", "journeyTab", "locationsTab"]
+        .map(id => document.getElementById(id))
+);
+showPage("departures");
