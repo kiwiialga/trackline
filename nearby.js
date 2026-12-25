@@ -1,8 +1,8 @@
 (() => {
     const form = document.getElementById("busForm");
-    form.insertAdjacentHTML("beforebegin", `
-        <button type="button" id="nearButton">Find stops near me</button>
-        <div id="nearList"></div>`);
+    form.insertAdjacentHTML("beforeend",
+        `<button type="button" id="nearButton" class="rail-search-button">Find stops near me</button>`);
+    form.insertAdjacentHTML("afterend", `<div id="nearList"></div>`);
     const button = document.getElementById("nearButton");
     const list = document.getElementById("nearList");
 
@@ -25,19 +25,25 @@
             const stops = data.stops
                 .map(s => ({ ...s, metres: distance(latitude, longitude, s.geometry.coordinates) }))
                 .sort((a, b) => a.metres - b.metres)
-                .slice(0, 8);
+                .slice(0, 5);
 
-            list.replaceChildren(...stops.map(stop => {
+            const items = document.createElement("ul");
+            stops.forEach(stop => {
                 const info = stop.properties;
-                const choice = document.createElement("button");
-                choice.type = "button";
-                choice.style.cssText = "display:block;width:100%;text-align:left;margin:6px 0";
+                const link = document.createElement("a");
+                link.href = "#";
+                link.textContent = info.name;
+                link.onclick = event => {
+                    event.preventDefault();
+                    choose(stop);
+                };
                 const buses = [].concat(info.services || []).join(", ");
-                choice.textContent = info.name + " · " + stop.metres + " m" +
-                    (buses ? " · Buses: " + buses : "");
-                choice.onclick = () => choose(stop);
-                return choice;
-            }));
+                const item = document.createElement("li");
+                item.style.margin = "8px 0";
+                item.append(link, " · " + stop.metres + " m" + (buses ? " · Buses: " + buses : ""));
+                items.appendChild(item);
+            });
+            list.replaceChildren(items);
             if (!stops.length) list.textContent = "No bus stops found nearby.";
         } catch (error) {
             list.textContent = error.message || "Could not find nearby stops.";
