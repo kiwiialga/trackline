@@ -39,7 +39,7 @@ async function getBusRows(code, date, time) {
     if (time && !date) date = new Date().toLocaleDateString("en-CA");
     const data = await getJson("/departures/", { atco, date, time });
     const page = new DOMParser().parseFromString(data.html, "text/html");
-    const rows = [];
+    const found = [];
     let day = "", headings = [];
 
     page.querySelectorAll("#departures h3, #departures tr").forEach(el => {
@@ -50,14 +50,27 @@ async function getBusRows(code, date, time) {
         }
         el.querySelector(".vehicle")?.remove();
         const cell = name => el.cells[headings.indexOf(name)]?.textContent.trim() || "";
-        rows.push([
-            el.cells[0]?.textContent.trim(),
-            el.cells[1]?.textContent.trim(),
-            (day ? day + " " : "") + cell("Scheduled"),
-            el.querySelector("s") ? "Cancelled" : cell("Expected") || "-"
-        ]);
+        found.push({
+            trip: el.querySelector('a[href*="/trips/"]')?.getAttribute("href").match(/\/trips\/(\d+)/)?.[1],
+            route: el.cells[0]?.textContent.trim(),
+            to: el.cells[1]?.textContent.trim(),
+            scheduled: (day ? day + " " : "") + cell("Scheduled"),
+            expected: el.querySelector("s") ? "Cancelled" : cell("Expected") || "-"
+        });
     });
-    return rows;
+
+    return Promise.all(found.slice(0, 10).map(async bus => {
+        let operator = "-";
+        if (bus.trip) {
+            try {
+                const info = await getJson("/trip", { id: bus.trip });
+                operator = info.trip.operator?.name || "-";
+            } catch {
+                // leave the dash if this journey can't be looked up
+            }
+        }
+        return [bus.route, bus.to, operator, bus.scheduled, bus.expected];
+    }));
 }
 
 async function getTrainRows(code, date, time) {
@@ -126,6 +139,6 @@ function setUpBoard(id, headings, getRows) {
         }
     });
 }
- 
-setUpBoard("bus", ["Route", "To", "Scheduled", "Expected"], getBusRows);
+
+setUpBoard("bus", ["Route", "To", "Operator", "Scheduled", "Expected"], getBusRows);
 setUpBoard("train", ["Scheduled", "Headcode", "To", "Operator", "Platform", "Expected"], getTrainRows);
