@@ -47,6 +47,13 @@ function getTripId(row) {
     return "";
 }
 
+// Remove vehicle fleet numbers and registrations appended to destinations.
+function cleanBusDestination(value) {
+    return value
+        .replace(/\s+\d+\s*-\s*[A-Z0-9 ]{5,}$/i, "")
+        .trim();
+}
+
 async function getBusRows(code, date, time) {
     const atco = (code.match(/stops\/([A-Za-z0-9]+)/)?.[1] || code).toUpperCase();
 
@@ -74,7 +81,6 @@ async function getBusRows(code, date, time) {
             return;
         }
 
-        // Save the trip ID before changing or removing any row content.
         const trip = getTripId(el);
 
         const cell = name => {
@@ -92,7 +98,7 @@ async function getBusRows(code, date, time) {
         found.push({
             trip,
             route: el.cells[0]?.textContent.trim() || "-",
-            to: el.cells[1]?.textContent.trim() || "-",
+            to: cleanBusDestination(el.cells[1]?.textContent.trim() || "-"),
             operator: operatorCell || "-",
             scheduled: (day ? day + " " : "") + cell("Scheduled"),
             expected: el.querySelector("s")
@@ -121,7 +127,6 @@ async function getBusRows(code, date, time) {
             bus.expected
         ];
 
-        // Keep the trip ID attached to this exact row.
         row.tripId = bus.trip;
 
         return row;
