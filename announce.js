@@ -51,7 +51,7 @@
     const word = () => mode === "train" ? "station" : "stop";
 
     function say(text) {
-               text = text.replace(/\bopp\b\.?/gi, "opposite").replace(/\badj\b\.?/gi, "adjacent to");
+        text = text.replace(/\bopp\b\.?/gi, "opposite").replace(/\badj\b\.?/gi, "adjacent to").replace(/\bnr\b\.?/gi, "near");
         speechSynthesis.cancel();
         const speech = new SpeechSynthesisUtterance(text);
         speech.lang = "en-GB";
