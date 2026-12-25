@@ -4,8 +4,8 @@
     const savedTrips = {};
     let stationList = null;
     // distances in metres: arrived, left, gone past, worst GPS accuracy accepted
-    const range = { bus: [60, 80, 100, 100], train: [300, 400, 700, 300] };
-
+       const range = { bus: [60, 80, 100, 100], train: [800, 900, 1200, 300] };
+    
     const originalGetJson = getJson;
     getJson = async (path, values) => {
         const data = await originalGetJson(path, values);
