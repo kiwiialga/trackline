@@ -1,6 +1,7 @@
 (() => {
     let departuresHtml = "", stops = [], next = -1, atStop = false, watch = null, wake = null, run = 0;
     const savedTrips = {};
+
     const originalGetJson = getJson;
     getJson = async (path, values) => {
         const data = await originalGetJson(path, values);
@@ -39,14 +40,14 @@
     </div>`);
 
     const el = id => document.getElementById(id);
-    const clean = name => name.replace(/\([^)]*\)|\b(o\/s|opp|adj)\b/gi, "").replace(/^[\s,]+|[\s,]+$/g, "");
+    const clean = name => name.replace(/\([^)]*\)|\bo\/s\b/gi, "").replace(/^[\s,]+|[\s,]+$/g, "");
     let destination = "";
 
     function say(text) {
         speechSynthesis.cancel();
-         speech.lang = "en-GB";
         const speech = new SpeechSynthesisUtterance(text);
-              const hazel = speechSynthesis.getVoices().find(v => v.name.includes("Microsoft Hazel"));
+        speech.lang = "en-GB";
+        const hazel = speechSynthesis.getVoices().find(v => v.name.includes("Microsoft Hazel"));
         if (navigator.userAgent.includes("Edg/") && hazel) speech.voice = hazel;
         speechSynthesis.speak(speech);
     }
@@ -91,7 +92,9 @@
         atStop = true;
         draw();
         const last = next === stops.length - 1;
-        say("This is " + stops[next].name + (last ? ", where this bus terminates." : "."));
+        say("This is " + stops[next].name + (last
+            ? ", where this bus terminates."
+            : ". Service " + el("annRoute").textContent + "."));
         if (last) endTracking();
     }
 
@@ -156,7 +159,7 @@
         say("Starting announcements.");
 
         try {
-             const data = savedTrips[id] || await originalGetJson("/trip", { id });
+            const data = savedTrips[id] || await originalGetJson("/trip", { id });
             if (thisRun !== run) return;
             stops = data.trip.times
                 .filter(t => t.stop?.location)
