@@ -51,7 +51,7 @@
             if (expected === "-") expected = "Scheduled";
             else if (expected === time) expected = "On time";
             addRow(time, get("To"),
-                train ? get("Headcode") + " · " + get("Operator") : "",
+                                train ? get("Headcode") + " · " + get("Operator") : get("Operator"),
                 get(train ? "Platform" : "Route"), expected);
         });
 
