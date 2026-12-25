@@ -123,6 +123,13 @@
     const word = () => mode === "train" ? "station" : "stop";
 
     function say(text) {
+                if (mode === "bus") {
+            text = text
+                .replace(/^Starting announcements\.$/, "Starting announcements with GPS.")
+                .replace(/^Next stop: /, "Next stop, ")
+                .replace(/^This is (.*)\. Service (.*)\.$/, "This is, $1. This is the service $2.")
+                .replace(/^This is (.*), where this bus terminates\.$/, "This is, $1. This bus terminates here.");
+        }
         text = text
             .replace(/\bopp\b\.?/gi, "opposite")
             .replace(/\badj\b\.?/gi, "adjacent to")
