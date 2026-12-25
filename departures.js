@@ -36,22 +36,18 @@ showPage = function (page) {
     document.getElementById("departuresTab").classList.toggle("active", page === "departures");
 };
 
-function getTripId(row) {
-    const links = [...row.querySelectorAll('a[href*="/trips/"]')];
-
-    for (const link of links) {
-        const match = link.getAttribute("href")?.match(/\/trips\/(\d+)/);
-        if (match) return match[1];
-    }
-
-    return "";
-}
-
-// Remove vehicle fleet numbers and registrations appended to destinations.
 function cleanBusDestination(value) {
-    return value
+    return String(value || "-")
         .replace(/\s+\d+\s*-\s*[A-Z0-9 ]{5,}$/i, "")
         .trim();
+}
+
+function formatBusTime(value) {
+    if (!value) return "-";
+
+    const match = String(value).match(/(?:T|\s)(\d{2}:\d{2})/);
+
+    return match ? match[1] : String(value);
 }
 
 async function getBusRows(code, date, time) {
@@ -61,76 +57,27 @@ async function getBusRows(code, date, time) {
         date = new Date().toLocaleDateString("en-CA");
     }
 
-    const data = await getJson("/departures/", { atco, date, time });
-    const page = new DOMParser().parseFromString(data.html, "text/html");
+    // Use the structured departures endpoint.
+    // This supplies the trip ID directly, including for live vehicle journeys.
+    const data = await getJson("/live-departures", { atco, date, time });
 
-    const found = [];
-    let day = "";
-    let headings = [];
-
-    page.querySelectorAll("#departures h3, #departures tr").forEach(el => {
-        if (el.tagName === "H3") {
-            day = el.textContent.trim();
-            return;
-        }
-
-        if (el.querySelector("th")) {
-            headings = [...el.cells].map(c =>
-                c.textContent.replace(/\u00ad/g, "").trim()
-            );
-            return;
-        }
-
-        const trip = getTripId(el);
-
-        const cell = name => {
-            const index = headings.indexOf(name);
-            return index >= 0
-                ? el.cells[index]?.textContent.trim() || ""
-                : "";
-        };
-
-        const operatorCell =
-            cell("Operator") ||
-            el.querySelector(".operator")?.textContent.trim() ||
-            "";
-
-        found.push({
-            trip,
-            route: el.cells[0]?.textContent.trim() || "-",
-            to: cleanBusDestination(el.cells[1]?.textContent.trim() || "-"),
-            operator: operatorCell || "-",
-            scheduled: (day ? day + " " : "") + cell("Scheduled"),
-            expected: el.querySelector("s")
-                ? "Cancelled"
-                : cell("Expected") || "-"
-        });
-    });
-
-    return Promise.all(found.slice(0, 10).map(async bus => {
-        let operator = bus.operator;
-
-        if (bus.trip) {
-            try {
-                const info = await getJson("/trip", { id: bus.trip });
-                operator = info.trip?.operator?.name || operator;
-            } catch {
-                // Keep the operator from the departure page if available.
-            }
-        }
-
+    return (data.departures || []).slice(0, 10).map(bus => {
         const row = [
-            bus.route,
-            bus.to,
-            operator,
-            bus.scheduled,
-            bus.expected
+            bus.route || "-",
+            cleanBusDestination(bus.destination || "-"),
+            bus.operator || "-",
+            formatBusTime(bus.scheduled),
+            bus.cancelled
+                ? "Cancelled"
+                : formatBusTime(bus.expected)
         ];
 
-        row.tripId = bus.trip;
+        // Used internally by announce.js.
+        // No vehicle information is displayed.
+        row.tripId = bus.trip_id ? String(bus.trip_id) : "";
 
         return row;
-    }));
+    });
 }
 
 async function getTrainRows(code, date, time) {
@@ -180,8 +127,8 @@ async function getJson(path, values) {
 
     const data = await response.json();
 
-    if (data.status !== "ok") {
-        throw new Error(data.message);
+    if (!response.ok || data.status !== "ok") {
+        throw new Error(data.message || "Could not load departures.");
     }
 
     return data;
