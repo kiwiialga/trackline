@@ -141,7 +141,7 @@
         speech.lang = "en-GB";
 
         const hazel = speechSynthesis.getVoices()
-            .find(v => v.name.includes("Microsoft Hazel"));
+            .find(v => v.name.includes(mode === "train" ? "Microsoft Sonia" : "Microsoft Hazel"));
 
         if (navigator.userAgent.includes("Edg/") && hazel) {
             speech.voice = hazel;
@@ -209,7 +209,7 @@
         speech.lang = "en-GB";
 
         const hazel = speechSynthesis.getVoices()
-            .find(v => v.name.includes("Microsoft Hazel"));
+            .find(v => v.name.includes("Microsoft Sonia"));
 
         if (navigator.userAgent.includes("Edg/") && hazel) {
             speech.voice = hazel;
