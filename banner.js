@@ -21,6 +21,8 @@
         banner.style.display = operator === "-" ? "none" : "block";
         banner.style.background = style.background;
         banner.style.color = style.text;
+                banner.style.webkitTextStroke = style.stroke ? "4px " + style.stroke : "";
+        banner.style.paintOrder = "stroke fill";
 
         const name = document.createElement("strong");
         name.textContent = operator;
