@@ -1,0 +1,6 @@
+{
+  "default": { "background": "#343c45", "text": "#ffffff" },
+  "First Portsmouth, Fareham & Gosport": { "background": "#3f48cc", "text": "#ffffff" },
+  "South Western Railway": { "background": "linear-gradient(110deg, #24398c 65%, #e4002b 65%)", "text": "#ffffff" },
+  "Southern": { "background": "#00843d", "text": "#ffffff" }
+}
