@@ -46,7 +46,7 @@
 
         rows.forEach(values => {
             const get = name => values[headings.indexOf(name)] || "";
-            const time = get("Scheduled");
+            const time = get("Scheduled").slice(-5);
             let expected = get("Expected");
             if (expected === "-") expected = "Scheduled";
             else if (expected === time) expected = "On time";
