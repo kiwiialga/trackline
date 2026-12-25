@@ -1,4 +1,3 @@
-
 (() => {
     let departuresHtml = "", trains = [], stops = [], next = -1, atStop = false;
     let watch = null, wake = null, run = 0, mode = "bus", destination = "", operator = "";
@@ -168,7 +167,16 @@
             })
         );
 
-        const more = stops.length - 1 - next - upcoming.length;
+        const target = destination.trim().toLowerCase();
+        const destIndex = target
+            ? stops.findIndex(
+                (s, i) => i >= next && s.name.trim().toLowerCase() === target
+            )
+            : -1;
+        const goalIndex = destIndex >= 0 ? destIndex : stops.length - 1;
+        const lastVisibleIndex = next + upcoming.length;
+        const more = Math.max(0, goalIndex - lastVisibleIndex);
+
         el("annMore").textContent = "";
 
         if (more > 0) {
