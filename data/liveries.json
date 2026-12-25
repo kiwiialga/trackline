@@ -1,9 +1,9 @@
 {
   "default": { "background": "#343c45", "text": "#ffffff" },
-  "First Portsmouth, Fareham & Gosport": { "background": "conic-gradient(at 60% 90%, #8df 0deg 20deg, #ff0 20deg 30deg, #024 30deg 40deg, #08d 40deg 210deg, #0bf 210deg 325deg, #8df 325deg);", "text": "#000000" },
-  "South Western Railway": { "background": "linear-gradient(105deg, #061b2b 40%, #0000 40%), linear-gradient(#b1c9dc 80%, #061b2b 80%);", "text": "#ffffff" },
-  "Stagecoach South": { "background": "#1f2c4;", "text": "#ffffff" },
-  "Great Western Railway": { "background": "linear-gradient(78deg, #163537 30%, #27494b 30% 50%, #163537 45%);", "text": "#ffffff" },
-  "CrossCountry": { "background": "linear-gradient(115deg, #321823 40%, #6a6061 40% 45%, #0000 45%), linear-gradient(90deg, #0000 52%, #acacac 52% 65%, #0000 60%), linear-gradient( #0000 29%, #6a6061 29% 59%, #0000 59%), #acacac;", "text": "#ffffff" },
+  "First Portsmouth, Fareham & Gosport": { "background": "conic-gradient(at 60% 90%, #8df 0deg 20deg, #ff0 20deg 30deg, #024 30deg 40deg, #08d 40deg 210deg, #0bf 210deg 325deg, #8df 325deg)", "text": "#000000" },
+  "South Western Railway": { "background": "linear-gradient(105deg, #061b2b 40%, #0000 40%), linear-gradient(#b1c9dc 80%, #061b2b 80%)", "text": "#ffffff" },
+  "Stagecoach South": { "background": "#1f2c44", "text": "#ffffff" },
+  "Great Western Railway": { "background": "linear-gradient(78deg, #163537 30%, #27494b 30% 50%, #163537 45%)", "text": "#ffffff" },
+  "CrossCountry": { "background": "linear-gradient(115deg, #321823 40%, #6a6061 40% 45%, #0000 45%), linear-gradient(90deg, #0000 52%, #acacac 52% 65%, #0000 60%), linear-gradient(#0000 29%, #6a6061 29% 59%, #0000 59%), #acacac", "text": "#ffffff" },
   "Southern": { "background": "radial-gradient(17% 38% at 18% 50%,#003f2e 50%,#0000 50%),conic-gradient(from 270deg at 17% 69%,#5ab565 90deg,#0000 90deg),conic-gradient(from 90deg at 38% 69%,#ffffff 90deg,#0000 90deg),conic-gradient(from 90deg at 38% 31%,#003f2e 90deg,#0000 90deg),radial-gradient(circle at -40% 50%,#0000 55%,#ffffff 55%),linear-gradient(#5ab565 31%,#003f2e 31% 69%,#5ab565 69%)", "text": "#000000" }
 }
