@@ -70,6 +70,7 @@ async function getBusRows(code, date, time) {
             try {
                 const info = await getJson("/trip", { id: tripId });
                 operator = info.trip?.operator?.name || "-";
+                 bus.to = info.trip.headsign || bus.to;
             } catch {
                 operator = "-";
             }
