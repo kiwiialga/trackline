@@ -5,7 +5,6 @@
     const savedTrips = {};
     let stationList = null;
 
-    // Distances in metres: arrived, left, gone past, worst GPS accuracy accepted.
     const range = {
         bus: [60, 80, 100, 100],
         train: [800, 900, 1200, 300]
@@ -118,7 +117,8 @@
     const el = id => document.getElementById(id);
 
     const clean = name =>
-        name.replace(/\([^)]*\)|\bo\/s\b/gi, "")
+        String(name || "")
+            .replace(/\([^)]*\)|\bo\/s\b/gi, "")
             .replace(/^[\s,]+|[\s,]+$/g, "");
 
     const word = () => mode === "train" ? "station" : "stop";
@@ -305,7 +305,7 @@
 
         return after &&
             metres(here, after.location) <
-            metres(stops[next].location, after.location);
+            metres(here, stops[next].location);
     }
 
     function update(position) {
@@ -369,8 +369,20 @@
         const data = savedTrips[id] ||
             await originalGetJson("/trip", { id });
 
-        return data.trip.times
-            .filter(t => t.stop?.location)
+        const times = data?.trip?.times;
+
+        if (!Array.isArray(times)) {
+            throw new Error("Trip data did not contain a stops list.");
+        }
+
+        return times
+            .filter(t =>
+                typeof t.stop?.name === "string" &&
+                t.stop.name.trim() &&
+                Array.isArray(t.stop.location) &&
+                t.stop.location.length >= 2 &&
+                t.stop.location.every(Number.isFinite)
+            )
             .map(t => ({
                 name: clean(t.stop.name),
                 location: t.stop.location
