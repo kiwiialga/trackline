@@ -4,6 +4,7 @@
   "South Western Railway": { "background": "linear-gradient(105deg, #061b2b 40%, #0000 40%), linear-gradient(#b1c9dc 80%, #061b2b 80%)", "text": "#ffffff" },
   "Stagecoach South": { "background": "#1f2c44", "text": "#ffffff" },
   "Bluestar": { "background": "0055a5", "text": "#ffffff" },
+  "Bluestar|*U": { "background": "repeating-conic-gradient(from 90deg at 80% 100%, #046 0deg 50deg, #cd3 50deg 68deg, #079 68deg 75deg, #046 75deg 100deg, #3cc 100deg 120deg, #046 120deg 180deg);", "text": "#ffffff" },
   "Great Western Railway": { "background": "linear-gradient(78deg, #163537 30%, #27494b 30% 50%, #163537 45%)", "text": "#ffffff" },
   "CrossCountry": { "background": "linear-gradient(115deg, #321823 40%, #6a6061 40% 45%, #0000 45%), linear-gradient(90deg, #0000 52%, #acacac 52% 65%, #0000 60%), linear-gradient(#0000 29%, #6a6061 29% 59%, #0000 59%), #acacac", "text": "#ffffff" },
   "First Portsmouth, Fareham & Gosport|H1": { "background": "radial-gradient(25% 52% at 95.5% 35%, #039 80%, #0000 80%), linear-gradient(#fff 26%, #0000 26%), radial-gradient(180% 220% at -13% 9%, #fff 50%, #039 50%);", "text": "#000000" },
