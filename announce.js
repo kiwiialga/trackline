@@ -85,7 +85,7 @@
             stops = data.trip.times
                 .filter(t => t.stop?.location)
                                .map(t => ({
-                    name: t.stop.name.replace(/\([^)]*\)|\bo\/s\b/gi, "").replace(/^[\s,]+|[\s,]+$/g, ""),
+                    name: t.stop.name.replace(/\([^)]*\)|\b(o\/s|opp|adj)\b/gi, "").replace(/^[\s,]+|[\s,]+$/g, ""),
                     location: t.stop.location
                 }));
             if (!stops.length) throw new Error();
