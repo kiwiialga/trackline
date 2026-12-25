@@ -106,7 +106,7 @@
         say((mode === "train" ? "The next station is " : "Next stop: ") + stops[next].name + ".");
     }
 
-    function arrive() {
+       function arrive() {
         clearTimeout(timer);
         atStop = true;
         draw();
@@ -114,16 +114,27 @@
         const name = stops[here].name;
         const last = here === stops.length - 1;
         const service = (operator ? operator + " " : "") + "service to " + destination;
+        const thisRun = run;
+        if (last) endTracking();
 
         if (mode === "bus") {
             say("This is " + name + (last ? ", where this bus terminates."
                 : ". Service " + el("annRoute").textContent + "."));
-        } else if (last) {
-            say("This is " + name + ", where this train terminates. All change, please.");
-        } else {
+            return;
+        }
+
+        say("We are now approaching " + name + ".");
+        queue("Please mind the gap between the train and the platform edge.");
+
+        timer = setTimeout(() => {
+            if (thisRun !== run) return;
+            if (last) {
+                say("This is " + name + ", where this train terminates. All change, please.");
+                return;
+            }
             say("This is: " + name + ". This is a " + service + ".");
             queue("The next station will be " + stops[here + 1].name + ".");
-            const thisRun = run;
+
             timer = setTimeout(() => {
                 if (thisRun !== run) return;
                 const calls = stops.slice(here + 1).map(s => s.name);
@@ -134,10 +145,8 @@
                 }
                 queue("The next station is " + calls[0] + ".");
             }, 20000);
-        }
-        if (last) endTracking();
+        }, 10000);
     }
-
     function moveOn() {
         if (next >= stops.length - 1) return;
         const wasAtStation = atStop;
