@@ -16,8 +16,9 @@
 
         const train = button.closest("#trainResults") !== null;
         const operator = button.closest("tr").cells[train ? 3 : 2].textContent;
-        const style = liveries[operator] || liveries.default || { background: "#343c45", text: "white" };
-
+        const route = train ? "" : button.closest("tr").cells[0].textContent;
+        const style = liveries[operator + "|" + route] || liveries[operator] ||
+            liveries.default || { background: "#343c45", text: "white" };
         banner.style.display = operator === "-" ? "none" : "block";
         banner.style.background = style.background;
         banner.style.color = style.text;
