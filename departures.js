@@ -17,7 +17,7 @@ function liveSection(id, title, label, example, help) {
 }
 
 document.querySelector("nav").insertAdjacentHTML("beforeend",
-    `<button id="departuresTab" onclick="showPage('departures')">Live Departures</button>`);
+    `<button id="departuresTab" onclick="showPage('departures')">Live Departures & NSAs</button>`);
 
 document.querySelector("main").insertAdjacentHTML("beforeend",
     `<div id="departuresPage" class="hidden">` +
