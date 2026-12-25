@@ -1,6 +1,6 @@
 {
   "default": { "background": "#343c45", "text": "#ffffff" },
-  "First Portsmouth, Fareham & Gosport": { "background": "conic-gradient(at 60% 90%, #8df 0deg 20deg, #ff0 20deg 30deg, #024 30deg 40deg, #08d 40deg 210deg, #0bf 210deg 325deg, #8df 325deg)", "text": "#000000" },
+  "First Portsmouth, Fareham & Gosport": { "background": "conic-gradient(at 60% 90%, #8df 0deg 20deg, #ff0 20deg 30deg, #024 30deg 40deg, #08d 40deg 210deg, #0bf 210deg 325deg, #8df 325deg)", "text": "#000000", "stroke": "ffffff" },
   "South Western Railway": { "background": "linear-gradient(105deg, #061b2b 40%, #0000 40%), linear-gradient(#b1c9dc 80%, #061b2b 80%)", "text": "#ffffff" },
   "Stagecoach South": { "background": "#1f2c44", "text": "#ffffff" },
   "Great Western Railway": { "background": "linear-gradient(78deg, #163537 30%, #27494b 30% 50%, #163537 45%)", "text": "#ffffff" },
