@@ -167,23 +167,8 @@
             })
         );
 
-        const target = String(destination || "").trim().toLowerCase();
-        let destIndex = -1;
-
-        if (target) {
-            destIndex = stops.findIndex(
-                (s, i) => i >= next && s.name.trim().toLowerCase() === target
-            );
-            if (destIndex === -1) {
-                destIndex = stops.findIndex(
-                    (s, i) => i >= next && s.name.trim().toLowerCase().includes(target)
-                );
-            }
-        }
-
-        const goalIndex = destIndex >= 0 ? destIndex : stops.length - 1;
-        const lastVisibleIndex = next + upcoming.length;
-        const more = Math.max(0, goalIndex - lastVisibleIndex);
+        const goalIndex = stops.length - 1;
+        const more = Math.max(0, goalIndex - next);
 
         el("annMore").textContent = "";
 
