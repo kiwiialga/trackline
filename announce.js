@@ -43,8 +43,10 @@
 
     function say(text) {
         speechSynthesis.cancel();
+         speech.lang = "en-GB";
         const speech = new SpeechSynthesisUtterance(text);
-        speech.lang = "en-GB";
+              const hazel = speechSynthesis.getVoices().find(v => v.name.includes("Microsoft Hazel"));
+        if (navigator.userAgent.includes("Edg/") && hazel) speech.voice = hazel;
         speechSynthesis.speak(speech);
     }
 
