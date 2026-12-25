@@ -219,7 +219,7 @@
         say(
             (mode === "train"
                 ? "The next station is "
-                : "Next stop: ") +
+                : "The next stop is, ") +
             stops[next].name + "."
         );
     }
@@ -242,9 +242,9 @@
 
         if (mode === "bus") {
             say(
-                "This is " + name +
+                "This is, " + name +
                 (last
-                    ? ", where this bus terminates."
+                    ? ", This bus terminates here. "
                     : ". Service " + el("annRoute").textContent + ".")
             );
             return;
@@ -264,7 +264,7 @@
                 return;
             }
 
-            say("This is: " + name + ". This is a " + service + ".");
+            say("This is " + name + ". This is a " + service + ".");
             queue("The next station will be " + stops[here + 1].name + ".");
 
             timer = setTimeout(() => {
