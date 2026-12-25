@@ -1,10 +1,11 @@
 (() => {
     let departuresHtml = "", stops = [], next = -1, atStop = false, watch = null, wake = null, run = 0;
-
+    const savedTrips = {};
     const originalGetJson = getJson;
     getJson = async (path, values) => {
         const data = await originalGetJson(path, values);
         if (path === "/departures/") departuresHtml = data.html;
+        if (path === "/trip") savedTrips[values.id] = data;
         return data;
     };
 
@@ -155,7 +156,7 @@
         say("Starting announcements.");
 
         try {
-            const data = await originalGetJson("/trip", { id });
+             const data = savedTrips[id] || await originalGetJson("/trip", { id });
             if (thisRun !== run) return;
             stops = data.trip.times
                 .filter(t => t.stop?.location)
