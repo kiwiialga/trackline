@@ -385,7 +385,12 @@
         const data = savedTrips[id] ||
             await originalGetJson("/trip", { id });
 
-        const headsign = String(data?.trip?.headsign || "").trim();
+        if (!data || data.status === "error") {
+            throw new Error(data?.message || `Trip ${id} request failed.`);
+        }
+
+        const trip = data?.trip;
+        const headsign = String(trip?.headsign || "").trim();
         if (headsign) {
             destination = headsign;
             const currentTitle = el("annRoute").textContent || "";
@@ -395,13 +400,13 @@
             }
         }
 
-        const times = data?.trip?.times;
+        const times = trip?.times;
 
         if (!Array.isArray(times)) {
             throw new Error("Trip data did not contain a stops list.");
         }
 
-        return times
+        const mapped = times
             .filter(t =>
                 typeof t.stop?.name === "string" &&
                 t.stop.name.trim() &&
@@ -413,6 +418,12 @@
                 name: clean(t.stop.name),
                 location: t.stop.location
             }));
+
+        if (!mapped.length) {
+            throw new Error(`0 valid stops in ${times.length} rows.`);
+        }
+
+        return mapped;
     }
 
     async function trainStops(uniqueIdentity) {
@@ -471,14 +482,14 @@
             const loaded = await loadStops();
 
             if (thisRun !== run) return;
-            if (!loaded.length) throw new Error();
+            if (!loaded.length) throw new Error("No stops returned.");
 
             stops = loaded;
-        } catch {
+        } catch (err) {
             if (thisRun === run) {
                 show(
                     "Sorry, I couldn’t load the " + word() + "s.",
-                    ""
+                    err?.message || String(err)
                 );
             }
             return;
