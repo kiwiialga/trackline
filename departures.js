@@ -57,27 +57,39 @@ async function getBusRows(code, date, time) {
         date = new Date().toLocaleDateString("en-CA");
     }
 
-    // Use the structured departures endpoint.
-    // This supplies the trip ID directly, including for live vehicle journeys.
     const data = await getJson("/live-departures", { atco, date, time });
 
-    return (data.departures || []).slice(0, 10).map(bus => {
+    return Promise.all((data.departures || []).slice(0, 10).map(async bus => {
+        const tripId = bus.trip_id ? String(bus.trip_id) : "";
+
+        // Use the operator supplied by the departures endpoint first.
+        let operator = bus.operator || "-";
+
+        // If it is missing, retrieve it from the trip endpoint.
+        if (tripId && (!operator || operator === "-")) {
+            try {
+                const info = await getJson("/trip", { id: tripId });
+                operator = info.trip?.operator?.name || "-";
+            } catch {
+                operator = "-";
+            }
+        }
+
         const row = [
             bus.route || "-",
             cleanBusDestination(bus.destination || "-"),
-            bus.operator || "-",
+            operator,
             formatBusTime(bus.scheduled),
             bus.cancelled
                 ? "Cancelled"
                 : formatBusTime(bus.expected)
         ];
 
-        // Used internally by announce.js.
-        // No vehicle information is displayed.
-        row.tripId = bus.trip_id ? String(bus.trip_id) : "";
+        // Used internally by announce.js. No vehicle information displayed.
+        row.tripId = tripId;
 
         return row;
-    });
+    }));
 }
 
 async function getTrainRows(code, date, time) {
