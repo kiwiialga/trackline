@@ -1,6 +1,6 @@
 {
   "default": { "background": "#343c45", "text": "#ffffff" },
-  "First Portsmouth, Fareham & Gosport": { "background": "#3f48cc", "text": "#ffffff" },
-  "South Western Railway": { "background": "linear-gradient(110deg, #24398c 65%, #e4002b 65%)", "text": "#ffffff" },
-  "Southern": { "background": "#00843d", "text": "#ffffff" }
+  "First Portsmouth, Fareham & Gosport": { "background": "conic-gradient(at 60% 90%, #8df 0deg 20deg, #ff0 20deg 30deg, #024 30deg 40deg, #08d 40deg 210deg, #0bf 210deg 325deg, #8df 325deg);", "text": "#000000" },
+  "South Western Railway": { "background": "linear-gradient(105deg, #061b2b 40%, #0000 40%), linear-gradient(#b1c9dc 80%, #061b2b 80%);", "text": "#ffffff" },
+  "Southern": { "background": "radial-gradient(17% 38% at 18% 50%,#003f2e 50%,#0000 50%),conic-gradient(from 270deg at 17% 69%,#5ab565 90deg,#0000 90deg),conic-gradient(from 90deg at 38% 69%,#ffffff 90deg,#0000 90deg),conic-gradient(from 90deg at 38% 31%,#003f2e 90deg,#0000 90deg),radial-gradient(circle at -40% 50%,#0000 55%,#ffffff 55%),linear-gradient(#5ab565 31%,#003f2e 31% 69%,#5ab565 69%)", "text": "#000000" }
 }
