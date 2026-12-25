@@ -84,7 +84,10 @@
             const data = await originalGetJson("/trip", { id });
             stops = data.trip.times
                 .filter(t => t.stop?.location)
-                .map(t => ({ name: t.stop.name, location: t.stop.location }));
+                               .map(t => ({
+                    name: t.stop.name.replace(/\([^)]*\)|\bo\/s\b/gi, "").replace(/^[\s,]+|[\s,]+$/g, ""),
+                    location: t.stop.location
+                }));
             if (!stops.length) throw new Error();
         } catch {
             say("Sorry, I couldn’t load the stops for this bus.");
