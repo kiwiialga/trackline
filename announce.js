@@ -1,12 +1,19 @@
 (() => {
-    let departuresHtml = "", stops = [], next = -1, atStop = false, watch = null, wake = null, run = 0;
+    let departuresHtml = "", trains = [], stops = [], next = -1, atStop = false;
+    let watch = null, wake = null, run = 0, mode = "bus", destination = "", operator = "";
     const savedTrips = {};
+    let stationList = null;
+    // distances in metres: arrived, left, gone past, worst GPS accuracy accepted
+    const range = { bus: [60, 80, 100, 100], train: [300, 400, 700, 300] };
 
     const originalGetJson = getJson;
     getJson = async (path, values) => {
         const data = await originalGetJson(path, values);
         if (path === "/departures/") departuresHtml = data.html;
         if (path === "/trip") savedTrips[values.id] = data;
+        if (path === "/trains") trains = data.services.filter(s =>
+            s.temporalData?.departure?.scheduleAdvertised &&
+            s.scheduleMetadata?.inPassengerService !== false);
         return data;
     };
 
@@ -41,7 +48,7 @@
 
     const el = id => document.getElementById(id);
     const clean = name => name.replace(/\([^)]*\)|\bo\/s\b/gi, "").replace(/^[\s,]+|[\s,]+$/g, "");
-    let destination = "";
+    const word = () => mode === "train" ? "station" : "stop";
 
     function say(text) {
         speechSynthesis.cancel();
@@ -58,7 +65,7 @@
     }
 
     function draw() {
-        show(atStop ? "This is:" : "Next stop:", stops[next].name);
+        show(atStop ? "This is:" : "Next " + word() + ":", stops[next].name);
         const upcoming = stops.slice(next + 1, next + 4);
         el("annThen").style.display = upcoming.length ? "block" : "none";
         el("annList").replaceChildren(...upcoming.map(stop => {
@@ -71,7 +78,7 @@
         if (more > 0) {
             const bold = document.createElement("strong");
             bold.textContent = destination;
-            el("annMore").append(more + " more stop" + (more === 1 ? "" : "s") + " until ", bold);
+            el("annMore").append(more + " more " + word() + (more === 1 ? "" : "s") + " until ", bold);
         }
     }
 
@@ -85,16 +92,22 @@
     function announceNext() {
         atStop = false;
         draw();
-        say("Next stop: " + stops[next].name + ".");
+        say((mode === "train" ? "The next station is " : "Next stop: ") + stops[next].name + ".");
     }
 
     function arrive() {
         atStop = true;
         draw();
         const last = next === stops.length - 1;
-        say("This is " + stops[next].name + (last
-            ? ", where this bus terminates."
-            : ". Service " + el("annRoute").textContent + "."));
+        let ending;
+        if (mode === "train") {
+            ending = last ? ", where this train terminates. All change, please."
+                : ". This is " + (operator ? "the " + operator : "a") + " service to " + destination + ".";
+        } else {
+            ending = last ? ", where this bus terminates."
+                : ". Service " + el("annRoute").textContent + ".";
+        }
+        say("This is " + stops[next].name + ending);
         if (last) endTracking();
     }
 
@@ -110,21 +123,22 @@
     }
 
     function update(position) {
-        if (position.coords.accuracy > 100) return;
+        const [arrived, left, passed, accuracy] = range[mode];
+        if (position.coords.accuracy > accuracy) return;
         const here = [position.coords.longitude, position.coords.latitude];
 
         if (next < 0) {
             const distances = stops.map(s => metres(here, s.location));
             next = distances.indexOf(Math.min(...distances));
-            if (distances[next] > 60 && closer(here)) next++;
+            if (distances[next] > arrived && closer(here)) next++;
             announceNext();
             return;
         }
 
         const distance = metres(here, stops[next].location);
-        if (!atStop && distance < 60) arrive();
-        else if (atStop && distance > 80) moveOn();
-        else if (!atStop && distance > 100 && closer(here)) moveOn();
+        if (!atStop && distance < arrived) arrive();
+        else if (atStop && distance > left) moveOn();
+        else if (!atStop && distance > passed && closer(here)) moveOn();
     }
 
     function endTracking() {
@@ -142,31 +156,49 @@
         if (document.fullscreenElement) document.exitFullscreen();
     }
 
-    async function start(id, route, to) {
+    async function busStops(id) {
+        const data = savedTrips[id] || await originalGetJson("/trip", { id });
+        return data.trip.times
+            .filter(t => t.stop?.location)
+            .map(t => ({ name: clean(t.stop.name), location: t.stop.location }));
+    }
+
+    async function trainStops(uniqueIdentity) {
+        if (!stationList) {
+            const response = await fetch("https://raw.githubusercontent.com/davwheat/uk-railway-stations/main/stations.json");
+            stationList = await response.json();
+        }
+        const data = await originalGetJson("/service", { uniqueIdentity });
+        return data.locations.filter(p => p.isStop).map(p => {
+            const station = stationList.find(s => p.shortCodes.includes(s.crsCode));
+            return station && { name: p.name, location: [station.long, station.lat] };
+        }).filter(Boolean);
+    }
+
+    async function start(type, title, to, loadStops) {
         endTracking();
         const thisRun = ++run;
+        mode = type;
         stops = [];
         next = -1;
         atStop = false;
         destination = to;
-        el("annRoute").textContent = route + " to " + to;
+        el("annRoute").textContent = title;
         el("annList").replaceChildren();
         el("annThen").style.display = "none";
         el("annMore").textContent = "";
-        show("Loading stops...", "");
+        show("Loading " + word() + "s...", "");
         el("ann").style.display = "flex";
         el("ann").requestFullscreen?.().catch(() => {});
         say("Starting announcements.");
 
         try {
-            const data = savedTrips[id] || await originalGetJson("/trip", { id });
+            const loaded = await loadStops();
             if (thisRun !== run) return;
-            stops = data.trip.times
-                .filter(t => t.stop?.location)
-                .map(t => ({ name: clean(t.stop.name), location: t.stop.location }));
-            if (!stops.length) throw new Error();
+            if (!loaded.length) throw new Error();
+            stops = loaded;
         } catch {
-            if (thisRun === run) show("Sorry, I couldn’t load the stops for this bus.", "");
+            if (thisRun === run) show("Sorry, I couldn’t load the " + word() + "s.", "");
             return;
         }
 
@@ -188,24 +220,36 @@
         else moveOn();
     };
 
-    const results = el("busResults");
-    new MutationObserver(() => {
-        const table = results.querySelector("table");
-        if (!table) return;
-        const page = new DOMParser().parseFromString(departuresHtml, "text/html");
-        const buses = [...page.querySelectorAll("#departures tr")].filter(r => !r.querySelector("th"));
+    function addButtons(results, makeAction) {
+        new MutationObserver(() => {
+            const table = results.querySelector("table");
+            if (!table) return;
+            [...table.rows].slice(1).forEach((row, i) => {
+                const action = makeAction([...row.cells].map(c => c.textContent), i);
+                const cell = row.insertCell();
+                if (!action) return;
+                const button = document.createElement("button");
+                button.textContent = "Announce";
+                button.onclick = action;
+                cell.appendChild(button);
+            });
+            table.rows[0].appendChild(document.createElement("th"));
+        }).observe(results, { childList: true });
+    }
 
-        [...table.rows].slice(1).forEach((row, i) => {
-            const route = row.cells[0].textContent, to = row.cells[1].textContent;
-            const link = buses[i]?.querySelector('a[href*="/trips/"]')?.getAttribute("href");
-            const id = link?.match(/\/trips\/(\d+)/)?.[1];
-            const cell = row.insertCell();
-            if (!id) return;
-            const button = document.createElement("button");
-            button.textContent = "Announce";
-            button.onclick = () => start(id, route, to);
-            cell.appendChild(button);
+    addButtons(el("busResults"), ([route, to], i) => {
+        const page = new DOMParser().parseFromString(departuresHtml, "text/html");
+        const row = [...page.querySelectorAll("#departures tr")].filter(r => !r.querySelector("th"))[i];
+        const link = row?.querySelector('a[href*="/trips/"]')?.getAttribute("href");
+        const id = link?.match(/\/trips\/(\d+)/)?.[1];
+        return id && (() => start("bus", route + " to " + to, to, () => busStops(id)));
+    });
+
+    addButtons(el("trainResults"), ([time, headcode, to, company], i) => {
+        const id = trains[i] && getUniqueIdentity(trains[i]);
+        return id && (() => {
+            operator = company === "-" ? "" : company;
+            start("train", time + " to " + to, to, () => trainStops(id));
         });
-        table.rows[0].appendChild(document.createElement("th"));
-    }).observe(results, { childList: true });
+    });
 })();
