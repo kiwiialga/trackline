@@ -167,12 +167,20 @@
             })
         );
 
-        const target = destination.trim().toLowerCase();
-        const destIndex = target
-            ? stops.findIndex(
+        const target = String(destination || "").trim().toLowerCase();
+        let destIndex = -1;
+
+        if (target) {
+            destIndex = stops.findIndex(
                 (s, i) => i >= next && s.name.trim().toLowerCase() === target
-            )
-            : -1;
+            );
+            if (destIndex === -1) {
+                destIndex = stops.findIndex(
+                    (s, i) => i >= next && s.name.trim().toLowerCase().includes(target)
+                );
+            }
+        }
+
         const goalIndex = destIndex >= 0 ? destIndex : stops.length - 1;
         const lastVisibleIndex = next + upcoming.length;
         const more = Math.max(0, goalIndex - lastVisibleIndex);
@@ -376,6 +384,16 @@
     async function busStops(id) {
         const data = savedTrips[id] ||
             await originalGetJson("/trip", { id });
+
+        const headsign = String(data?.trip?.headsign || "").trim();
+        if (headsign) {
+            destination = headsign;
+            const currentTitle = el("annRoute").textContent || "";
+            const toIdx = currentTitle.indexOf(" to ");
+            if (toIdx !== -1) {
+                el("annRoute").textContent = currentTitle.slice(0, toIdx) + " to " + headsign;
+            }
+        }
 
         const times = data?.trip?.times;
 
