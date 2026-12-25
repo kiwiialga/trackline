@@ -1,3 +1,4 @@
+
 const LIVE_API = "https://journey-builder-api.jstew88888888.workers.dev";
 
 function liveSection(id, title, label, example, help) {
@@ -28,117 +29,220 @@ document.querySelector("main").insertAdjacentHTML("beforeend",
     `</div>`);
 
 const originalShowPage = showPage;
+
 showPage = function (page) {
     originalShowPage(page);
     document.getElementById("departuresPage").classList.toggle("hidden", page !== "departures");
     document.getElementById("departuresTab").classList.toggle("active", page === "departures");
 };
 
+function getTripId(row) {
+    const links = [...row.querySelectorAll('a[href*="/trips/"]')];
+
+    for (const link of links) {
+        const match = link.getAttribute("href")?.match(/\/trips\/(\d+)/);
+        if (match) return match[1];
+    }
+
+    return "";
+}
+
 async function getBusRows(code, date, time) {
     const atco = (code.match(/stops\/([A-Za-z0-9]+)/)?.[1] || code).toUpperCase();
-    if (time && !date) date = new Date().toLocaleDateString("en-CA");
+
+    if (time && !date) {
+        date = new Date().toLocaleDateString("en-CA");
+    }
+
     const data = await getJson("/departures/", { atco, date, time });
     const page = new DOMParser().parseFromString(data.html, "text/html");
+
     const found = [];
-    let day = "", headings = [];
+    let day = "";
+    let headings = [];
 
     page.querySelectorAll("#departures h3, #departures tr").forEach(el => {
-        if (el.tagName === "H3") { day = el.textContent.trim(); return; }
-        if (el.querySelector("th")) {
-            headings = [...el.cells].map(c => c.textContent.replace(/\u00ad/g, "").trim());
+        if (el.tagName === "H3") {
+            day = el.textContent.trim();
             return;
         }
-        el.querySelector(".vehicle")?.remove();
-        const cell = name => el.cells[headings.indexOf(name)]?.textContent.trim() || "";
+
+        if (el.querySelector("th")) {
+            headings = [...el.cells].map(c =>
+                c.textContent.replace(/\u00ad/g, "").trim()
+            );
+            return;
+        }
+
+        // Save the trip ID before changing or removing any row content.
+        const trip = getTripId(el);
+
+        const cell = name => {
+            const index = headings.indexOf(name);
+            return index >= 0
+                ? el.cells[index]?.textContent.trim() || ""
+                : "";
+        };
+
+        const operatorCell =
+            cell("Operator") ||
+            el.querySelector(".operator")?.textContent.trim() ||
+            "";
+
         found.push({
-            trip: el.querySelector('a[href*="/trips/"]')?.getAttribute("href").match(/\/trips\/(\d+)/)?.[1],
-            route: el.cells[0]?.textContent.trim(),
-            to: el.cells[1]?.textContent.trim(),
+            trip,
+            route: el.cells[0]?.textContent.trim() || "-",
+            to: el.cells[1]?.textContent.trim() || "-",
+            operator: operatorCell || "-",
             scheduled: (day ? day + " " : "") + cell("Scheduled"),
-            expected: el.querySelector("s") ? "Cancelled" : cell("Expected") || "-"
+            expected: el.querySelector("s")
+                ? "Cancelled"
+                : cell("Expected") || "-"
         });
     });
 
     return Promise.all(found.slice(0, 10).map(async bus => {
-        let operator = "-";
+        let operator = bus.operator;
+
         if (bus.trip) {
             try {
                 const info = await getJson("/trip", { id: bus.trip });
-                operator = info.trip.operator?.name || "-";
+                operator = info.trip?.operator?.name || operator;
             } catch {
-                // leave the dash if this journey can't be looked up
+                // Keep the operator from the departure page if available.
             }
         }
-        return [bus.route, bus.to, operator, bus.scheduled, bus.expected];
+
+        const row = [
+            bus.route,
+            bus.to,
+            operator,
+            bus.scheduled,
+            bus.expected
+        ];
+
+        // Keep the trip ID attached to this exact row.
+        row.tripId = bus.trip;
+
+        return row;
     }));
 }
 
 async function getTrainRows(code, date, time) {
-    if (time && !date) date = new Date().toLocaleDateString("en-CA");
+    if (time && !date) {
+        date = new Date().toLocaleDateString("en-CA");
+    }
+
     const data = await getJson("/trains", { station: code, date, time });
-    const clock = value => String(value || "").match(/T(\d{2}:\d{2})/)?.[1] || "";
+
+    const clock = value =>
+        String(value || "").match(/T(\d{2}:\d{2})/)?.[1] || "";
 
     return data.services
-        .filter(s => s.temporalData?.departure?.scheduleAdvertised &&
-            s.scheduleMetadata?.inPassengerService !== false)
+        .filter(s =>
+            s.temporalData?.departure?.scheduleAdvertised &&
+            s.scheduleMetadata?.inPassengerService !== false
+        )
         .map(s => {
             const dep = s.temporalData.departure;
             const platform = s.locationMetadata?.platform;
-            const cancelled = dep.isCancelled || s.temporalData.displayAs === "CANCELLED";
+            const cancelled = dep.isCancelled ||
+                s.temporalData.displayAs === "CANCELLED";
+
             return [
                 clock(dep.scheduleAdvertised),
                 s.scheduleMetadata?.trainReportingIdentity || "-",
-                (s.destination || []).map(d => d.location?.description).join(" & "),
+                (s.destination || []).map(d =>
+                    d.location?.description
+                ).join(" & "),
                 s.scheduleMetadata?.operator?.name || "-",
                 platform?.actual || platform?.planned || "-",
-                cancelled ? "Cancelled"
-                    : clock(dep.realtimeActual || dep.realtimeForecast || dep.realtimeEstimate) || "-"
+                cancelled
+                    ? "Cancelled"
+                    : clock(
+                        dep.realtimeActual ||
+                        dep.realtimeForecast ||
+                        dep.realtimeEstimate
+                    ) || "-"
             ];
         });
 }
 
 async function getJson(path, values) {
-    const response = await fetch(`${LIVE_API}${path}?${new URLSearchParams(values)}`);
+    const response = await fetch(
+        `${LIVE_API}${path}?${new URLSearchParams(values)}`
+    );
+
     const data = await response.json();
-    if (data.status !== "ok") throw new Error(data.message);
+
+    if (data.status !== "ok") {
+        throw new Error(data.message);
+    }
+
     return data;
 }
 
 function setUpBoard(id, headings, getRows) {
-    const value = part => document.getElementById(id + part).value.trim();
+    const value = part =>
+        document.getElementById(id + part).value.trim();
 
     document.getElementById(id + "Form").addEventListener("submit", async event => {
         event.preventDefault();
+
         const status = document.getElementById(id + "Status");
         const results = document.getElementById(id + "Results");
+
         results.innerHTML = "";
         status.classList.remove("error");
         status.textContent = "Loading departures...";
 
         try {
-            const rows = (await getRows(value("Code"), value("Date"), value("Time"))).slice(0, 10);
+            const rows = (await getRows(
+                value("Code"),
+                value("Date"),
+                value("Time")
+            )).slice(0, 10);
+
             status.textContent = rows.length
                 ? "Showing " + rows.length + " departures."
                 : "No departures found for this time.";
+
             if (!rows.length) return;
 
             const table = document.createElement("table");
             table.className = "bus-trip-table";
+
             [headings, ...rows].forEach((row, i) => {
                 const tr = table.insertRow();
+
+                if (i > 0 && row.tripId) {
+                    tr.dataset.tripId = row.tripId;
+                }
+
                 row.forEach(text => {
                     const td = document.createElement(i ? "td" : "th");
                     td.textContent = text;
                     tr.appendChild(td);
                 });
             });
+
             results.appendChild(table);
         } catch (error) {
-            status.textContent = error.message || "Could not load departures.";
+            status.textContent =
+                error.message || "Could not load departures.";
             status.classList.add("error");
         }
     });
 }
 
-setUpBoard("bus", ["Route", "To", "Operator", "Scheduled", "Expected"], getBusRows);
-setUpBoard("train", ["Scheduled", "Headcode", "To", "Operator", "Platform", "Expected"], getTrainRows);
+setUpBoard(
+    "bus",
+    ["Route", "To", "Operator", "Scheduled", "Expected"],
+    getBusRows
+);
+
+setUpBoard(
+    "train",
+    ["Scheduled", "Headcode", "To", "Operator", "Platform", "Expected"],
+    getTrainRows
+);
