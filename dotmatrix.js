@@ -81,7 +81,9 @@
             "This is:": "This stop is"
         };
         const label = el("annLabel").textContent;
-        const message = ((wording[label] || label) + " " + el("annName").textContent).trim();
+       const message = ((wording[label] || label) + " " + el("annName").textContent)
+    .replace(/\s*\([^)]*\)/g, "")
+    .trim();
         if (message !== lastMessage) {
             lastMessage = message;
             start = Date.now();
