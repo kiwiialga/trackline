@@ -453,6 +453,7 @@
     }
 
     async function start(type, title, to, loadStops) {
+                el("ann").dataset.journey = "";
         endTracking();
 
         const thisRun = ++run;
