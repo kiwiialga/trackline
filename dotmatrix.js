@@ -75,7 +75,13 @@
         const big = "italic 26px Arial, sans-serif";
         const normal = "bold 15px Arial, sans-serif";
 
-        const message = (el("annLabel").textContent + " " + el("annName").textContent).trim();
+           const wording = {
+            "Next stop:": "Next stop",
+            "Next station:": "The next station is",
+            "This is:": "This stop is"
+        };
+        const label = el("annLabel").textContent;
+        const message = ((wording[label] || label) + " " + el("annName").textContent).trim();
         if (message !== lastMessage) {
             lastMessage = message;
             start = Date.now();
@@ -87,20 +93,23 @@
         pen.font = big;
         const width = pen.measureText(message).width;
         const scrolling = width > COLS;
-        const messageTime = scrolling ? (COLS + width) * 25 : 6000;
+        const messageTime = scrolling ? (COLS + width) * 18 : 6000;
         const elapsed = (Date.now() - start) % (messageTime + 6000);
 
         if (elapsed < messageTime) {
             // next stop: big italics
-            if (scrolling) write(message, COLS - elapsed / 25, 19);
+            if (scrolling) write(message, COLS - elapsed / 18, 19);
             else centre(message, 19);
         } else {
-            // route and time: normal
-            pen.font = normal;
+            // route and time: bold if it fits, otherwise thin, otherwise scroll
             const title = el("annRoute").textContent;
+            pen.font = normal;
+            if (pen.measureText(title).width > COLS) pen.font = "15px Arial, sans-serif";
             const extra = pen.measureText(title).width - COLS;
             if (extra > 0) write(title, -Math.min(extra, Math.max(0, elapsed - messageTime - 1000) / 25), 10);
             else centre(title, 10);
+            pen.font = normal;
+            centre(new Date().toTimeString().slice(0, 5), 28);
             centre(new Date().toTimeString().slice(0, 5), 28);
         }
         paint();
