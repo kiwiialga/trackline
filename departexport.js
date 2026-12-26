@@ -10,7 +10,7 @@
         }
         return data;
     };
-
+ 
     const okToReplace = () =>
         !journey.length || confirm("Replace your current journey with this trip?");
 
