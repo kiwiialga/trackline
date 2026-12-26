@@ -70,32 +70,35 @@
         write(text, Math.max(0, (COLS - width) / 2), y, COLS);
     }
 
-    setInterval(() => {
+        setInterval(() => {
         if (el("ann").style.display === "none" || el("matrix").style.display === "none") return;
 
-        const label = el("annLabel").textContent;
-        const name = el("annName").textContent;
-        const message = (label + " " + name).trim();
+        const big = "italic 26px Arial, sans-serif";
+        const normal = "bold 15px Arial, sans-serif";
+
+        const message = (el("annLabel").textContent + " " + el("annName").textContent).trim();
         if (message !== lastMessage) {
             lastMessage = message;
             start = Date.now();
         }
 
         pen.clearRect(0, 0, COLS, ROWS);
-         pen.font = "16px Arial, sans-serif";
         pen.textBaseline = "middle";
 
+        pen.font = big;
         const width = pen.measureText(message).width;
         const scrolling = width > COLS;
         const messageTime = scrolling ? (COLS + width) * 25 : 6000;
         const elapsed = (Date.now() - start) % (messageTime + 6000);
 
         if (elapsed < messageTime) {
+            // next stop: big italics
             if (scrolling) write(message, COLS - elapsed / 25, 19);
             else centre(message, 19);
         } else {
+            // route and time: normal
+            pen.font = normal;
             const title = el("annRoute").textContent;
-            pen.font = "16px Arial, sans-serif";
             const extra = pen.measureText(title).width - COLS;
             if (extra > 0) write(title, -Math.min(extra, Math.max(0, elapsed - messageTime - 1000) / 25), 10);
             else centre(title, 10);
