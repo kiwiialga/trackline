@@ -282,10 +282,13 @@
                 say("Welcome aboard this " + service + ".");
                 queue("We will be calling at:");
 
-                for (let i = 0; i < calls.length; i += 4) {
+                               const spoken = calls.length > 1
+                    ? [...calls.slice(0, -2), calls.at(-2) + " and " + calls.at(-1)]
+                    : calls;
+                for (let i = 0; i < spoken.length; i += 4) {
                     queue(
-                        calls.slice(i, i + 4).join(", ") +
-                        (i + 4 < calls.length ? "," : ".")
+                        spoken.slice(i, i + 4).join(", ") +
+                        (i + 4 < spoken.length ? "," : ".")
                     );
                 }
 
