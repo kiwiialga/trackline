@@ -3,173 +3,216 @@
   {
     "id": 1,
     "name": "Waterlooville Precinct (Waterlooville, Hants)"
+    "coords": "test"
   },
   {
     "id": 2,
     "name": "London Road/Maurepas Way (Waterlooville, Hants)"
+    "coords": "test"
   },
   {
     "id": 3,
     "name": "The George Inn/Portsdown Hill (Widley, Hants)"
+    "coords": "test"
   },
   {
     "id": 4,
     "name": "Downend Road/Cams Hill (Fareham, Hants)"
+    "coords": "test"
   },
   {
     "id": 5,
     "name": "Delme Roundabout (Fareham, Hants)"
+    "coords": "test"
   },
   {
     "id": 6,
     "name": "Junction 10 Overpass (Portsmouth, Hants)"
+    "coords": "test"
   },
   {
     "id": 7,
     "name": "Hedge End Junction 7 (Hedge End, Hants)"
+    "coords": "test"
   },
   {
     "id": 8,
     "name": "Ower Interchange Jct2 Wb (Totton, Hants)"
+    "coords": "test"
   },
   {
     "id": 9,
     "name": "Cadnam Interchange Jct1 Sb (Cadnam, Hants)"
+    "coords": "test"
   },
   {
     "id": 10,
     "name": "Picket Post Forest Services Sb (Ringwood, Dorset)"
+    "coords": "test"
   },
   {
     "id": 11,
     "name": "Ringwood Roundabout A31 (Ringwood, Dorset)"
+    "coords": "test"
   },
   {
     "id": 12,
     "name": "Merley Roundabout A31 (Merley, Dorset)"
+    "coords": "test"
   },
   {
     "id": 13,
     "name": "Dorchester A35 near Tesco (Dorchester, Dorset)"
+    "coords": "test"
   },
   {
     "id": 14,
     "name": "Bridport Eype Services (Bridport, Dorset)"
+    "coords": "test"
   },
   {
     "id": 15,
     "name": "Centre of Chideock/SPAR (Chideock, Dorset)"
+    "coords": "test"
   },
   {
     "id": 16,
     "name": "Charmouth Roundabout (Charmouth, Dorset)"
+    "coords": "test"
   },
   {
     "id": 17,
     "name": "Seaton Jurassic Car Park (Seaton, Devon)"
+    "coords": "test"
   },
   {
     "id": 18,
     "name": "Sidford High Street (Sidford, Devon)"
+    "coords": "test"
   },
   {
     "id": 19,
     "name": "Newton Poppleford Mini-Rbt (Devon)"
+    "coords": "test"
   },
   {
     "id": 20,
     "name": "A379 near IKEA Exeter (Exeter, Devon)"
+    "coords": "test"
   },
   {
     "id": 21,
     "name": "Countess Wear Roundabout (Exeter, Devon)"
+    "coords": "test"
   },
   {
     "id": 22,
     "name": "Starcross Railway Station (Starcross, Devon)"
+    "coords": "test"
   },
   {
     "id": 23,
     "name": "Dawlish Marine Parade (Dawlish, Devon)"
+    "coords": "test"
   },
   {
     "id": 24,
     "name": "Bus Station (Havant, Hants)"
+    "coords": "test"
   },
   {
     "id": 25,
     "name": "Park Parade (Leigh Park, Hants)"
+    "coords": "test"
   },
   {
     "id": 26,
     "name": "Garsons, Garden Ctr (Titchfield, Hants)"
+    "coords": "test"
   },
   {
     "id": 27,
     "name": "Crookhorn Precinct (Crookhorn, Hants)"
+    "coords": "test"
   },
   {
     "id": 28,
     "name": "Queen Alexandra Hosp (Cosham, Hants)"
+    "coords": "test"
   },
   {
     "id": 29,
     "name": "Cosham High Street (Cosham, Hants)"
+    "coords": "test"
   },
   {
     "id": 30,
     "name": "Portsmouth City Centre (Portsmouth, Hants)"
+    "coords": "test"
   },
   {
     "id": 31,
     "name": "Gunwharf Quays (Portsmouth, Hants)"
+    "coords": "test"
   },
   {
     "id": 32,
     "name": "Hilsea Lido (Hilsea, Hants)"
+    "coords": "test"
   },
   {
     "id": 33,
     "name": "North End Junction (North End, Hants)"
+    "coords": "test"
   },
   {
     "id": 34,
     "name": "Adanac Health Campus (Adanac Park, Hants)"
+    "coords": "test"
   },
   {
     "id": 35,
     "name": "Southampton General Hospital (Shirley Warren, Hants)"
+    "coords": "test"
   },
   {
     "id": 36,
     "name": "Lordshill Centre (Lordshill, Hants)"
+    "coords": "test"
   },
   {
     "id": 37,
     "name": "Totton Station (Totton, Hants)"
+    "coords": "test"
   },
   {
     "id": 38,
     "name": "Ower, at Paultons Park (Totton, Hants)"
+    "coords": "test"
   },
   {
     "id": 39,
     "name": "Southampton Albion Place (Southampton, Hants)"
+    "coords": "test"
   },
   {
     "id": 40,
     "name": "Southampton Above Bar St (Southampton, Hants)"
+    "coords": "test"
   },
   {
     "id": 41,
     "name": "Southampton Vincents Walk (Southampton, Hants)"
+    "coords": "test"
   },
   {
     "id": 42,
     "name": "Southampton Central Stn (Southampton, Hants)"
+    "coords": "test"
   },
   {
     "id": 43,
     "name": "Southampton WestQuay & Marlands (Southampton, Hants)"
+    "coords": "test"
   }
 ]
