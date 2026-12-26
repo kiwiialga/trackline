@@ -3,7 +3,7 @@
         ` <button class="present-button" id="dcOpen">Use Driver Console</button>`);
  
     document.head.insertAdjacentHTML("beforeend", `<style>
-    #dc { position: fixed; inset: 0; z-index: 2000; background: #000; color: #fff;
+    #dc { position: fixed; inset: 0; z-index: 2000; background: #121417; color: #fff;
         display: none; overflow-y: auto; }
     #dcInner { max-width: 650px; min-height: 100%; margin: 0 auto; padding: 18px;
         display: flex; flex-direction: column; gap: 12px; }
