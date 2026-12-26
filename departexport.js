@@ -57,7 +57,8 @@
                 const button = document.createElement("button");
                 button.textContent = "↑";
                 button.title = "Export to Journey Builder";
-                button.style.padding = "3px 8px";
+                button.style.padding = "7px 11px";
+                button.style.marginLeft = "8px";
                 button.onclick = () => type === "bus"
                     ? exportBus(row)
                     : exportTrain(row, trains[i], button);
