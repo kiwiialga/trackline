@@ -9,7 +9,7 @@
         `<div id="annBanner" style="margin:0 4vmin;padding:3vmin 4vmin;flex-shrink:0;
             font-size:clamp(18px,4.5vmin,48px)"></div>`);
     const banner = document.getElementById("annBanner");
-
+ 
     document.addEventListener("click", event => {
         const button = event.target.closest("button");
         if (button?.textContent !== "Announce") return;
