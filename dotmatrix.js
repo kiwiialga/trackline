@@ -104,7 +104,3 @@
         paint();
     }, 50);
 })();
-
-
-document.head.insertAdjacentHTML("beforeend",
-    `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">`);
