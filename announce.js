@@ -226,7 +226,7 @@
         say(
             (mode === "train"
                 ? "The next station is "
-                : "The next stop is, ") +
+                : "The next stop is ") +
             stops[next].name + "."
         );
     }
