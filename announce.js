@@ -600,9 +600,9 @@
         if (!journey.length) return alert("Add some stops to your journey first.");
 
         const points = journey.map(stop => {
-            const saved = locations.find(item => item.name === stop.name);
-            const found = Number.isFinite(saved?.lat) && Number.isFinite(saved?.lon);
-            return { name: stop.name, location: found ? [saved.lon, saved.lat] : null };
+                        const saved = locations.find(item => item.name === stop.name);
+            const [lat, lon] = String(saved?.coords || "").split(",").map(Number);
+            return { name: stop.name, location: lat && lon ? [lon, lat] : null };
         });
         const missing = points.filter(p => !p.location).map(p => p.name);
         if (missing.length) return alert("These stops need coordinates:\n" + missing.join("\n"));
