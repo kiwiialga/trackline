@@ -615,4 +615,8 @@
         operator = el("operator").value;
         start(train ? "train" : "bus", el("headcode").value + " to " + to, to, async () => points);
     };
+
+        el("annJourney").addEventListener("click", () => {
+        el("ann").dataset.journey = "yes";
+    });
 })();
