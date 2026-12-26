@@ -592,4 +592,26 @@
             );
         });
     });
+
+        document.querySelector(".present-button").insertAdjacentHTML("afterend",
+        ` <button class="present-button" id="annJourney">Announce journey</button>`);
+
+    el("annJourney").onclick = () => {
+        if (!journey.length) return alert("Add some stops to your journey first.");
+
+        const points = journey.map(stop => {
+            const saved = locations.find(item => item.name === stop.name);
+            const found = Number.isFinite(saved?.lat) && Number.isFinite(saved?.lon);
+            return { name: stop.name, location: found ? [saved.lon, saved.lat] : null };
+        });
+        const missing = points.filter(p => !p.location).map(p => p.name);
+        if (missing.length) return alert("These stops need coordinates:\n" + missing.join("\n"));
+
+        const to = el("destination").value;
+        const train = journey.every(stop => stop.railwayImported);
+        operator = el("operator").value;
+        const banner = el("annBanner");
+        if (banner) banner.style.display = "none";
+        start(train ? "train" : "bus", el("headcode").value + " to " + to, to, async () => points);
+    };
 })();
