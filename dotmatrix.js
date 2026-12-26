@@ -65,7 +65,6 @@
     }
 
     function centre(text, y) {
-         pen.font = "italic 26px Arial, sans-serif";
         const width = pen.measureText(text).width;
         write(text, Math.max(0, (COLS - width) / 2), y, COLS);
     }
