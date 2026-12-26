@@ -43,6 +43,6 @@
 
         const name = document.createElement("strong");
         name.textContent = operator;
-        banner.replaceChildren((train ? "Train" : "Bus") + " operated by ", name);
+                banner.replaceChildren("Service operated by ", name);
     }, true);
 })();
