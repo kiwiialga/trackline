@@ -33,19 +33,33 @@
     el("matrixBack").onclick = () => el("annBack").click();
     if (localStorage.getItem("dotMatrix") === "yes") setMatrix(true);
 
-    function paint() {
-        const pixels = pen.getImageData(0, 0, COLS, ROWS).data;
-        screen.clearRect(0, 0, COLS * DOT, ROWS * DOT);
-        for (let y = 0; y < ROWS; y++) {
-            for (let x = 0; x < COLS; x++) {
-                screen.fillStyle = pixels[(y * COLS + x) * 4 + 3] > 110 ? "#ff9d00" : "#1c1408";
-                screen.beginPath();
-                screen.arc(x * DOT + 3, y * DOT + 3, 2.4, 0, Math.PI * 2);
-                screen.fill();
-            }
-        }
+    function dot(context, x, y) {
+        context.moveTo(x * DOT + 5.4, y * DOT + 3);
+        context.arc(x * DOT + 3, y * DOT + 3, 2.4, 0, Math.PI * 2);
     }
 
+    const unlit = document.createElement("canvas");
+    unlit.width = COLS * DOT;
+    unlit.height = ROWS * DOT;
+    const back = unlit.getContext("2d");
+    back.fillStyle = "#1c1408";
+    back.beginPath();
+    for (let y = 0; y < ROWS; y++) {
+        for (let x = 0; x < COLS; x++) dot(back, x, y);
+    }
+    back.fill();
+
+    function paint() {
+        const pixels = pen.getImageData(0, 0, COLS, ROWS).data;
+        screen.clearRect(0, 0, unlit.width, unlit.height);
+        screen.drawImage(unlit, 0, 0);
+        screen.fillStyle = "#ff9d00";
+        screen.beginPath();
+        for (let i = 3; i < pixels.length; i += 4) {
+            if (pixels[i] > 110) dot(screen, (i >> 2) % COLS, Math.floor((i >> 2) / COLS));
+        }
+        screen.fill();
+    }
     function write(text, x, y) {
         pen.fillText(text, Math.round(x), y);
     }
