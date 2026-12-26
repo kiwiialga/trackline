@@ -68,3 +68,16 @@
         });
     }).observe(tables, { childList: true });
 })();
+
+
+const originalSaveJourney = saveJourney;
+saveJourney = () => {
+    journey.filter(stop => stop.busImported).forEach(stop => {
+        stop.name = stop.name
+            .replace(/\([^)]*\)|\bo\/s\b|\b(opp|adj|nr)\b\.?/gi, "")
+            .replace(/\s+/g, " ")
+            .replace(/\s+,/g, ",")
+            .replace(/^[\s,-]+|[\s,-]+$/g, "");
+    });
+    originalSaveJourney();
+};
