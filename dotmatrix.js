@@ -81,7 +81,7 @@
         }
 
         pen.clearRect(0, 0, COLS, ROWS);
-        pen.font = "bold 15px Arial, sans-serif";
+         pen.font = "16px DotGothic16, Arial, sans-serif";
         pen.textBaseline = "middle";
 
         const width = pen.measureText(message).width;
@@ -102,3 +102,7 @@
         paint();
     }, 50);
 })();
+
+
+document.head.insertAdjacentHTML("beforeend",
+    `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">`);
