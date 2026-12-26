@@ -41,5 +41,8 @@
   { "id": 40, "name": "Southampton Above Bar St (Southampton, Hants)", "coords": "50.904800, -1.404251" },
   { "id": 41, "name": "Southampton Vincents Walk (Southampton, Hants)", "coords": "50.903946, -1.402651" },
   { "id": 42, "name": "Southampton Central Stn (Southampton, Hants)", "coords": "50.908001, -1.412909" },
-  { "id": 43, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
+  { "id": 43, "name": "Millbrook Railway Station (Southampton, Hants)", "coords": "0.912068, -1.433927" },
+  { "id": 44, "name": "End of The Wall (Southampton, Hants)", "coords": "50.908001, -1.412909" },
+  { "id": 45, "name": "Exeter Road/Warren Road (Dawlish, Devon)", "coords": "50.588922, -3.456108" },
+  { "id": 46, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
 ]
