@@ -28,7 +28,7 @@
         banner.style.background = style.background;
         banner.style.color = style.text;
         banner.style.border = style.border ? "4px solid " + style.border : "";
-                banner.style.webkitTextStroke = style.stroke ? "4px " + style.stroke : "";
+        banner.style.border = "4px solid black";
         banner.style.paintOrder = "stroke fill";
 
         const name = document.createElement("strong");
