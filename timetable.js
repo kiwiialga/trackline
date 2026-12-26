@@ -71,6 +71,7 @@ async function showTimetable() {
 
             source.querySelectorAll("tr").forEach(row => {
                 const tr = body.insertRow();
+                    if (row.classList.contains("minor")) tr.className = "minor";
                 [...row.cells].forEach(cell => {
                     const copy = document.createElement(cell.tagName);
                     copy.textContent = cell.textContent.replace(/\s+/g, " ").trim();
@@ -97,3 +98,22 @@ async function showTimetable() {
 }
 
 document.getElementById("ttDate").addEventListener("change", showTimetable);
+
+
+document.getElementById("ttTables").insertAdjacentHTML("beforebegin", `
+    <div>
+      <button type="button" id="ttTiming">Timing points</button>
+      <button type="button" id="ttAll">All stops</button>
+    </div>`);
+document.head.insertAdjacentHTML("beforeend",
+    `<style>#ttTables.timing tr.minor { display: none; }</style>`);
+
+function showStopRows(timingOnly) {
+    document.getElementById("ttTables").classList.toggle("timing", timingOnly);
+    document.getElementById("ttTiming").style.background = timingOnly ? "#1673c9" : "";
+    document.getElementById("ttAll").style.background = timingOnly ? "" : "#1673c9";
+}
+
+document.getElementById("ttTiming").onclick = () => showStopRows(true);
+document.getElementById("ttAll").onclick = () => showStopRows(false);
+showStopRows(true);
