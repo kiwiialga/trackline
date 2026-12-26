@@ -610,8 +610,6 @@
         const to = el("destination").value;
         const train = journey.every(stop => stop.railwayImported);
         operator = el("operator").value;
-        const banner = el("annBanner");
-        if (banner) banner.style.display = "none";
         start(train ? "train" : "bus", el("headcode").value + " to " + to, to, async () => points);
     };
 })();
