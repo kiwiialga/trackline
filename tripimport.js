@@ -53,7 +53,9 @@
             if (stops.length < 2) continue;
 
             const button = document.createElement("button");
-            button.textContent = "Use in Journey Builder";
+                        button.textContent = "↑";
+            button.title = "Export to Journey Builder";
+            button.style.padding = "3px 8px";
             button.onclick = () => useTrip(stops);
             cell.appendChild(button);
         }
