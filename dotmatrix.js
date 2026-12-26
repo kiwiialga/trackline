@@ -65,6 +65,7 @@
     }
 
     function centre(text, y) {
+         pen.font = "italic 26px Arial, sans-serif";
         const width = pen.measureText(text).width;
         write(text, Math.max(0, (COLS - width) / 2), y, COLS);
     }
@@ -81,7 +82,7 @@
         }
 
         pen.clearRect(0, 0, COLS, ROWS);
-         pen.font = "16px DotGothic16, Arial, sans-serif";
+         pen.font = "16px Arial, sans-serif";
         pen.textBaseline = "middle";
 
         const width = pen.measureText(message).width;
@@ -94,6 +95,7 @@
             else centre(message, 19);
         } else {
             const title = el("annRoute").textContent;
+            pen.font = "16px Arial, sans-serif";
             const extra = pen.measureText(title).width - COLS;
             if (extra > 0) write(title, -Math.min(extra, Math.max(0, elapsed - messageTime - 1000) / 25), 10);
             else centre(title, 10);
