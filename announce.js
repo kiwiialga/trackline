@@ -123,6 +123,7 @@
     const word = () => mode === "train" ? "station" : "stop";
 
     function say(text) {
+                text = text.replace(/\s*\([^)]*\)/g, "");
                 if (mode === "bus") {
             text = text
                 .replace(/^Starting announcements\.$/, "Starting announcements with GPS.")
@@ -205,6 +206,7 @@
     let timer = null;
 
     function queue(text) {
+                text = text.replace(/\s*\([^)]*\)/g, "");
         const speech = new SpeechSynthesisUtterance(text);
         speech.lang = "en-GB";
 
