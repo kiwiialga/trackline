@@ -21,7 +21,7 @@
         });
         return grid;
     }
-
+ 
     function useTrip(stops) {
         if (journey.length && !confirm("Replace your current journey with this trip?")) return;
 
