@@ -25,6 +25,7 @@
     #first1Brand { position: absolute; right: 16%; bottom: 4%; font-size: calc(var(--u) * 4); font-weight: bold; }
     #first1Clock { position: absolute; right: 3%; bottom: 4%; font-size: calc(var(--u) * 4); }
     #first1Buttons { position: absolute; top: 8px; right: 8px; }
+        #first1Brand { height: calc(var(--u) * 7); bottom: 2.5%; }
     </style>`);
 
     document.getElementById("ann").insertAdjacentHTML("beforeend", `
@@ -36,7 +37,7 @@
         <div class="first1Block" id="first1A"><small></small><div></div></div>
         <div class="first1Block" id="first1B"><small>then</small><div></div></div>
         <div class="first1Block" id="first1C"><small></small><div></div></div>
-        <span id="first1Brand">trackline</span><span id="first1Clock"></span>
+       <img id="first1Brand" src="./images/logo.png" alt="trackline"><span id="first1Clock"></span>
       </div></div>
       <div id="first1Buttons">
         <button type="button" id="first1Test">Test</button>
