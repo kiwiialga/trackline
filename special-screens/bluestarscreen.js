@@ -7,9 +7,9 @@
     #blueScreen { container-type: size; width: 100%; height: 100%; }
     #blueFrame { --u: min(1cqw, 1.6cqh); height: 100%; display: flex; flex-direction: column;
         background: #0055a5; color: white; font-family: Arial, sans-serif; }
-#blueBody { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column;
-    justify-content: center; padding: 0 calc(var(--u) * 5);
-    transform: translateY(calc(var(--u) * 0.5)); }
+    #blueBody { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column;
+        justify-content: center; padding: 0 calc(var(--u) * 5);
+        transform: translateY(calc(var(--u) * 1)); }
     #blueSmall { font-size: calc(var(--u) * 4); margin-bottom: calc(var(--u) * 2); }
     #blueBig { font-size: calc(var(--u) * 11); font-weight: bold; line-height: 1.1; overflow-wrap: anywhere; }
     #blueBody.centred { text-align: center; }
@@ -103,20 +103,30 @@
 })();
 
 (() => {
-    function setRyan() {
-        const voices = speechSynthesis.getVoices();
-        const ryan = voices.find(voice => voice.name === "Microsoft Ryan");
+    const speech = window.speechSynthesis;
+    const originalSpeak = speech.speak.bind(speech);
+    let ryan = null;
 
-        if (!ryan) return;
+    function findRyan() {
+        const voices = speech.getVoices();
 
-        const originalSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+        ryan = voices.find(voice =>
+            /microsoft.*ryan|ryan.*microsoft/i.test(voice.name)
+        ) || null;
 
-        window.speechSynthesis.speak = utterance => {
-            utterance.voice = ryan;
-            originalSpeak(utterance);
-        };
+        if (!ryan) {
+            console.warn("Microsoft Ryan not found. Available voices:",
+                voices.map(voice => voice.name));
+        } else {
+            console.log("Bluestar voice selected:", ryan.name);
+        }
     }
 
-    setRyan();
-    speechSynthesis.addEventListener("voiceschanged", setRyan);
+    speech.speak = utterance => {
+        if (ryan) utterance.voice = ryan;
+        originalSpeak(utterance);
+    };
+
+    findRyan();
+    speech.addEventListener("voiceschanged", findRyan);
 })();
