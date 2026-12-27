@@ -115,10 +115,16 @@
 
     const el = id => document.getElementById(id);
 
-    const clean = name =>
-        String(name || "")
-            .replace(/\([^)]*\)|\bo\/s\b/gi, "")
-            .replace(/^[\s,]+|[\s,]+$/g, "");
+       const clean = name => {
+        const places = ["Old Portsmouth", "Portsmouth", "Portsea", "West Leigh, Wecock,"];
+        const short = String(name || "")
+            .replace(/\([^)]*\)/g, "")
+            .replace(/^.*,\s*/, "")
+            .replace(/^.*?\b(opp|adj|o\/s|nr)\b\.?\s+/i, "")
+            .trim();
+        const place = places.find(p => short.startsWith(p + " "));
+        return place ? short.slice(place.length + 1) : short;
+    };
 
     const word = () => mode === "train" ? "station" : "stop";
 
