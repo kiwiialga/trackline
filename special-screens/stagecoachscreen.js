@@ -7,7 +7,8 @@
     #stageScreen { container-type: size; width: min(100vw, 360vh); aspect-ratio: 36 / 10;
         display: flex; overflow: hidden; color: white; font-family: Arial, sans-serif; }
     #stageMain { flex: 0 0 72%; background: #10244a; display: flex; flex-direction: column;
-        border-bottom: .8cqw solid; border-image: linear-gradient(90deg, #2e9e4f 60%, #f47b20 60%) 1; }
+        border-bottom: .8cqw solid; border-image: linear-gradient(90deg,
+        #009879 33%, #faae00 33% 66%, #1464b4 66%) 1; }
     #stageTop { display: flex; justify-content: space-between; background: #1464b4;
         font-size: 2.3cqw; padding: .6cqw 2cqw 0; height: 4.2cqw; }
     #stageName { background: #1464b4; font-size: 4.6cqw; font-weight: bold; padding: 0 2cqw;
@@ -16,11 +17,12 @@
     #stageList div { font-size: 3cqw; font-weight: bold; line-height: 6cqw; padding: 0 2cqw;
         border-top: .15cqw solid #2b4470; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #stageList div::before { content: "•"; margin-right: 1.5cqw; }
+    #stageList div.stageService::before { content: none; }
     #stagePromo { flex: 1; min-width: 0; background: #0b1a36; display: flex; align-items: center;
         justify-content: center; font-size: 4cqw; font-weight: bold; text-align: center; }
     #stagePromo img { width: 100%; height: 100%; object-fit: contain; }
     #stageButtons { position: absolute; top: 8px; right: 8px; }
-        @media (orientation: landscape) and (min-height: 601px) {
+    @media (orientation: landscape) and (min-height: 601px) {
         #stageScreen { width: min(100vw, 133vh); aspect-ratio: 4 / 3; }
         #stageMain { flex-basis: 100%; border-bottom-width: 2cqw; }
         #stagePromo { display: none; }
@@ -62,8 +64,9 @@
         if (el("stage").style.display !== "flex") return;
         const label = el("annLabel").textContent;
         const name = el("annName").textContent;
+        const arrived = label.startsWith("This");
 
-        el("stageLabel").textContent = !name ? "" : label.startsWith("This") ? "This stop" : "Next stop";
+        el("stageLabel").textContent = !name ? "" : arrived ? "This stop" : "Next stop";
 
         const shown = name || label;
         if (shown !== lastName) {
@@ -78,10 +81,13 @@
                 { duration: 6000, iterations: Infinity });
         }
 
-        const upcoming = name ? [...el("annList").children].slice(0, 3) : [];
-        el("stageList").replaceChildren(...upcoming.map(item => {
+        // at a stop: show "route to destination"; otherwise the following stops
+        const lines = !name ? [] : arrived ? [el("annRoute").textContent]
+            : [...el("annList").children].slice(0, 3).map(item => item.textContent);
+        el("stageList").replaceChildren(...lines.map(text => {
             const line = document.createElement("div");
-            line.textContent = item.textContent;
+            line.textContent = text;
+            if (arrived) line.className = "stageService";
             return line;
         }));
     }
