@@ -8,6 +8,8 @@
         overflow: hidden; font-family: Arial, sans-serif; }
     #firstScreen + div { position: absolute; top: 8px; right: 8px; }
     .firstCorner { position: absolute; background: #d3cfec; }
+        #firstTop { background: #a9b8e3; }
+    #firstBottom { background: #5768a0; }
     #firstTop { top: 0; left: 0; width: 26%; height: 46%; clip-path: polygon(0 0, 100% 0, 0 100%); }
     #firstBottom { right: 0; bottom: var(--ticker); width: 25%; height: 44%;
         clip-path: polygon(100% 0, 100% 100%, 0 100%); }
