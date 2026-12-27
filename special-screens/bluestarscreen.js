@@ -7,8 +7,9 @@
     #blueScreen { container-type: size; width: 100%; height: 100%; }
     #blueFrame { --u: min(1cqw, 1.6cqh); height: 100%; display: flex; flex-direction: column;
         background: #0055a5; color: white; font-family: Arial, sans-serif; }
-    #blueBody { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column;
-        justify-content: center; padding: 0 calc(var(--u) * 5); }
+#blueBody { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column;
+    justify-content: center; padding: 0 calc(var(--u) * 5);
+    transform: translateY(calc(var(--u) * 0.5)); }
     #blueSmall { font-size: calc(var(--u) * 4); margin-bottom: calc(var(--u) * 2); }
     #blueBig { font-size: calc(var(--u) * 11); font-weight: bold; line-height: 1.1; overflow-wrap: anywhere; }
     #blueBody.centred { text-align: center; }
@@ -24,7 +25,7 @@
         position: absolute; left: calc(var(--u) * 1.25); top: 50%; height: 100%;
         width: calc(var(--u) * .5); background: white; }
     #blueBar { display: flex; align-items: center; gap: calc(var(--u) * 3); background: #20b1c8;
-        padding: calc(var(--u) * 1.5) calc(var(--u) * 5); font-size: calc(var(--u) * 5); font-weight: bold; }
+        padding: calc(var(--u) * 1) calc(var(--u) * 5); font-size: calc(var(--u) * 5); font-weight: bold; }
     #blueStar { width: calc(var(--u) * 13); height: calc(var(--u) * 13); flex-shrink: 0;
         display: flex; align-items: center; justify-content: center; background: #0055a5;
         font-size: calc(var(--u) * 3.8); padding-top: calc(var(--u) * 1);
