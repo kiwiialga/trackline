@@ -85,7 +85,7 @@ let routeSequence = "", routeStarted = 0;
             return line;
         }));
 
-      const [number, to = ""] = route.split(" to ");
+const [number, to = ""] = route.replace(/^Service\s+/i, "").split(" to ");
 
 if (route !== routeSequence) {
     routeSequence = route;
