@@ -24,8 +24,17 @@
     #blueBody.listing #blueBig::after, #blueList div:not(:last-child)::after { content: "";
         position: absolute; left: calc(var(--u) * 1.25); top: 50%; height: 100%;
         width: calc(var(--u) * .5); background: white; }
-    #blueBar { display: flex; align-items: center; gap: calc(var(--u) * 3); background: #20b1c8;
-        padding: calc(var(--u) * 1) calc(var(--u) * 5); font-size: calc(var(--u) * 5); font-weight: bold; }
+   #blueBar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 3);
+    background: #20b1c8;
+    padding: calc(var(--u) * 1) calc(var(--u) * 5);
+    font-size: calc(var(--u) * 5);
+    font-weight: bold;
+}
     #blueStar { width: calc(var(--u) * 13); height: calc(var(--u) * 13); flex-shrink: 0;
         display: flex; align-items: center; justify-content: center; background: #0055a5;
         font-size: calc(var(--u) * 3.8); padding-top: calc(var(--u) * 1);
