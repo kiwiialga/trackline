@@ -1,26 +1,31 @@
 (() => {
     const OPERATOR = "First "; // change to "First " for every First operator
 
-    document.head.insertAdjacentHTML("beforeend", `<style>
-    #first { display: none; position: fixed; inset: 0; z-index: 4; background: #111;
-        flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-    #firstScreen { container-type: inline-size; width: min(100vw, 140vh); aspect-ratio: 16 / 10;
+    document.head.insertAdjacentHTML("beforeend", <style>
+    #first { display: none; position: fixed; inset: 0; z-index: 4; flex-direction: column; }
+    #firstScreen { --u: min(1cqw, 1.6cqh); container-type: size; width: 100%; height: 100%;
         background: #ececf8; color: #35285f; position: relative; overflow: hidden;
         font-family: Arial, sans-serif; }
-    #firstTitle { position: absolute; top: 5cqw; left: 7cqw; right: 4cqw; font-size: 8cqw;
-        color: #2468b4; white-space: nowrap; overflow: hidden; }
-    #firstList { position: absolute; top: 19cqw; left: 11cqw; right: 4cqw; }
-    #firstList div { position: relative; font-size: 4cqw; line-height: 7cqw; padding-left: 5cqw;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #firstList div::before { content: ""; position: absolute; left: 0; top: 2.4cqw; width: 1.4cqw;
-        height: 1.4cqw; border: .5cqw solid #8a2f7c; border-radius: 50%; background: #ececf8; z-index: 1; }
+    #firstScreen + div { position: absolute; top: 8px; right: 8px; }
+    #firstTitle { position: absolute; top: calc(var(--u) * 7); left: calc(var(--u) * 7);
+        right: calc(var(--u) * 4); font-size: calc(var(--u) * 8); color: #2468b4;
+        white-space: nowrap; overflow: hidden; }
+    #firstList { position: absolute; top: calc(var(--u) * 20); left: calc(var(--u) * 11);
+        right: calc(var(--u) * 4); }
+    #firstList div { position: relative; font-size: calc(var(--u) * 4); line-height: calc(var(--u) * 7);
+        padding-left: calc(var(--u) * 5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #firstList div::before { content: ""; position: absolute; left: 0; top: calc(var(--u) * 2.4);
+        width: calc(var(--u) * 1.4); height: calc(var(--u) * 1.4);
+        border: calc(var(--u) * .5) solid #8a2f7c; border-radius: 50%; background: #ececf8; z-index: 1; }
     #firstList div:first-child { font-weight: bold; }
     #firstList div:first-child::before { background: white; }
-    #firstList div:not(:last-child)::after { content: ""; position: absolute; left: 1cqw; top: 4cqw;
-        width: .4cqw; height: 6cqw; background: #8a2f7c; }
-    #firstRoute { position: absolute; right: 5cqw; bottom: 10cqw; font-size: 9cqw; }
+    #firstList div:not(:last-child)::after { content: ""; position: absolute; left: var(--u);
+        top: calc(var(--u) * 4); width: calc(var(--u) * .4); height: calc(var(--u) * 6); background: #8a2f7c; }
+    #firstRoute { position: absolute; right: calc(var(--u) * 5); bottom: calc(var(--u) * 10);
+        font-size: calc(var(--u) * 9); }
     #firstTicker { position: absolute; left: 0; right: 0; bottom: 0; background: white;
-        font-size: 3.6cqw; line-height: 7cqw; white-space: nowrap; overflow: hidden; }
+        font-size: calc(var(--u) * 3.6); line-height: calc(var(--u) * 7);
+        white-space: nowrap; overflow: hidden; }
     #first span { display: inline-block; }
     </style>`);
 
