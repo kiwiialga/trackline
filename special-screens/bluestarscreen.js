@@ -100,3 +100,22 @@
         lastStop = drawn = "";
     }, true);
 })();
+
+(() => {
+    function setRyan() {
+        const voices = speechSynthesis.getVoices();
+        const ryan = voices.find(voice => voice.name === "Microsoft Ryan");
+
+        if (!ryan) return;
+
+        const originalSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+
+        window.speechSynthesis.speak = utterance => {
+            utterance.voice = ryan;
+            originalSpeak(utterance);
+        };
+    }
+
+    setRyan();
+    speechSynthesis.addEventListener("voiceschanged", setRyan);
+})();
