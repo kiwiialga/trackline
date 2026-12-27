@@ -75,13 +75,29 @@
         const big = "italic 26px Arial, sans-serif";
         const normal = "bold 15px Arial, sans-serif";
 
-           const wording = {
+               const wording = {
             "Next stop:": "Next stop",
             "Next station:": "The next station is",
             "This is:": "This stop is"
         };
         const label = el("annLabel").textContent;
-       const message = ((wording[label] || label) + " " + el("annName").textContent)
+        if (label.includes("station")) el("matrix").dataset.train = "yes";
+        if (label.includes("stop")) el("matrix").dataset.train = "";
+        const train = el("matrix").dataset.train === "yes";
+
+        let name = el("annName").textContent;
+        if (!train) {
+            // places to cut from the start of names that have no comma
+            const places = ["Old Portsmouth", "Portsmouth", "Portsea", "West Leigh"];
+            name = name
+                .replace(/^.*,\s*/, "")
+                .replace(/^.*?\b(opp|adj|o\/s|nr)\b\.?\s+/i, "");
+            const place = places.find(p => name.startsWith(p + " "));
+            if (place) name = name.slice(place.length + 1);
+        }
+
+        const start_ = train && label === "This is:" ? "We are now approaching" : wording[label] || label;
+        const message = (start_ + " " + name).trim();
     .replace(/\s*\([^)]*\)/g, "")
     .trim();
         if (message !== lastMessage) {
