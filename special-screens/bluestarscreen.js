@@ -81,7 +81,17 @@ let routeSequence = "", routeStarted = 0;
             ? [...el("annList").children].map(item => item.textContent) : [];
 
         const key = [view, label, name, route, ...upcoming].join("|");
-        if (key === drawn) return;
+        if (key === drawn) {
+    const [number, to = ""] = route.replace(/^Service\s+/i, "").split(" to ");
+    if (route !== routeSequence) {
+        routeSequence = route;
+        routeStarted = Date.now();
+    }
+    const phase = Math.floor((Date.now() - routeStarted) / 2000) % 3;
+    el("blueStar").textContent = phase === 0 ? number : "";
+    el("blueTo").textContent = phase === 1 ? "to" : phase === 2 ? to : "";
+    return;
+}
         drawn = key;
 
         el("blueBody").className = view === "listing" ? "listing" : "centred";
