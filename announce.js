@@ -595,7 +595,7 @@
 
             start(
                 "train",
-                time + " to " + to,
+                (headcode === "-" ? "" : headcode + "/") + time + " to " + to,
                 to,
                 () => trainStops(id)
             );
