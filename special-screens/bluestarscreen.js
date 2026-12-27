@@ -1,4 +1,3 @@
-
 (() => {
     const OPERATOR = "Bluestar";
 
@@ -8,8 +7,7 @@
     #blueFrame { --u: min(1cqw, 1.6cqh); height: 100%; display: flex; flex-direction: column;
         background: #0055a5; color: white; font-family: Arial, sans-serif; }
     #blueBody { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column;
-        justify-content: center; padding: 0 calc(var(--u) * 5);
-        transform: translateY(calc(var(--u) * 1)); }
+        justify-content: center; padding: 0 calc(var(--u) * 5); }
     #blueSmall { font-size: calc(var(--u) * 4); margin-bottom: calc(var(--u) * 2); }
     #blueBig { font-size: calc(var(--u) * 11); font-weight: bold; line-height: 1.1; overflow-wrap: anywhere; }
     #blueBody.centred { text-align: center; }
@@ -24,17 +22,9 @@
     #blueBody.listing #blueBig::after, #blueList div:not(:last-child)::after { content: "";
         position: absolute; left: calc(var(--u) * 1.25); top: 50%; height: 100%;
         width: calc(var(--u) * .5); background: white; }
-   #blueBar {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    gap: calc(var(--u) * 3);
-    background: #20b1c8;
-    padding: calc(var(--u) * 1) calc(var(--u) * 5);
-    font-size: calc(var(--u) * 5);
-    font-weight: bold;
-}
+    #blueBar { position: relative; z-index: 10; flex-shrink: 0; display: flex; align-items: center;
+        gap: calc(var(--u) * 3); background: #20b1c8; padding: calc(var(--u) * 1) calc(var(--u) * 5);
+        font-size: calc(var(--u) * 5); font-weight: bold; }
     #blueStar { width: calc(var(--u) * 13); height: calc(var(--u) * 13); flex-shrink: 0;
         display: flex; align-items: center; justify-content: center; background: #0055a5;
         font-size: calc(var(--u) * 3.8); padding-top: calc(var(--u) * 1);
@@ -57,8 +47,7 @@
     </div>`);
 
     const el = id => document.getElementById(id);
-   let lastStop = "", since = 0, drawn = "";
-let routeSequence = "", routeStarted = 0;
+    let lastStop = "", since = 0, drawn = "";
 
     el("blueMatrix").onclick = () => el("matrixOn")?.click();
     el("blueTest").onclick = () => el("annTest").click();
@@ -81,17 +70,7 @@ let routeSequence = "", routeStarted = 0;
             ? [...el("annList").children].map(item => item.textContent) : [];
 
         const key = [view, label, name, route, ...upcoming].join("|");
-        if (key === drawn) {
-    const [number, to = ""] = route.replace(/^Service\s+/i, "").split(" to ");
-    if (route !== routeSequence) {
-        routeSequence = route;
-        routeStarted = Date.now();
-    }
-    const phase = Math.floor((Date.now() - routeStarted) / 2000) % 3;
-    el("blueStar").textContent = phase === 0 ? number : "";
-    el("blueTo").textContent = phase === 1 ? "to" : phase === 2 ? to : "";
-    return;
-}
+        if (key === drawn) return;
         drawn = key;
 
         el("blueBody").className = view === "listing" ? "listing" : "centred";
@@ -104,19 +83,9 @@ let routeSequence = "", routeStarted = 0;
             return line;
         }));
 
-const [number, to = ""] = route.replace(/^Service\s+/i, "").split(" to ");
-
-if (route !== routeSequence) {
-    routeSequence = route;
-    routeStarted = Date.now();
-}
-
-const phase = Math.floor((Date.now() - routeStarted) / 2000) % 3;
-
-el("blueStar").textContent = phase === 0 ? number : "";
-el("blueTo").textContent =
-    phase === 1 ? "to" :
-    phase === 2 ? to : "";
+        const [number, to = ""] = route.replace(/^Service\s+/i, "").split(" to ");
+        el("blueStar").textContent = number;
+        el("blueTo").textContent = "to " + to;
     }, 250);
 
     document.addEventListener("click", event => {
@@ -130,38 +99,38 @@ el("blueTo").textContent =
         el("blue").style.display = operator.startsWith(OPERATOR) ? "block" : "none";
         lastStop = drawn = "";
     }, true);
-})();
 
-(() => {
-    const speech = window.speechSynthesis;
-    const originalSpeak = speech.speak.bind(speech);
-    let ryan = null;
+    // Ryan's voice, with 2 second gaps between route number, "to" and destination
+    const speak = speechSynthesis.speak.bind(speechSynthesis);
+    const cancel = speechSynthesis.cancel.bind(speechSynthesis);
+    let turn = 0, pause = null;
 
-    function findRyan() {
-        const voices = speech.getVoices();
-
-        ryan = voices.find(voice =>
-            /microsoft.*ryan|ryan.*microsoft/i.test(voice.name)
-        ) || null;
-
-        if (!ryan) {
-            console.warn("Microsoft Ryan not found. Available voices:",
-                voices.map(voice => voice.name));
-        } else {
-            console.log("Bluestar voice selected:", ryan.name);
-        }
-    }
-
-    speech.speak = utterance => {
-        const blueScreen = document.getElementById("blue");
-
-        if (blueScreen?.style.display === "block" && ryan) {
-            utterance.voice = ryan;
-        }
-
-        originalSpeak(utterance);
+    speechSynthesis.cancel = () => {
+        turn++;
+        clearTimeout(pause);
+        cancel();
     };
 
-    findRyan();
-    speech.addEventListener("voiceschanged", findRyan);
+    speechSynthesis.speak = speech => {
+        if (el("blue").style.display !== "block") return speak(speech);
+
+        const ryan = speechSynthesis.getVoices().find(v => v.name.includes("Microsoft Ryan"));
+        if (ryan) speech.voice = ryan;
+
+        const match = speech.text.match(/^(.*?\.)\s*(?:This is the service|Service) (\S+) to (.+?)\.?$/);
+        if (!match) return speak(speech);
+
+        const thisTurn = turn;
+        const parts = [match[1], match[2], "to", match[3]];
+        const sayPart = i => {
+            const part = new SpeechSynthesisUtterance(parts[i]);
+            part.lang = "en-GB";
+            if (ryan) part.voice = ryan;
+            part.onend = () => {
+                if (turn === thisTurn && i < parts.length - 1) pause = setTimeout(() => sayPart(i + 1), 2000);
+            };
+            speak(part);
+        };
+        sayPart(0);
+    };
 })();
