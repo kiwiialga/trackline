@@ -10,7 +10,7 @@
     #first1Route { position: absolute; left: 4%; top: 5%; width: calc(var(--u) * 12);
         height: calc(var(--u) * 12); border-radius: 50%; background: #e8b81c; color: #111a55;
         display: flex; align-items: center; justify-content: center;
-        font-size: calc(var(--u) * 6.5); font-weight: bold; }
+        font-size: calc(var(--u) * 5.5); font-weight: bold; }
     .first1Block { position: absolute; left: 22%; right: 3%; }
     .first1Block small { display: block; font-size: calc(var(--u) * 4); }
     .first1Block div { font-weight: bold; font-size: calc(var(--u) * 6); white-space: nowrap; overflow: hidden; }
