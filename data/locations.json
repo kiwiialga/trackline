@@ -44,5 +44,11 @@
   { "id": 43, "name": "Millbrook Railway Station (Southampton, Hants)", "coords": "0.912068, -1.433927" },
   { "id": 44, "name": "End of The Wall (Southampton, Hants)", "coords": "50.908001, -1.412909" },
   { "id": 45, "name": "Exeter Road/Warren Road (Dawlish, Devon)", "coords": "50.588922, -3.456108" },
-  { "id": 46, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
+  { "id": 46, "name": "Purbrook Heath Road Junction (Purbrook, Hants)", "coords": "50.865807, -1.046364" },
+  { "id": 47, "name": "North Harbour Tesco entrance (Paulsgrove, Hants)", "coords": "50.845094, -1.096486" },
+  { "id": 48, "name": "Port Solent near Coverack Way (Port Solent, Hants)", "coords": "50.842168, -1.093955" },
+  { "id": 49, "name": "Fareham Civic Way/High Street (Fareham, Hants)", "coords": "50.854825, -1.173943" },
+  { "id": 50, "name": "Whiteley Shopping Centre Rbt (Whiteley, Hants)", "coords": "50.885945, -1.244831" },
+  { "id": 51, "name": "Itchen Bridge midway (Southampton, Hants)", "coords": "50.898863, -1.384699" },
+  { "id": 52, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
 ]
