@@ -2,6 +2,7 @@
     // to add another screen later, add a line here: its id and how it's displayed
     const styles = {
         standard: { label: "Standard" },
+        first1: { label: "First new", id: "first1", show: "block" },
         first: { label: "First old", id: "first", show: "flex" },
         stage: { label: "Stagecoach", id: "stage", show: "flex" },
         blue: { label: "Bluestar", id: "blue", show: "block" },
