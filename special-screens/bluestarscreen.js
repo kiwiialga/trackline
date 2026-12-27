@@ -153,7 +153,12 @@ el("blueTo").textContent =
     }
 
     speech.speak = utterance => {
-        if (ryan) utterance.voice = ryan;
+        const blueScreen = document.getElementById("blue");
+
+        if (blueScreen?.style.display === "block" && ryan) {
+            utterance.voice = ryan;
+        }
+
         originalSpeak(utterance);
     };
 
