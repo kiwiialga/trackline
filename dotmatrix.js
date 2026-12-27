@@ -65,6 +65,7 @@
     const centre = (text, y) => write(text, Math.max(0, (COLS - pen.measureText(text).width) / 2), y);
 
     function busName(name) {
+         if (el("ann").dataset.journey === "yes") return name.replace(/\s*\([^)]*\)/g, "");
         // places to cut from the start of names that have no comma
         const places = ["Old Portsmouth", "Portsmouth", "Portsea", "West Leigh"];
         name = name
