@@ -4,7 +4,7 @@
     document.getElementById("ann").insertAdjacentHTML("beforeend", `
     <div id="matrix" style="display:none;position:fixed;inset:0;z-index:5;background:#111;
         flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:10px">
-      <canvas id="matrixCanvas" width="960" height="224"
+      <canvas id="matrixCanvas" width="960" height="222"
           style="width:100%;max-width:1100px;background:#050505;border:6px solid #2b2b2b"></canvas>
       <div>
         <button type="button" id="matrixOff">Full screen view</button>
@@ -20,7 +20,7 @@
     small.width = COLS;
     small.height = ROWS;
     const pen = small.getContext("2d", { willReadFrequently: true });
-    let lastMessage = "", start = 0;
+    let lastMessage = "", start = 0, train = false;
 
     function setMatrix(on) {
         el("matrix").style.display = on ? "flex" : "none";
@@ -60,46 +60,38 @@
         }
         screen.fill();
     }
-    function write(text, x, y) {
-        pen.fillText(text, Math.round(x), y);
+
+    const write = (text, x, y) => pen.fillText(text, Math.round(x), y);
+    const centre = (text, y) => write(text, Math.max(0, (COLS - pen.measureText(text).width) / 2), y);
+
+    function busName(name) {
+        // places to cut from the start of names that have no comma
+        const places = ["Old Portsmouth", "Portsmouth", "Portsea", "West Leigh"];
+        name = name
+            .replace(/^.*,\s*/, "")
+            .replace(/^.*?\b(opp|adj|o\/s|nr)\b\.?\s+/i, "");
+        const place = places.find(p => name.startsWith(p + " "));
+        return place ? name.slice(place.length + 1) : name;
     }
 
-    function centre(text, y) {
-        const width = pen.measureText(text).width;
-        write(text, Math.max(0, (COLS - width) / 2), y, COLS);
-    }
-
-        setInterval(() => {
+    setInterval(() => {
         if (el("ann").style.display === "none" || el("matrix").style.display === "none") return;
 
         const big = "italic 26px Arial, sans-serif";
         const normal = "bold 15px Arial, sans-serif";
-
-               const wording = {
+        const wording = {
             "Next stop:": "Next stop",
             "Next station:": "The next station is",
             "This is:": "This stop is"
         };
+
         const label = el("annLabel").textContent;
-        if (label.includes("station")) el("matrix").dataset.train = "yes";
-        if (label.includes("stop")) el("matrix").dataset.train = "";
-        const train = el("matrix").dataset.train === "yes";
+        if (label.includes("station")) train = true;
+        if (label.includes("stop")) train = false;
 
-        let name = el("annName").textContent;
-        if (!train) {
-            // places to cut from the start of names that have no comma
-            const places = ["Old Portsmouth", "Portsmouth", "Portsea", "West Leigh"];
-            name = name
-                .replace(/^.*,\s*/, "")
-                .replace(/^.*?\b(opp|adj|o\/s|nr)\b\.?\s+/i, "");
-            const place = places.find(p => name.startsWith(p + " "));
-            if (place) name = name.slice(place.length + 1);
-        }
-
-        const start_ = train && label === "This is:" ? "We are now approaching" : wording[label] || label;
-        const message = (start_ + " " + name).trim();
-    .replace(/\s*\([^)]*\)/g, "")
-    .trim();
+        const name = el("annName").textContent;
+        const intro = train && label === "This is:" ? "We are now approaching" : wording[label] || label;
+        const message = (intro + " " + (train ? name : busName(name))).trim();
         if (message !== lastMessage) {
             lastMessage = message;
             start = Date.now();
@@ -107,19 +99,17 @@
 
         pen.clearRect(0, 0, COLS, ROWS);
         pen.textBaseline = "middle";
-
         pen.font = big;
+
         const width = pen.measureText(message).width;
         const scrolling = width > COLS;
         const messageTime = scrolling ? (COLS + width) * 18 : 6000;
         const elapsed = (Date.now() - start) % (messageTime + 6000);
 
         if (elapsed < messageTime) {
-            // next stop: big italics
             if (scrolling) write(message, COLS - elapsed / 18, 19);
             else centre(message, 19);
         } else {
-            // route and time: bold if it fits, otherwise thin, otherwise scroll
             const title = el("annRoute").textContent;
             pen.font = normal;
             if (pen.measureText(title).width > COLS) pen.font = "15px Arial, sans-serif";
@@ -127,7 +117,6 @@
             if (extra > 0) write(title, -Math.min(extra, Math.max(0, elapsed - messageTime - 1000) / 25), 10);
             else centre(title, 10);
             pen.font = normal;
-            centre(new Date().toTimeString().slice(0, 5), 28);
             centre(new Date().toTimeString().slice(0, 5), 28);
         }
         paint();
