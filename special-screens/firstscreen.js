@@ -42,7 +42,7 @@
         <div id="firstTitle"><span></span></div>
         <div id="firstList"></div>
         <div id="firstRoute"></div>
-        <div id="firstTicker"><span>Please remain seated until the bus stops</span></div>
+        <div id="firstTicker"><span>For your safety, please remain seated until the bus stops. Visit https://www.firstbus.co.uk/portsmouth-fareham-gosport for timetable information.</span></div>
       </div>
       <div>
         <button type="button" id="firstMatrix">Dot matrix</button>
