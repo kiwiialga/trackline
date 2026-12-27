@@ -1,17 +1,20 @@
 (() => {
     const OPERATOR = "First "; // change to "First " for every First operator
 
-    document.head.insertAdjacentHTML("beforeend", <style>
+    document.head.insertAdjacentHTML("beforeend", `<style>
     #first { display: none; position: fixed; inset: 0; z-index: 4; flex-direction: column; }
-    #firstScreen { --u: min(1cqw, 1.6cqh); container-type: size; width: 100%; height: 100%;
-        background: #ececf8; color: #35285f; position: relative; overflow: hidden;
-        font-family: Arial, sans-serif; }
+    #firstScreen { --u: min(1cqw, 1.6cqh); --ticker: calc(var(--u) * 7); container-type: size;
+        width: 100%; height: 100%; background: #ececf8; color: #35285f; position: relative;
+        overflow: hidden; font-family: Arial, sans-serif; }
     #firstScreen + div { position: absolute; top: 8px; right: 8px; }
-    #firstTitle { position: absolute; top: calc(var(--u) * 7); left: calc(var(--u) * 7);
-        right: calc(var(--u) * 4); font-size: calc(var(--u) * 8); color: #2468b4;
-        white-space: nowrap; overflow: hidden; }
-    #firstList { position: absolute; top: calc(var(--u) * 20); left: calc(var(--u) * 11);
-        right: calc(var(--u) * 4); }
+    .firstCorner { position: absolute; background: #d3cfec; }
+    #firstTop { top: 0; left: 0; width: 26%; height: 46%; clip-path: polygon(0 0, 100% 0, 0 100%); }
+    #firstBottom { right: 0; bottom: var(--ticker); width: 25%; height: 44%;
+        clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+    #firstLogo { position: absolute; top: 3%; left: 2%; width: 13%; opacity: .4; }
+    #firstTitle { position: absolute; top: calc(var(--u) * 7); left: 22%; right: calc(var(--u) * 4);
+        font-size: calc(var(--u) * 8); color: #2468b4; white-space: nowrap; overflow: hidden; }
+    #firstList { position: absolute; top: calc(var(--u) * 20); left: 22%; right: calc(var(--u) * 4); }
     #firstList div { position: relative; font-size: calc(var(--u) * 4); line-height: calc(var(--u) * 7);
         padding-left: calc(var(--u) * 5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #firstList div::before { content: ""; position: absolute; left: 0; top: calc(var(--u) * 2.4);
@@ -24,18 +27,20 @@
     #firstRoute { position: absolute; right: calc(var(--u) * 5); bottom: calc(var(--u) * 10);
         font-size: calc(var(--u) * 9); }
     #firstTicker { position: absolute; left: 0; right: 0; bottom: 0; background: white;
-        font-size: calc(var(--u) * 3.6); line-height: calc(var(--u) * 7);
-        white-space: nowrap; overflow: hidden; }
+        font-size: calc(var(--u) * 3.6); line-height: var(--ticker); white-space: nowrap; overflow: hidden; }
     #first span { display: inline-block; }
     </style>`);
 
     document.getElementById("ann").insertAdjacentHTML("beforeend", `
     <div id="first">
       <div id="firstScreen">
+        <div class="firstCorner" id="firstTop"></div>
+        <div class="firstCorner" id="firstBottom"></div>
+        <img id="firstLogo" src="./images/trackline-black.png" alt="">
         <div id="firstTitle"><span></span></div>
         <div id="firstList"></div>
         <div id="firstRoute"></div>
-        <div id="firstTicker"><span></span></div>
+        <div id="firstTicker"><span>Please remain seated until the bus stops</span></div>
       </div>
       <div>
         <button type="button" id="firstMatrix">Dot matrix</button>
@@ -45,19 +50,28 @@
     </div>`);
 
     const el = id => document.getElementById(id);
-    let lastTitle = "", lastTicker = "";
+    let lastTitle = "";
 
     el("firstMatrix").onclick = () => el("matrixOn")?.click();
     el("firstTest").onclick = () => el("annTest").click();
     el("firstBack").onclick = () => el("annBack").click();
 
+    function startTicker() {
+        const span = el("firstTicker").firstElementChild;
+        span.getAnimations().forEach(a => a.cancel());
+        span.animate(
+            [{ transform: `translateX(${el("firstTicker").clientWidth}px)` },
+             { transform: `translateX(${-span.offsetWidth}px)` }],
+            { duration: 12000, iterations: Infinity });
+    }
+
     function update() {
         if (el("first").style.display !== "flex") return;
         const name = el("annName").textContent;
-        const [route, to = ""] = el("annRoute").textContent.split(" to ");
         const title = name || el("annLabel").textContent;
 
         if (title !== lastTitle) {
+            if (!lastTitle) startTicker();
             lastTitle = title;
             const span = el("firstTitle").firstElementChild;
             span.textContent = title;
@@ -75,20 +89,7 @@
             line.textContent = text;
             return line;
         }));
-        el("firstRoute").textContent = route;
-
-        const ticker = "This is a " + route + " service to " + to +
-            ". Please remain seated until the bus stops.";
-        if (ticker !== lastTicker) {
-            lastTicker = ticker;
-            const span = el("firstTicker").firstElementChild;
-            span.textContent = ticker;
-            span.getAnimations().forEach(a => a.cancel());
-            span.animate(
-                [{ transform: `translateX(${el("firstTicker").clientWidth}px)` },
-                 { transform: `translateX(${-span.offsetWidth}px)` }],
-                { duration: 14000, iterations: Infinity });
-        }
+        el("firstRoute").textContent = el("annRoute").textContent.split(" to ")[0];
     }
 
     const watcher = new MutationObserver(update);
@@ -104,7 +105,7 @@
             : button.closest("#busResults") ? button.closest("tr").cells[2].textContent : "";
 
         el("first").style.display = operator.startsWith(OPERATOR) ? "flex" : "none";
-        lastTitle = lastTicker = "";
+        lastTitle = "";
         setTimeout(update);
     }, true);
 })();
