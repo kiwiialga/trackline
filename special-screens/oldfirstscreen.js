@@ -31,6 +31,10 @@
     #firstTicker { position: absolute; left: 0; right: 0; bottom: 0; background: white;
         font-size: calc(var(--u) * 3.6); line-height: var(--ticker); white-space: nowrap; overflow: hidden; }
     #first span { display: inline-block; }
+        #firstLabel { position: absolute; top: calc(var(--u) * 2); left: 22%;
+        font-size: calc(var(--u) * 3.5); font-weight: bold; color: #8a2f7c; }
+    #firstBottom { z-index: 2; }
+    #firstRoute { z-index: 3; }
     </style>`);
 
     document.getElementById("ann").insertAdjacentHTML("beforeend", `
@@ -39,6 +43,7 @@
         <div class="firstCorner" id="firstTop"></div>
         <div class="firstCorner" id="firstBottom"></div>
         <img id="firstLogo" src="./images/trackline-black.png" alt="">
+                <div id="firstLabel"></div>
         <div id="firstTitle"><span></span></div>
         <div id="firstList"></div>
         <div id="firstRoute"></div>
@@ -71,6 +76,8 @@
         if (el("first").style.display !== "flex") return;
         const name = el("annName").textContent;
         const title = name || el("annLabel").textContent;
+                el("firstLabel").textContent = !name ? ""
+            : el("annLabel").textContent.startsWith("This") ? "This is" : "The next stop is";
 
         if (title !== lastTitle) {
             if (!lastTitle) startTicker();
