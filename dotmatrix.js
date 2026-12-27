@@ -92,7 +92,8 @@
 
         const name = el("annName").textContent;
         const intro = train && label === "This is:" ? "We are now approaching" : wording[label] || label;
-        const message = (intro + " " + (train ? name : busName(name))).trim();
+               const calling = label === "This is:" ? el("matrix").dataset.calling : "";
+        const message = calling || (intro + " " + (train ? name : busName(name))).trim();
         if (message !== lastMessage) {
             lastMessage = message;
             start = Date.now();
