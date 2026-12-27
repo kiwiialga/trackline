@@ -28,6 +28,7 @@
         }));
         el("annBody").style.display = "none";
         el("calling").style.display = "flex";
+                if (el("matrix")) el("matrix").dataset.calling = intro + " " + names.join(", ") + ".";
         const banner = el("annBanner");
         if (banner) {
             bannerWas = banner.style.display;
@@ -70,6 +71,7 @@
     // any new announcement, or Back, returns to the normal screen
     const originalCancel = speechSynthesis.cancel.bind(speechSynthesis);
     speechSynthesis.cancel = () => {
+                if (el("matrix")) el("matrix").dataset.calling = "";
         collecting = false;
         hide();
         originalCancel();
