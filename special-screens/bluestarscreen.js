@@ -48,7 +48,8 @@
     </div>`);
 
     const el = id => document.getElementById(id);
-    let lastStop = "", since = 0, drawn = "";
+   let lastStop = "", since = 0, drawn = "";
+let routeSequence = "", routeStarted = 0;
 
     el("blueMatrix").onclick = () => el("matrixOn")?.click();
     el("blueTest").onclick = () => el("annTest").click();
@@ -84,9 +85,19 @@
             return line;
         }));
 
-        const [number, to = ""] = route.split(" to ");
-        el("blueStar").textContent = number;
-        el("blueTo").textContent = "to " + to;
+      const [number, to = ""] = route.split(" to ");
+
+if (route !== routeSequence) {
+    routeSequence = route;
+    routeStarted = Date.now();
+}
+
+const phase = Math.floor((Date.now() - routeStarted) / 2000) % 3;
+
+el("blueStar").textContent = phase === 0 ? number : "";
+el("blueTo").textContent =
+    phase === 1 ? "to" :
+    phase === 2 ? to : "";
     }, 250);
 
     document.addEventListener("click", event => {
