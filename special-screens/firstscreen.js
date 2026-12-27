@@ -1,5 +1,5 @@
 (() => {
-    const OPERATOR = "First Portsmouth"; // change to "First " for every First operator
+    const OPERATOR = "First "; // change to "First " for every First operator
 
     document.head.insertAdjacentHTML("beforeend", `<style>
     #first { display: none; position: fixed; inset: 0; z-index: 4; background: #111;
