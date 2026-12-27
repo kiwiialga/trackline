@@ -39,7 +39,7 @@
         let position = 0, ticks = 0, endTicks = 0;
         timer = setInterval(() => {
             if (++ticks < 70) return; // short pause at the top
-            position += 1.5;
+            position += 1.25;
             list.scrollTop = position;
             const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 2;
             if (atEnd && ++endTicks > 170) hide();
