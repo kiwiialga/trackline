@@ -6,9 +6,9 @@
   { "id": 5, "name": "Delme Roundabout (Fareham, Hants)", "coords": "50.853108, -1.167277" },
   { "id": 6, "name": "Junction 10 Overpass (Portsmouth, Hants)", "coords": "50.867576, -1.189748" },
   { "id": 7, "name": "Hedge End Junction 7 (Hedge End, Hants)", "coords": "50.917033, -1.317559" },
-  { "id": 8, "name": "Ower Interchange Jct2 Wb (Totton, Hants)", "coords": "50.945865, -1.529515" },
-  { "id": 9, "name": "Cadnam Interchange Jct1 Sb (Cadnam, Hants)", "coords": "50.920493, -1.589440" },
-  { "id": 10, "name": "Picket Post Forest Services Sb (Ringwood, Dorset)", "coords": "50.854073, -1.730265" },
+  { "id": 8, "name": "Ower Interchange Jct2 (Totton, Hants)", "coords": "50.945865, -1.529515" },
+  { "id": 9, "name": "Cadnam Interchange Jct1 (Cadnam, Hants)", "coords": "50.920493, -1.589440" },
+  { "id": 10, "name": "Picket Post Forest Services (Ringwood, Dorset)", "coords": "50.854073, -1.730265" },
   { "id": 11, "name": "Ringwood Roundabout A31 (Ringwood, Dorset)", "coords": "50.849671, -1.791585" },
   { "id": 12, "name": "Merley Roundabout A31 (Merley, Dorset)", "coords": "50.786901, -1.978996" },
   { "id": 13, "name": "Dorchester A35 near Tesco (Dorchester, Dorset)", "coords": "50.700020, -2.447169" },
@@ -56,5 +56,12 @@
   { "id": 55, "name": "Hoeford Bus Depot entrance (Fareham, Hants)", "coords": "50.839003, -1.180836" },
   { "id": 56, "name": "Alver Valley Country Park (Lee-on-the-Solent, Hants)", "coords": "50.806822, -1.189653" },
   { "id": 57, "name": "M271/M27 for Adanac Park (Nursling, Hants)", "coords": "50.944471, -1.475513" },
-  { "id": 58, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
+  { "id": 58, "name": "Clarence Pier & Southsea Hoverport (Southsea, Hants)", "coords": "50.785507, -1.100109" },
+  { "id": 59, "name": "Ryde Pier Head Stn (Ryde, Isle of Wight)", "coords": "50.739296, -1.160284" },
+  { "id": 60, "name": "Fishbourne Ferry Port (Fishbourne, Isle of Wight)", "coords": "50.732072, -1.213031" },
+  { "id": 61, "name": "Newport Bus Station (Newport, Isle of Wight)", "coords": "50.698158, -1.294148" },
+  { "id": 62, "name": "Carvel Lane M & S (Cowes, Isle of Wight)", "coords": "50.762139, -1.298511" },
+  { "id": 63, "name": "East Cowes York Avenue/Waitrose (East Cowes, Isle of Wight)", "coords": "50.758164, -1.289026" },
+  { "id": 64, "name": "Lyndhurst Public Toilets (Lyndhurst, Hants)", "coords": "50.944471, -1.475513" },
+  { "id": 65, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
 ]
