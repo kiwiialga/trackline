@@ -60,8 +60,16 @@
   { "id": 59, "name": "Ryde Pier Head Stn (Ryde, Isle of Wight)", "coords": "50.739296, -1.160284" },
   { "id": 60, "name": "Fishbourne Ferry Port (Fishbourne, Isle of Wight)", "coords": "50.732072, -1.213031" },
   { "id": 61, "name": "Newport Bus Station (Newport, Isle of Wight)", "coords": "50.698158, -1.294148" },
-  { "id": 62, "name": "Carvel Lane M & S (Cowes, Isle of Wight)", "coords": "50.762139, -1.298511" },
+  { "id": 62, "name": "Carvel Lane M&S (Cowes, Isle of Wight)", "coords": "50.762139, -1.298511" },
   { "id": 63, "name": "East Cowes York Avenue/Waitrose (East Cowes, Isle of Wight)", "coords": "50.758164, -1.289026" },
   { "id": 64, "name": "Lyndhurst Public Toilets (Lyndhurst, Hants)", "coords": "50.944471, -1.475513" },
-  { "id": 65, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
+  { "id": 65, "name": "Funtley Hill/Red Barn Ln (Fareham, Hants)", "coords": "50.866522, -1.198684" },
+  { "id": 66, "name": "Portsdown Hill VEOLIA (Fareham, Hants)", "coords": "50.859118, -1.144203" },
+  { "id": 67, "name": "Portsdown Hill DSTL (Fareham, Hants)", "coords": "50.859049, -1.126574" },
+  { "id": 68, "name": "Ocean Village (Southampton, Hants)", "coords": "50.896999, -1.393574" },
+  { "id": 69, "name": "Winchester Rail Station (Winchester, Hants)", "coords": "51.067222, -1.319528" },
+  { "id": 70, "name": "Winchester Bus Station (Winchester, Hants)", "coords": "51.062025, -1.310117" },
+  { "id": 71, "name": "Winchester M&S (Winchester, Hants)", "coords": "51.062218, -1.312126" },
+  { "id": 72, "name": "Station Hill/Leigh Road (Eastleigh, Hants)", "coords": "50.969296, -1.350525" },
+  { "id": 73, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
 ]
