@@ -10,16 +10,16 @@
     #first1Route { position: absolute; left: 4%; top: 5%; width: calc(var(--u) * 12);
         height: calc(var(--u) * 12); border-radius: 50%; background: #e8b81c; color: #111a55;
         display: flex; align-items: center; justify-content: center;
-        font-size: calc(var(--u) * 5); font-weight: bold; }
+        font-size: calc(var(--u) * 6.5); font-weight: bold; }
     .first1Block { position: absolute; left: 22%; right: 3%; }
     .first1Block small { display: block; font-size: calc(var(--u) * 4); }
     .first1Block div { font-weight: bold; font-size: calc(var(--u) * 6); white-space: nowrap; overflow: hidden; }
     .first1Block::before { content: ""; position: absolute; left: calc(var(--u) * -6);
         bottom: calc(var(--u) * 2); width: calc(var(--u) * 3); height: calc(var(--u) * 3);
         border-radius: 50%; background: white; }
-    #first1A { top: 9%; }
-    #first1B { top: 44%; }
-    #first1C { top: 68%; }
+    #first1A { top: 7%; }
+    #first1B { top: 39%; }
+    #first1C { top: 71%; }
     .first1Line { position: absolute; left: calc(22% - var(--u) * 5);
         border-left: calc(var(--u) * 1) dotted #8fd0ff; }
     #first1Brand { position: absolute; right: 16%; bottom: 4%; font-size: calc(var(--u) * 4); font-weight: bold; }
@@ -31,8 +31,8 @@
     <div id="first1">
       <div id="first1Wrap"><div id="first1Frame">
         <div id="first1Route"></div>
-        <div class="first1Line" id="first1Line1" style="top:22%;height:30%"></div>
-        <div class="first1Line" id="first1Line2" style="top:57%;height:20%"></div>
+        <div class="first1Line" id="first1Line1" style="top:calc(7% + var(--u) * 10);height:calc(32% - var(--u) * 4)"></div>
+        <div class="first1Line" id="first1Line2" style="top:calc(39% + var(--u) * 10);height:calc(32% - var(--u) * 4)"></div>
         <div class="first1Block" id="first1A"><small></small><div></div></div>
         <div class="first1Block" id="first1B"><small>then</small><div></div></div>
         <div class="first1Block" id="first1C"><small></small><div></div></div>
