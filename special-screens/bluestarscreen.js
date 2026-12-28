@@ -127,7 +127,7 @@
             part.lang = "en-GB";
             if (ryan) part.voice = ryan;
             part.onend = () => {
-                if (turn === thisTurn && i < parts.length - 1) pause = setTimeout(() => sayPart(i + 1), 2000);
+                if (turn === thisTurn && i < parts.length - 1) pause = setTimeout(() => sayPart(i + 1), 1000);
             };
             speak(part);
         };
