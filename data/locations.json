@@ -71,5 +71,6 @@
   { "id": 70, "name": "Winchester Bus Station (Winchester, Hants)", "coords": "51.062025, -1.310117" },
   { "id": 71, "name": "Winchester M&S (Winchester, Hants)", "coords": "51.062218, -1.312126" },
   { "id": 72, "name": "Station Hill/Leigh Road (Eastleigh, Hants)", "coords": "50.969296, -1.350525" },
-  { "id": 73, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
+  { "id": 73, "name": "Canford Bottom Roundabout (Wimborne Minster, Dorset)", "coords": "50.802348, -1.939280" },
+  { "id": 74, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
 ]
