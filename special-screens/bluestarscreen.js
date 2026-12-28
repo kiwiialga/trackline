@@ -11,10 +11,28 @@
     #blueSmall { font-size: calc(var(--u) * 4); margin-bottom: calc(var(--u) * 2); }
     #blueBig { font-size: calc(var(--u) * 11); font-weight: bold; line-height: 1.1; overflow-wrap: anywhere; }
     #blueBody.centred { text-align: center; }
-    #blueBody.listing #blueBig { font-size: calc(var(--u) * 7.5); }
+#blueBody.listing #blueBig {
+    font-size: calc(var(--u) * 7.5);
+    white-space: nowrap;
+    overflow: hidden;
+}
     #blueBody.listing #blueBig, #blueList div { position: relative; padding-left: calc(var(--u) * 7); }
-    #blueList div { font-size: calc(var(--u) * 5); line-height: calc(var(--u) * 9);
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#blueList div {
+    font-size: calc(var(--u) * 5);
+    line-height: calc(var(--u) * 9);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#blueBig span, #blueList div span {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+@keyframes blueScroll {
+    0%, 12% { transform: translateX(0); }
+    88%, 100% { transform: translateX(var(--scroll-distance)); }
+}
     #blueBody.listing #blueBig::before, #blueList div::before { content: ""; position: absolute;
         left: 0; top: 50%; transform: translateY(-50%); box-sizing: border-box;
         width: calc(var(--u) * 3); height: calc(var(--u) * 3); border-radius: 50%;
@@ -76,13 +94,38 @@
         el("blueBody").className = view === "listing" ? "listing" : "centred";
         el("blueSmall").textContent =
             { here: "This stop is", listing: "Next stop", next: "The next stop is", message: "" }[view];
-        el("blueBig").textContent = name || label;
-        el("blueList").replaceChildren(...upcoming.map(text => {
-            const line = document.createElement("div");
-            line.textContent = text;
-            return line;
-        }));
+el("blueBig").replaceChildren();
+const bigText = document.createElement("span");
+bigText.textContent = name || label;
+el("blueBig").appendChild(bigText);
+        
+el("blueList").replaceChildren(...upcoming.map(text => {
+    const line = document.createElement("div");
+    const span = document.createElement("span");
+    span.textContent = text;
+    line.appendChild(span);
+    return line;
+}));
 
+    requestAnimationFrame(() => {
+    const scrollItems = [
+        ...(view === "listing" ? [el("blueBig")] : []),
+        ...el("blueList").children
+    ];
+
+    scrollItems.forEach(item => {
+        const span = item.querySelector("span");
+        if (!span) return;
+
+        const available = item.clientWidth - parseFloat(getComputedStyle(item).paddingLeft);
+        const distance = available - span.scrollWidth;
+
+        if (distance < 0) {
+            span.style.setProperty("--scroll-distance", `${distance}px`);
+            span.style.animation = "blueScroll 8s ease-in-out infinite alternate";
+        }
+    });
+});
         const [number, to = ""] = route.replace(/^Service\s+/i, "").split(" to ");
         el("blueStar").textContent = number;
         el("blueTo").textContent = "to " + to;
