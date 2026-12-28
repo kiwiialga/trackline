@@ -86,6 +86,15 @@
         const [number, to = ""] = route.replace(/^Service\s+/i, "").split(" to ");
         el("blueStar").textContent = number;
         el("blueTo").textContent = "to " + to;
+                // shrink long names on "This stop is" and "The next stop is"
+        const big = el("blueBig");
+        big.style.fontSize = "";
+        if (view !== "listing") {
+            let size = parseFloat(getComputedStyle(big).fontSize);
+            while (big.offsetHeight > el("blueBody").clientHeight * .6 && size > 16) {
+                big.style.fontSize = --size + "px";
+            }
+        }
     }, 250);
 
     document.addEventListener("click", event => {
