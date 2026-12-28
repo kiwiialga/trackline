@@ -35,6 +35,21 @@
     }
         #stageMain { min-width: 0; }
     #stageTop, #stageName, #stageList { min-width: 0; flex-shrink: 0; }
+        #stageScreen { width: 100%; height: 100%; aspect-ratio: auto; }
+    #stageTop { flex: 4 1 0; height: auto; align-items: center; font-size: min(2.3cqw, 8cqh); }
+    #stageName { flex: 8 1 0; height: auto; display: flex; align-items: center;
+        font-size: min(4.6cqw, 16cqh); line-height: 1.2; }
+    #stageName span { flex-shrink: 0; }
+    #stageList { flex: 12 1 0 !important; display: flex; flex-direction: column; }
+    #stageList div { flex: 0 0 50%; box-sizing: border-box; font-size: min(3cqw, 10cqh);
+        line-height: 2.5; }
+    @media (orientation: landscape) and (min-height: 601px) {
+        #stageScreen { width: 100%; aspect-ratio: auto; }
+        #stageTop { font-size: min(5cqw, 6cqh); }
+        #stageName { font-size: min(8cqw, 10cqh); }
+        #stageList { flex-grow: 24 !important; }
+        #stageList div { flex-basis: 33.3%; font-size: min(5.5cqw, 7cqh); }
+    }
     </style>`);
 
     document.getElementById("ann").insertAdjacentHTML("beforeend", `
