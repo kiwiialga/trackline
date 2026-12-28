@@ -33,6 +33,8 @@
     @media not all and (orientation: landscape) and (min-height: 601px) {
         #stageList div:nth-child(3) { display: none; }
     }
+        #stageMain { min-width: 0; }
+    #stageTop, #stageName, #stageList { min-width: 0; flex-shrink: 0; }
     </style>`);
 
     document.getElementById("ann").insertAdjacentHTML("beforeend", `
