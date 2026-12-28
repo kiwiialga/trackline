@@ -18,11 +18,14 @@
         white-space: nowrap;
         overflow: hidden;
     }
-
-    #blueBody.listing #blueBig, #blueList div {
-        position: relative;
-        padding-left: calc(var(--u) * 7);
-    }
+    
+#blueBody.listing #blueBig, #blueList div {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding-left: calc(var(--u) * 7);
+}
 
     #blueList div {
         font-size: calc(var(--u) * 5);
@@ -111,7 +114,7 @@
     </div>`);
 
     const el = id => document.getElementById(id);
-    let lastStop = "", since = 0, drawn = "";
+ let lastStop = "", since = 0, drawn = "", scrollFrame = 0;
 
     el("blueMatrix").onclick = () => el("matrixOn")?.click();
     el("blueTest").onclick = () => el("annTest").click();
@@ -156,29 +159,54 @@
             return line;
         }));
 
+        cancelAnimationFrame(scrollFrame);
+
         requestAnimationFrame(() => {
             const scrollItems = [
                 ...(view === "listing" ? [el("blueBig")] : []),
                 ...el("blueList").children
             ];
 
+            const overflowing = [];
+
             scrollItems.forEach(item => {
                 const span = item.querySelector("span");
                 if (!span) return;
 
+                span.style.animation = "none";
+                span.style.transform = "translateX(0)";
+
                 const available = item.clientWidth -
                     parseFloat(getComputedStyle(item).paddingLeft);
-                const distance = available - span.scrollWidth;
 
-                if (distance < 0) {
-                    span.style.setProperty("--scroll-distance", `${distance}px`);
-                    const duration = Math.abs(distance) / 40;
-                    span.style.animation =
-                        `blueScroll ${duration}s linear infinite alternate`;
+                const distance = span.scrollWidth - available;
+
+                if (distance > 0) {
+                    overflowing.push({ span, distance });
                 }
             });
-        });
 
+            if (!overflowing.length) return;
+
+            const longestDistance = Math.max(
+                ...overflowing.map(item => item.distance)
+            );
+
+            const startTime = performance.now();
+
+            const animate = now => {
+                const travelled = ((now - startTime) * 0.04) % longestDistance;
+
+                overflowing.forEach(({ span, distance }) => {
+                    span.style.transform =
+                        `translateX(-${Math.min(travelled, distance)}px)`;
+                });
+
+                scrollFrame = requestAnimationFrame(animate);
+            };
+
+            scrollFrame = requestAnimationFrame(animate);
+        });
         const [number, to = ""] = route.replace(/^Service\s+/i, "").split(" to ");
         el("blueStar").textContent = number;
         el("blueTo").textContent = "to " + to;
