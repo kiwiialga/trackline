@@ -9,6 +9,7 @@
         matrix: { label: "Dot matrix" }
     };
     const el = id => document.getElementById(id);
+    console.log("Trackline styles.js loaded");
 
     document.head.insertAdjacentHTML("beforeend", `<style>
     #matrixOn, #matrixOff, #firstMatrix, #stageMatrix, #blueMatrix { display: none; }
