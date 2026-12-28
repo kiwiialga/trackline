@@ -24,7 +24,8 @@
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
-    padding-left: calc(var(--u) * 7);
+    padding-left: calc(var(--u) * 14);
+    padding-right: calc(var(--u) * 2);
 }
 
     #blueList div {
