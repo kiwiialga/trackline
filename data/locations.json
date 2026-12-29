@@ -49,7 +49,7 @@
   { "id": 48, "name": "Port Solent near Coverack Way (Port Solent, Hants)", "coords": "50.842168, -1.093955" },
   { "id": 49, "name": "Fareham Civic Way/High Street (Fareham, Hants)", "coords": "50.854825, -1.173943" },
   { "id": 50, "name": "Whiteley Shopping Centre Rbt (Whiteley, Hants)", "coords": "50.885945, -1.244831" },
-  { "id": 51, "name": "Itchen Bridge midway (Southampton, Hants)", "coords": "50.898863, -1.384699" },
+  { "id": 51, "name": "Itchen Bridge/River Itchen (Southampton, Hants)", "coords": "50.898863, -1.384699" },
   { "id": 52, "name": "B2150/Aston Road (Waterlooville, Hants)", "coords": "50.883193, -1.036912" },
   { "id": 53, "name": "Park & Ride Portsmouth (Tipner, Hants)", "coords": "50.824492, -1.090501" },
   { "id": 54, "name": "Gosport Interchange/High St (Gosport, Hants)", "coords": "50.794884, -1.118087" },
@@ -77,5 +77,12 @@
   { "id": 76, "name": "Axmouth, The Ship Inn (Axmouth, Devon)", "coords": "50.714827, -3.052288" },
   { "id": 77, "name": "A3052 / Stafford Cross (Beer, Devon)", "coords": "50.802348, -1.939280" },
   { "id": 78, "name": "RSPB Aylesbeare Common (Aylesbeare, Devon)", "coords": "50.700005, -3.337222" },
-  { "id": 79, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
+  { "id": 79, "name": "Bridge Road/River Hamble (Bursledon, Hants)", "coords": "50.884765, -1.301205" },
+  { "id": 80, "name": "Northam Bridge/River Itchen (Southampton, Hants)", "coords": "50.914276, -1.386421" },
+  { "id": 81, "name": "Hythe Pier & Public Toilets (Hythe, Hants)", "coords": "50.870745, -1.399455" },
+  { "id": 82, "name": "West Street near Cathederal (Chichester, West Sussex)", "coords": "50.836678, -0.780462" },
+  { "id": 83, "name": "St Margarets Roundabout (Titchfield, Hants)", "coords": "50.855269, -1.243999" },
+  { "id": 84, "name": "Bitterne Village (Bitterne, Hants)", "coords": "50.915541, -1.360813" },
+  { "id": 85, "name": "Portswood Broadway (Portswood, Hants)", "coords": "50.926309, -1.390614" },
+  { "id": 86, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
 ]
