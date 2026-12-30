@@ -46,6 +46,8 @@
 
         let selected = null;
         const pins = [];
+                const line = L.polyline([], { color: "#1673c9", weight: 4, opacity: 0.45, interactive: false })
+            .addTo(map);
         locations.forEach(place => {
             const [lat, lon] = String(place.coords || "").split(",").map(Number);
             if (!lat || !lon) return;
@@ -65,6 +67,11 @@
         const inJourney = place => journey.some(stop => stop.name === place.name);
 
         function refresh() {
+                        line.setLatLngs(journey.map(stop => {
+                const saved = locations.find(place => place.name === stop.name);
+                const [lat, lon] = String(stop.coords || saved?.coords || "").split(",").map(Number);
+                return lat && lon ? [lat, lon] : null;
+            }).filter(Boolean));
             pins.forEach(({ place, pin }) => pin.setStyle({
                 fillColor: place === selected ? "#faae00" : inJourney(place) ? "#34764b" : "#1673c9"
             }));
