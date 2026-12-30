@@ -607,22 +607,20 @@
 
     el("annJourney").onclick = () => {
         if (!journey.length) return alert("Add some stops to your journey first.");
+        const plain = text => text.replace(/\s*\([^)]*\)/g, "").trim();
 
         const points = journey.map(stop => {
-                        const saved = locations.find(item => item.name === stop.name);
+            const saved = locations.find(item => item.name === stop.name);
             const [lat, lon] = String(saved?.coords || "").split(",").map(Number);
-            return { name: stop.name, location: lat && lon ? [lon, lat] : null };
+            return { name: plain(stop.name), location: lat && lon ? [lon, lat] : null };
         });
         const missing = points.filter(p => !p.location).map(p => p.name);
         if (missing.length) return alert("These stops need coordinates:\n" + missing.join("\n"));
 
-        const to = el("destination").value;
+        const to = plain(el("destination").value);
         const train = journey.every(stop => stop.railwayImported);
         operator = el("operator").value;
         start(train ? "train" : "bus", el("headcode").value + " to " + to, to, async () => points);
-    };
-
-        el("annJourney").addEventListener("click", () => {
         el("ann").dataset.journey = "yes";
-    });
+    };
 })();
