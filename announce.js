@@ -611,7 +611,7 @@
 
         const points = journey.map(stop => {
             const saved = locations.find(item => item.name === stop.name);
-            const [lat, lon] = String(saved?.coords || "").split(",").map(Number);
+            const [lat, lon] = String(stop.coords || saved?.coords || "").split(",").map(Number);
             return { name: plain(stop.name), location: lat && lon ? [lon, lat] : null };
         });
         const missing = points.filter(p => !p.location).map(p => p.name);
