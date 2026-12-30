@@ -46,7 +46,7 @@
 
         let selected = null;
         const pins = [];
-                const line = L.polyline([], { color: "#1673c9", weight: 4, opacity: 0.45, interactive: false })
+        const line = L.polyline([], { color: "#1673c9", weight: 6, opacity: 1, interactive: false })
             .addTo(map);
         locations.forEach(place => {
             const [lat, lon] = String(place.coords || "").split(",").map(Number);
