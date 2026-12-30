@@ -134,3 +134,31 @@
         sayPart(0);
     };
 })();
+
+
+(() => {
+    const big = document.getElementById("blueBig");
+    const body = document.getElementById("blueBody");
+    const watcher = new MutationObserver(() => {
+        big.style.fontSize = "";
+        if (body.className === "listing") {
+            const box = document.createElement("div");
+            const text = document.createElement("span");
+            box.style.cssText = "overflow:hidden;white-space:nowrap";
+            text.style.display = "inline-block";
+            text.textContent = big.textContent;
+            box.appendChild(text);
+            big.replaceChildren(box);
+            const extra = text.offsetWidth - box.clientWidth;
+            if (extra > 0) text.animate(
+                [{ transform: "none" }, { transform: "none", offset: .2 },
+                 { transform: `translateX(${-extra}px)`, offset: .8 }, { transform: `translateX(${-extra}px)` }],
+                { duration: 6000, iterations: Infinity });
+        } else {
+            let size = parseFloat(getComputedStyle(big).fontSize);
+            while (big.offsetHeight > body.clientHeight * .6 && size > 16) big.style.fontSize = --size + "px";
+        }
+        watcher.takeRecords();
+    });
+    watcher.observe(big, { childList: true });
+})();
