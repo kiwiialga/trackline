@@ -22,7 +22,7 @@
   { "id": 21, "name": "Countess Wear Roundabout (Exeter, Devon)", "coords": "50.700281, -3.493420" },
   { "id": 22, "name": "Starcross Railway Station (Starcross, Devon)", "coords": "50.627709, -3.447981" },
   { "id": 23, "name": "Dawlish Marine Parade (Dawlish, Devon)", "coords": "50.579681, -3.465851" },
-  { "id": 24, "name": "Bus Station (Havant, Hants)", "coords": "50.852536, -0.983721" },
+  { "id": 24, "name": "Havant Bus Station (Havant, Hants)", "coords": "50.852536, -0.983721" },
   { "id": 25, "name": "Park Parade (Leigh Park, Hants)", "coords": "50.866664, -0.986481" },
   { "id": 26, "name": "Garsons, Garden Ctr (Titchfield, Hants)", "coords": "50.866832, -1.228409" },
   { "id": 27, "name": "Crookhorn Precinct (Crookhorn, Hants)", "coords": "50.860206, -1.029034" },
@@ -84,5 +84,6 @@
   { "id": 83, "name": "St Margarets Roundabout (Titchfield, Hants)", "coords": "50.855269, -1.243999" },
   { "id": 84, "name": "Bitterne Village (Bitterne, Hants)", "coords": "50.915541, -1.360813" },
   { "id": 85, "name": "Portswood Broadway (Portswood, Hants)", "coords": "50.926309, -1.390614" },
-  { "id": 86, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
+  { "id": 86, "name": "Cobden Bridge/River Itchen (St Denys, Hants)", "coords": "50.924413, -1.378452" },
+  { "id": 87, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
 ]
