@@ -80,7 +80,7 @@
         drawn = key;
 
         el("first1Route").textContent = route;
-        fill("first1A", !name ? "" : label.startsWith("This") ? "this stop" : "next stop", name || label, true);
+              fill("first1A", !name ? "" : label.startsWith("This") ? "approaching" : "next stop", name || label, true);
         fill("first1B", "then", then, !!then);
         fill("first1C", more + " more stop" + (more === 1 ? "" : "s") + " to...", to, more > 0);
         el("first1Line1").style.display = then ? "" : "none";
