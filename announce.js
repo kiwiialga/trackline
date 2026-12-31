@@ -495,7 +495,7 @@
             if (thisRun !== run) return;
             if (!loaded.length) throw new Error("No stops returned.");
 
-            stops = loaded;
+            stops = loaded.map(s => ({ ...s, name: extras.renames[s.name] || s.name }));
         } catch (err) {
             if (thisRun === run) {
                 show(
