@@ -1,6 +1,7 @@
 {
   "localities": ["Old Portsmouth", "Portsea", "West Leigh", "Wecock"],
   "renames": {
-    "The Hard Interchange": "The Hard"
+    "Portsmouth The Hard Interchange": "The Hard Interchange"
+    "Purbrook Crookhorn Corner": "Crookhorn Corner"
   }
 }
