@@ -1,7 +1,10 @@
 {
-  "localities": ["Old Portsmouth", "Portsea", "West Leigh", "Wecock"],
+  "localities": ["Old Portsmouth", "Portsea", "West Leigh", "Wecock, Landport, Mile End, Continental Port, Stamshaw, Purbrook"],
   "renames": {
     "Portsmouth The Hard Interchange": "The Hard Interchange"
     "Purbrook Crookhorn Corner": "Crookhorn Corner"
+    "QA Hospital First Avenue": "First Avenue"
+    "QA Hospital Orkney Road": "Orkney Road"
+    "Way Roundabout": "Purbrook Way Roundabout"
   }
 }
