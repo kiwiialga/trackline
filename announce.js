@@ -115,17 +115,24 @@
 
     const el = id => document.getElementById(id);
 
-       const clean = name => {
-        const places = ["Old Portsmouth", "Portsmouth", "Portsea", "West Leigh, Wecock,"];
-        const short = String(name || "")
+    let extras = { localities: [], renames: {} };
+    fetch("./data/exceptions.json")
+        .then(response => response.json())
+        .then(data => extras = { ...extras, ...data })
+        .catch(error => console.error("Could not load exceptions:", error));
+
+    const clean = name => {
+        const raw = String(name || "");
+        if (extras.renames[raw]) return extras.renames[raw];
+        const short = raw
             .replace(/\([^)]*\)/g, "")
             .replace(/^.*,\s*/, "")
             .replace(/^.*?\b(opp|adj|o\/s|nr)\b\.?\s+/i, "")
             .trim();
-        const place = places.find(p => short.startsWith(p + " "));
-        return place ? short.slice(place.length + 1) : short;
+        const place = extras.localities.find(p => short.startsWith(p + " "));
+        const result = place ? short.slice(place.length + 1) : short;
+        return extras.renames[result] || result;
     };
-
     const word = () => mode === "train" ? "station" : "stop";
 
     function say(text) {
