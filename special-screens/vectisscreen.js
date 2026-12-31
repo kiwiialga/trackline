@@ -39,7 +39,7 @@
       <div id="vecScreen"><div id="vecFrame">
         <div id="vecCorner"></div>
         <div id="vecBody"><div id="vecSmall"></div><div id="vecBig"></div><div id="vecList"></div></div>
-        <div id="vecBar"><div id="vecDiamond"></div><small>to</small><span id="vecTo"></span></div>
+        <div id="vecBar"><div id="vecDiamond"></div><span id="vecTo"></span></div>
       </div></div>
       <div id="vecButtons">
         <button type="button" id="vecTest">Test</button>
