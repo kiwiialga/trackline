@@ -6,6 +6,7 @@
         first: { label: "First old", id: "first", show: "flex" },
         stage: { label: "Stagecoach", id: "stage", show: "flex" },
         blue: { label: "Bluestar", id: "blue", show: "block" },
+        vec: { label: "Southern Vectis", id: "vec", show: "block" },
         matrix: { label: "Dot matrix" }
     };
     const el = id => document.getElementById(id);
