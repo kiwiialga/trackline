@@ -48,17 +48,22 @@
     el("first1Test").onclick = () => el("annTest").click();
     el("first1Back").onclick = () => el("annBack").click();
 
+    // long names scroll, so the text stays the same size and the circles don't move
     function fill(id, small, name, show) {
         const block = el(id);
         block.style.display = show ? "" : "none";
         block.querySelector("small").textContent = small;
         const line = block.querySelector("div");
-        line.textContent = name;
-        line.style.fontSize = "";
-        let size = parseFloat(getComputedStyle(line).fontSize);
-        while (line.scrollWidth > line.clientWidth && size > 12) line.style.fontSize = --size + "px";
+        const text = document.createElement("span");
+        text.style.display = "inline-block";
+        text.textContent = name;
+        line.replaceChildren(text);
+        const extra = text.offsetWidth - line.clientWidth;
+        if (extra > 0) text.animate(
+            [{ transform: "none" }, { transform: "none", offset: .2 },
+             { transform: `translateX(${-extra}px)`, offset: .8 }, { transform: `translateX(${-extra}px)` }],
+            { duration: 6000, iterations: Infinity });
     }
-
     // draw a slanted line from one circle to the next
     function join(lineId, fromId, toId, show) {
         const line = el(lineId);
