@@ -85,5 +85,17 @@
   { "id": 84, "name": "Bitterne Village (Bitterne, Hants)", "coords": "50.915541, -1.360813" },
   { "id": 85, "name": "Portswood Broadway (Portswood, Hants)", "coords": "50.926309, -1.390614" },
   { "id": 86, "name": "Cobden Bridge/River Itchen (St Denys, Hants)", "coords": "50.924413, -1.378452" },
-  { "id": 87, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
+  { "id": 87, "name": "The Ship Inn (Langstone, Hants)", "coords": "50.837558, -0.981090" },
+  { "id": 88, "name": "Langstone Quays Resort (Hayling Island, Hants)", "coords": "50.924413, -1.378452" },
+  { "id": 89, "name": "Beachlands (Hayling Island, Hants)", "coords": "50.785063, -0.988521" },
+  { "id": 90, "name": "Chichester Bus & Rail Stations (Chichester, West Sussex)", "coords": "50.832006, -0.780927" },
+  { "id": 91, "name": "Horndean Morrisons (Horndean, Hants)", "coords": "50.907843, -1.002045" },
+  { "id": 92, "name": "Keydell Nurseries (Horndean, Hants)", "coords": "50.909361, -0.996952" },
+  { "id": 93, "name": "Bartons Road Bridge (Leigh Park, Hants)", "coords": "50.866365, -0.963916" },
+  { "id": 94, "name": "Petersfield Road/Bartons Road (Leigh Park, Hants)", "coords": "50.868129, -0.976325" },
+  { "id": 95, "name": "The Swallow/Top of Dunsbury Way (Leigh Park, Hants)", "coords": "50.873042, -0.990593" },
+  { "id": 96, "name": "Purbrook Way Roundabout (Leigh Park, Hants)", "coords": "50.865382, -1.009948" },
+  { "id": 97, "name": "The Rainbow/Milton Parade (Waterlooville, Hants)", "coords": "50.893032, -1.032310" },
+  { "id": 98, "name": "Eclipse Busway/Fort Brockhurst (Gosport, Hants)", "coords": "50.812706, -1.158557" },
+  { "id": 99, "name": "Southampton WestQuay & Marlands (Southampton, Hants)", "coords": "50.904597, -1.406105" }
 ]
